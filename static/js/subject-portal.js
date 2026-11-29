@@ -16,6 +16,7 @@
     }
     if (!config || !['chinese', 'math'].includes(config.id)) return;
     if (config.id === 'chinese') sections.splice(2, 0, 'writing', 'dictation');
+    if (config.id === 'math') sections.splice(2, 0, 'moyu');
 
     function readStorage(key) {
         try { return localStorage.getItem(key) || ''; } catch (_) { return ''; }
@@ -81,6 +82,7 @@
     }
 
     function clearSession(message = '', persist = true) {
+        window.subjectMoyu?.reset();
         window.subjectDictation?.reset();
         window.subjectPractice?.reset();
         window.subjectWriting?.reset();
@@ -491,6 +493,7 @@
         window.subjectPractice?.leaveView();
         if (name !== 'writing') window.subjectWriting?.leaveView();
         if (name !== 'dictation') window.subjectDictation?.leaveView();
+        if (name !== 'moyu') window.subjectMoyu?.leaveView();
         activeSection = name;
         sections.forEach((section) => {
             const selected = section === name;
@@ -502,13 +505,14 @@
         if (focus) el(`${name}-tab`).focus({ preventScroll: true });
         if (name === 'writing') void window.subjectWriting?.open();
         if (name === 'dictation') void window.subjectDictation?.open();
+        if (name === 'moyu') void window.subjectMoyu?.open();
     }
 
     async function refreshSection(name) {
         showSection(name);
         const requestId = ++sectionRequest;
         feedback('portal-status');
-        if (name === 'account' || name === 'writing' || name === 'dictation' || !token || !account) return;
+        if (name === 'account' || name === 'writing' || name === 'dictation' || name === 'moyu' || !token || !account) return;
         const ctx = context();
         feedback('portal-error');
         feedback('portal-status', '正在加载…');
@@ -578,6 +582,7 @@
     }
 
     async function acceptSession(data) {
+        window.subjectMoyu?.reset();
         if (!data || typeof data.access_token !== 'string' || !data.access_token) throw new Error('登录返回无效，请重试。');
         closeResourceReader(false);
         generation += 1;
@@ -640,6 +645,7 @@
         document.body.dataset.subject = config.id;
         el('writing-tab').hidden = config.id !== 'chinese';
         el('dictation-tab').hidden = config.id !== 'chinese';
+        el('moyu-tab').hidden = config.id !== 'math';
         document.title = config.title || `${config.name}学习空间`;
         const character = config.id === 'math' ? '数' : '语';
         el('header-subject-name').textContent = config.name;

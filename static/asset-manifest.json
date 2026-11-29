@@ -25,6 +25,11 @@
       "sha256": "2adc976c01135c89050fc9834f2ec0320f05d9202085e0d38c39eb8b9a7aa3b2",
       "url": "/static/assets/css/subject-dictation.2adc976c01135c89.css"
     },
+    "/static/css/subject-moyu.css": {
+      "bytes": 8490,
+      "sha256": "7d72fe5fc74ce04b34936caa55c1f02390eb5d0aa04b7caba6784a45baaf8a76",
+      "url": "/static/assets/css/subject-moyu.7d72fe5fc74ce04b.css"
+    },
     "/static/css/subject-portal.css": {
       "bytes": 28458,
       "sha256": "5ff0fabd09eda322f843c33f24238f08bbe19fa0ca6f2c5a141155ce698741f1",
@@ -85,10 +90,15 @@
       "sha256": "be038860c2376636377f091c02f08502e65b8d4e6d069aaf6d87235587ad7b45",
       "url": "/static/assets/js/subject-dictation.be038860c2376636.js"
     },
+    "/static/js/subject-moyu.js": {
+      "bytes": 19737,
+      "sha256": "a713d841011e4ff482efaf2b78996c38c48b36ac5db8647283f9465297e30e6b",
+      "url": "/static/assets/js/subject-moyu.a713d841011e4ff4.js"
+    },
     "/static/js/subject-portal.js": {
-      "bytes": 41616,
-      "sha256": "a3c2956a970d55dacc092859bd0883788c0ab03add4e25bf1dc0254e6c9bfc16",
-      "url": "/static/assets/js/subject-portal.a3c2956a970d55da.js"
+      "bytes": 41948,
+      "sha256": "982ef3f16e84c558bc9d0e25792ca8f616e21cf45e6ae93871349a10dc1ef610",
+      "url": "/static/assets/js/subject-portal.982ef3f16e84c558.js"
     },
     "/static/js/subject-practice.js": {
       "bytes": 22024,

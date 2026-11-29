@@ -261,3 +261,5 @@ def register_subject_portal_routes(app, services):
     app.register_blueprint(routes)
     from subject_practice import register_subject_practice_routes
     register_subject_practice_routes(app, services, lambda subject: checked(subject)['papers'])
+    from subject_moyu import register_subject_moyu_routes
+    register_subject_moyu_routes(app, services)

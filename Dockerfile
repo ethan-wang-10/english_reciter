@@ -63,6 +63,7 @@ COPY exam_mistakes.py .
 COPY exam_preparation.py .
 COPY exam_preparation_routes.py .
 COPY subject_portal.py .
+COPY subject_moyu.py .
 COPY subject_practice.py .
 COPY subject_sso.py .
 COPY subject_writing.py .

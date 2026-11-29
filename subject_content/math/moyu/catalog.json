@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "subject": "math",
+  "courses": [
+    {
+      "id": "moyu-math-course-1",
+      "number": 1,
+      "title": "看懂数量关系，找到不变的量",
+      "description": "从 A、B 餐和书架转移，到余数相同、年龄差和分糖问题。沿着课件的提问、画图与检验，练习把每一步想明白。",
+      "duration_minutes": 45,
+      "tags": [
+        "数量关系",
+        "逆推",
+        "不变量",
+        "至少与检验"
+      ]
+    }
+  ]
+}

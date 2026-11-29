@@ -1,0 +1,99 @@
+.moyu-panel { min-width: 0; }
+.moyu-course-list { display: grid; gap: 18px; }
+.moyu-course-card { display: flex; gap: 26px; align-items: center; justify-content: space-between; padding: 24px; border: 2px solid var(--accent-line); border-radius: 22px; background: linear-gradient(120deg, var(--accent-pale), white 68%); }
+.moyu-course-card h3 { margin: 0 0 9px; font-size: 22px; line-height: 1.5; }
+.moyu-course-card .eyebrow { margin-bottom: 9px; }
+.moyu-course-description { margin-bottom: 12px; line-height: 1.8; }
+.moyu-course-card > .moyu-button { flex-shrink: 0; }
+.moyu-course-topics { margin-top: 12px; color: var(--accent-dark); font-size: 12px; font-weight: 750; }
+.moyu-note { color: #687782; font-size: 12px; line-height: 1.8; }
+.moyu-empty { padding: 20px 0; color: var(--muted); }
+.moyu-button { min-height: 44px; padding: 9px 17px; border: 2px solid var(--accent-dark); border-radius: 14px; background: var(--accent); color: white; font-size: 13px; font-weight: 800; box-shadow: 0 3px 0 var(--accent-dark); }
+.moyu-button:hover:not(:disabled) { filter: brightness(1.04); }
+.moyu-button:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.moyu-button-light { background: white; color: #426174; border-color: var(--line); box-shadow: 0 3px 0 var(--line); }
+.moyu-course-header { display: flex; align-items: start; justify-content: space-between; gap: 18px; margin-bottom: 18px; padding: 22px 24px; border: 2px solid var(--line); border-radius: 22px; background: white; }
+.moyu-course-header h2 { font-size: 24px; line-height: 1.5; }
+.moyu-course-header .eyebrow { margin-bottom: 8px; }
+.moyu-course-header > .text-button { flex-shrink: 0; }
+.moyu-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: start; gap: 18px; }
+.moyu-outline { min-width: 0; padding: 17px 13px; border: 2px solid var(--line); border-radius: 22px; background: white; position: sticky; top: 110px; max-height: calc(100vh - 135px); overflow: auto; }
+.moyu-outline h3 { padding: 2px 7px 13px; font-size: 14px; }
+.moyu-outline nav { display: flex; flex-direction: column; gap: 7px; }
+.moyu-outline .moyu-button { display: block; width: 100%; min-height: 45px; box-shadow: none; border-color: transparent; padding: 9px 8px; border-radius: 11px; text-align: left; font-size: 12px; line-height: 1.6; }
+.moyu-outline .moyu-button[aria-current=step] { color: var(--accent-dark); background: var(--accent-pale); border-color: var(--accent-line); }
+.moyu-outline .moyu-note { padding: 14px 7px 0; font-size: 11px; }
+.moyu-lesson.content-panel { padding: 25px; margin: 0; min-width: 0; }
+.moyu-lesson-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: #687782; font-size: 11px; }
+.moyu-lesson h3 { margin: 10px 0 20px; color: #274655; font-size: 23px; line-height: 1.5; }
+.moyu-lesson h4 { margin: 0 0 10px; font-size: 15px; line-height: 1.8; }
+#moyu-lesson-content { overflow-wrap: anywhere; }
+#moyu-lesson-content > * { margin: 18px 0; }
+.moyu-lesson-intro { font-size: 15px; line-height: 1.9; }
+.moyu-text-block { white-space: pre-line; }
+.moyu-text-list { margin: 10px 0; padding-left: 22px; line-height: 1.95; }
+.moyu-text-list li + li { margin-top: 7px; }
+.moyu-callout { padding: 17px 19px; border-left: 4px solid var(--accent); border-radius: 0 14px 14px 0; background: var(--accent-pale); line-height: 1.9; white-space: pre-line; }
+.moyu-equation { white-space: pre-line; font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace; color: #254e66; font-size: 16px; font-weight: 700; line-height: 2; }
+.moyu-details { padding: 12px 15px; border: 2px solid var(--line); border-radius: 14px; background: white; }
+.moyu-details summary { color: #46718a; font-weight: 800; font-size: 13px; cursor: pointer; }
+.moyu-details[open] summary { margin-bottom: 14px; }
+.moyu-details .moyu-details { margin: 12px 0; }
+.moyu-table-wrap { overflow-x: auto; }
+.moyu-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.moyu-table th, .moyu-table td { padding: 12px 10px; border: 1px solid var(--line); text-align: left; min-width: 88px; }
+.moyu-table th { color: #426174; background: var(--accent-pale); }
+.moyu-diagram { padding: 18px; border: 2px solid var(--accent-line); border-radius: 18px; background: #f7fcff; }
+.moyu-bars { display: grid; gap: 12px; margin: 18px 0; }
+.moyu-bar-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 35px; align-items: center; gap: 9px; }
+.moyu-bar-label, .moyu-bar-value { font-size: 13px; }
+.moyu-bar-track { height: 27px; background: #e9eff3; border-radius: 7px; overflow: hidden; }
+.moyu-bar-fill { height: 100%; min-width: 0; background: #1cb0f6; border-radius: 7px; transition: width .1s; }
+.moyu-bar-fill-secondary { background: #82c950; }
+.moyu-diagram-status { min-height: 52px; margin: 15px 0; color: #355568; font-size: 13px; font-weight: 650; line-height: 1.9; }
+.moyu-diagram-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--accent-line); }
+.moyu-diagram-controls > label { display: flex; flex: 1 1 180px; flex-direction: column; gap: 8px; font-size: 12px; font-weight: 750; }
+.moyu-diagram-controls input[type=range] { width: 100%; min-height: 30px; accent-color: var(--accent-dark); cursor: pointer; }
+.moyu-diagram-stepper { display: flex; align-items: center; gap: 8px; padding-top: 15px; }
+.moyu-diagram-stepper output { min-width: 28px; text-align: center; font-size: 15px; font-weight: 800; }
+.moyu-diagram-stepper .moyu-button { padding: 7px 11px; min-height: 38px; }
+.moyu-division-row + .moyu-division-row { margin-top: 19px; }
+.moyu-division-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 14px; }
+.moyu-division-group, .moyu-division-remainder { padding: 5px 8px; min-width: 30px; border: 1px solid var(--accent-line); border-radius: 6px; background: #d6f1ff; text-align: center; font-size: 12px; font-weight: 750; }
+.moyu-division-remainder { background: #fff1c9; border-color: #f2d881; }
+.moyu-question { padding: 20px; border: 2px solid #e8dfc1; border-radius: 18px; background: #fffdf4; }
+.moyu-question .eyebrow { margin-bottom: 8px; background: #fff2c6; color: #92722a; }
+.moyu-question > .moyu-details { margin-top: 16px; }
+.moyu-answer-form { display: flex; flex-wrap: wrap; align-items: end; gap: 13px; margin-top: 18px; }
+.moyu-answer-label { flex: 1 1 120px; font-size: 12px; font-weight: 800; }
+.moyu-answer-input-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.moyu-answer-input-row input { width: 100%; min-width: 60px; min-height: 44px; padding: 9px 12px; border: 2px solid var(--line); border-radius: 12px; background: white; }
+.moyu-answer-input-row input[aria-invalid=true] { border-color: #d88d73; }
+.moyu-answer-feedback { margin-top: 13px; font-size: 12px; font-weight: 750; line-height: 1.8; color: #466a2e; }
+.moyu-takeaway { padding: 18px 19px; background: #f1f8ed; border: 2px solid #d8e8ce; border-radius: 18px; }
+.moyu-takeaway h4 { color: #527d35; }
+.moyu-takeaway .moyu-text-list { margin-bottom: 0; font-size: 13px; }
+.moyu-lesson-navigation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 22px; border-top: 2px solid var(--line); }
+#moyu-reader { scroll-margin-top: 108px; }
+@media (max-width: 1100px) {
+    .moyu-layout { grid-template-columns: minmax(0, 1fr); }
+    .moyu-outline { position: static; max-height: none; padding: 14px; }
+    .moyu-outline nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .moyu-outline .moyu-note { display: none; }
+}
+@media (max-width: 600px) {
+    .moyu-course-card { align-items: stretch; flex-direction: column; gap: 20px; padding: 18px; }
+    .moyu-course-card h3 { font-size: 20px; }
+    .moyu-course-card > .moyu-button { width: 100%; }
+    .moyu-course-header { flex-direction: column; padding: 18px; }
+    .moyu-course-header h2 { font-size: 21px; }
+    .moyu-lesson.content-panel { padding: 19px 15px; }
+    .moyu-lesson h3 { font-size: 21px; }
+    .moyu-outline .moyu-button { font-size: 11px; }
+    .moyu-question, .moyu-diagram { padding: 15px 12px; }
+    .moyu-answer-form > .moyu-button { flex: 1 1 100%; }
+    .moyu-equation { font-size: 14px; }
+    .moyu-lesson-navigation .moyu-button:last-child { flex: 1; }
+    #moyu-reader { scroll-margin-top: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .moyu-bar-fill { transition: none; } }
