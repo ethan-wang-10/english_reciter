@@ -434,7 +434,7 @@
             details.dataset.unit = unitKey;
             details.open = expandedUnits.has(unitKey);
             const summary = node('summary', unit);
-            summary.appendChild(node('span', `${items.length} 篇`));
+            summary.appendChild(node('span', `${items.length} 项`));
             details.appendChild(summary);
             for (const item of items) {
                 const button = node('button', '', 'dictation-lesson');
