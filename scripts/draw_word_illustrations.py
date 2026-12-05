@@ -8,8 +8,10 @@ from functools import partial
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import sys
 
 from PIL import Image
@@ -19,6 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 from word_images import meaning_key
 from wordbank_v2 import format_single_sense_chinese, normalize_english_key
+from publish_word_illustrations import atomic_write, check_image, read_index
+from word_image_activity import activity, movement
 from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
@@ -566,6 +570,103 @@ FREQUENCIES = {
     7: ('一周七天每天都被勾选', '总是|总会|一直|始终|每次|每一天|每回|永远地|总是如此|一贯|一贯地|一直地|始终如一|永恒地|恒常地|总是会'),
 }
 
+DRAWINGS.update({
+    activity: {
+        'support': ('两个支柱在下方托住一块载重的板', '支持|支撑|托住|撑住|支持的|扶持|拥护|支援|支承|撑起|撑|力挺|后盾|维护'),
+        'mitigate': ('落下的圆球碰到软垫，冲击被缓冲', '缓冲|减缓|缓解|缓和|减轻|减弱|使减弱|削弱|降低冲击|减轻冲击|减轻压力|减少伤害|缓解的|缓和的|抵消|弱化|减轻影响|使缓和|使缓解|减轻程度'),
+        'restrain': ('正在向前移动的圆球被一道竖直挡板拦住', '抑制|遏制|克制|控制住|压制|束缚|约束|牵制|使受限制|抑止|制止的|制约|抑制的|拘束|管束|拴住'),
+        'restrict': ('圆球只能在两道挡板之间活动', '限制|限定|限制的|限于|局限|约限|限制在…内|局限于|关在一定范围内|限定范围|控制范围|局限性|管制|约束范围'),
+        'force': ('后面的力量把圆球沿着箭头推向指定方向', '强迫|强制|迫使|强迫的|强制的|逼迫|强加|施加压力|迫不得已|强迫做|逼使|不得不做'),
+        'control': ('牵引圆球的线使它的行动可以被控制', '控制|支配|管理控制|控制权|操纵控制|控制的|掌控|掌管|统治|支配的|控制作用|受控'),
+        'sustain': ('移动中的圆球下方一直有支柱支撑', '维持|持续|持续的|持久|保持住|维持住|继续保持|维系|稳定维持|持续不断|维持的|使持续|维持下去|连续保持|长久保持'),
+        'comply': ('圆球沿划定的路线前进，旁边画有勾号', '遵守|遵从|服从|依从|顺从|守规矩|依照|按照规定|遵守规定|符合规定|照规定办|遵循|遵守规则|遵守的|遵照|奉行规则'),
+        'violate': ('圆球越过了应当遵守的边线，旁边画有叉号', '违反|违背|违犯|违抗|不服从|违反规定|违反规则|背离|违背原则|违章|出界|违规|违规的|违反纪律'),
+        'avoid': ('圆球绕开路上的障碍，继续向前', '避免|避开|躲避|回避|逃避|绕过|躲闪|闪避|绕开|避让|避开障碍|躲开|避免的|规避|闪开|避而不谈'),
+        'adjust': ('三条滑杆的档位可以分别调节', '调整|调节|调试|校准|调准|调控|调整的|调节的|改动设置|调校|调节设置|修调|校调|设置的调整'),
+        'equalize': ('三条滑杆被移到了同一个位置', '使相等|使均衡|使平衡|拉平|等量化|均衡化|统一标准|调平'),
+        'contain': ('一个大框里容纳了几个圆点', '包含|含有|容纳|装有|盛放|包括在里面|所含|含量|内有|内含|包含的|容有|能装下'),
+        'include': ('框外的一个新圆点加入到框里', '包括|纳入|列入|计入|收录|编入|包罗|涵盖|包含在内|把…包括在内|包含进去|收入其中|列入范围|纳入范围'),
+        'exclude': ('箭头把一个圆点从框内移到框外', '排除在外|排除出去|隔离出去|分离出去|把…排除在外|排除掉|不列入|不算在内|不包括在内'),
+        'attain': ('途中几处小标记指向最后达到的星形目标', '达到|达成目标|达到预定目标|到达目标|达到水平|取得|取得成功|达到高度|到达预定地点|达至'),
+        'appear': ('前一格是空的，后一格出现了一颗星', '出现|呈现|现身|显身|浮现|显露出来|涌现|初次出现|显出身影|露面|现出|产生出来|显现出来|出现的'),
+        'disappear': ('前一格有一颗星，后一格变空了', '消失|消散|失踪|销声匿迹|逝去|消逝|不见了|不再出现|消隐|失去踪迹|衰隐|渐渐不见|没有踪影'),
+        'alter': ('圆形改变成了三角形', '改变|变化|转变|改变形态|改换|改变形式|变更|变成另一种|改动|改变的|更换|变得|改成|变为|变作|变化了的|转换|发生改变'),
+        'improve': ('昏暗的小星变成了更好的亮星', '改善|改进|提高|提高质量|改善的|改良|提升|提升质量|进步|进展|好转|变好|变得更好|精进|向好|逐步改善|日益进步|优化|改进质量'),
+        'deteriorate': ('明亮的大星变小变暗，旁边画有叉号', '恶化|退化|劣化|变坏|衰退|衰败|走下坡路|退步|每况愈下|恶化的|衰落|式微|病情恶化|恶化过程|变糟|变差|日渐衰落'),
+        'adapt': ('一个形状改成能放入凹口的形状', '适应|使适应|适合|符合|吻合|相符|适应新的情况|调整适应|适应性|适应的|合适的|适当的|合宜的|贴合|完全相符|相匹配|顺应'),
+        'manufacture': ('工具加工过后形成了运转的齿轮', '制造|生产|制作|制造的|加工|制成|做成|自制|创制|作成|产制|手工制造|批量制造|生产的|制造过程|工业制造'),
+        'decorate': ('素色板被加入一颗装饰星', '装饰|装饰品|点缀|装点|修饰|美化|装饰的|添装饰|妆点|饰物|装点的|加装饰'),
+        'remove': ('原来的方块被从框中移除', '删除掉|移除|清除|消除|移去|除去|弄掉|除掉|除去的|清理掉|挪开|清除的|清除掉|铲除|去除|剔掉'),
+        'dismantle': ('整块物件被拆成几部分', '拆除|拆解|拆卸|拆散|解体|撤除|卸开|拆开后分离|拆卸的|拆毁|拆掉|卸下|分解成部件'),
+        'fertilize': ('施肥过后，小苗越长越茂盛', '施肥|肥沃化|给…施肥|供肥|增肥'),
+        'recover': ('破损的盾牌重新恢复完整', '恢复原样|恢复正常|恢复完好|重新恢复|使恢复|恢复健康|使复苏|复苏的|使复原|使康复|重新振作|起死回生|恢复活力'),
+        'speed-up': ('第二格的箭头更长、更粗，表示速度加快', '加速|加快|提速|速度加快|加快速度|加速的|速度变快|使加速|使更快|加速运行|增速|加快进程|迅速推进|飞驰'),
+        'predict': ('前一格的图表被用来预测后一格日历的情况', '预测|预料|预报|预见|预期|预言|预先知道|预知|预测的|预见的|预报的|预先估计|料想|预想|预测未来|预见未来|未来预测|预感到'),
+        'clarify': ('原本的问号变成可以看清的图形', '澄清|讲清楚|使明白|说清楚|说明清楚|阐述|使清楚|澄清的|阐明问题|说明疑问|解释清楚|弄清楚|搞清|弄清'),
+        'prohibit': ('前进路线到了红色竖线处，被禁止继续', '不准|不允许|禁阻|制止|阻止|防止|禁止进入|禁止通过|拦截|阻挠|劝阻|予以禁止|禁止做某事|阻止某事|限制通行'),
+        'give': ('所需的工具被交给等着的人', '提供|供应|供给|供奉|配备|装备|递送物件|给予支持|支持供给|提供的|使得到|给…提供|提供所需|供养|供应的|供物|提供帮助'),
+        'obtain': ('一颗代表成果的星被交到自己手里', '获得|获取|收获|收得|得到|取得的|赢来|获取的|求得|博得|拿到|获得物|得以取得|被授予|挣得|获得所需'),
+        'store': ('硬币被存进罐子供以后使用', '储存|贮存|保存|保藏|存放|保留|保管|留存|储藏|贮藏|存储|储备|储藏的|保存的|备存|积存'),
+        'return': ('人物把之前收到的东西装入信封送回去', '归还|退还|偿还|返还|还给|送还|交回|归回|还回|归还的|报偿|赔还|还款'),
+        'earn': ('劳动所用工具带来赚到的硬币', '挣钱|赚钱|赚取|所得工资|工资|薪水|薪金|薪酬|薪资|劳动报酬|工钱|报酬|应得收入|收入报酬|工作的收入|获利|收益|盈利'),
+        'purchase': ('用硬币支付价签上的货款', '买|购买|买下|买入|购置|采购|买到|购进|买卖的购买|买货|购得|购买的|购买商品'),
+        'share': ('一份材料被分发给一群人', '共享资料|公开分享|分发资料|发表给公众|向众人公开|共用资料|散发材料|向大家分发|分配给多人|与他人分享'),
+        'arrive': ('人物到达箭头所指的目的位置', '到达|抵达|到来|来到|来到目的地|到站|到场|来到那里|到达的|到达时刻|抵达目的地|到|抵达的|走到|达到某处'),
+        'live': ('人物到房屋里面居住', '居住|住|住在|住下|居留|寓居|安家|住进|留居|住的|寓所里住|栖居|居于'),
+        'work': ('有人拿起工作所用的工具', '工作|干活|劳动|劳作|做事|干|务工|做工|上班|工作中的|工作的|做劳动'),
+        'enroll': ('人物被登记到名单中', '注册|登记注册|登记加入|报名|报名参加|登上名单|选登|登记入册|登记在册|入学报名|注册报名|录取|加入名单'),
+        'survey': ('用放大镜检查记录着结果的图表', '调查|调研|调查研究|调查的|勘测|勘察|勘查|调查情况|普查|问卷调查|探查|查究|调查对象|侦查|查探'),
+        'design': ('从一个待解决的问题画出一页设计稿', '设计|构思|拟订|拟订方案|画设计稿|设计的|构想方案|设计规划|设计方案|制图|设计构思'),
+        'show': ('把材料摆出来让人看见', '展示|展出|陈列|展览|演示|表明|展现|出示|展现出来|拿给人看|展示的|呈示|使看见'),
+        'practice': ('通过反复练习，逐渐靠近靶心', '练习|训练|演练|操练|锻炼|习练|练|练习的|练习题|练习过程|练就|习得|训练过程|练习动作|演习'),
+        'review': ('用放大镜重新看过已经写好的资料', '复习|回顾|重温|再看一次|复查|重读|回看|检讨|复习的|审视过往|重新检查|复验|复习回顾|重新审查'),
+        'calculate': ('用测量工具和数据图表求出结果', '计算|算|算出|运算|测算|计算出|算一算|核算|合计计算|统计计算|算帐|计算的|算值|演算'),
+        'interpret': ('把资料的内容转换成能够说出来的话', '翻译|口译|转译|译|译文|译成另一种语言|转述原意|翻译的|转写为另一语言|译成|译稿'),
+        'persuade': ('两个人交谈后，对方用勾号接受了意见', '说服|劝说|劝服|劝导|劝告|说动|游说|规劝|说服的|给予劝告|劝人同意|劝告的|劝谏|使相信|劝解'),
+        'apologize': ('一方说出道歉的话，主动向另一方表达歉意', '道歉|致歉|表示歉意|赔礼道歉|赔不是|歉意|道歉的|赔礼|向人道歉'),
+        'forgive': ('之前的叉号被表示宽恕的爱心代替', '原谅|宽恕|饶恕|宽免|赦免|饶过|谅解过错|原宥|宽宥|谅解|原谅的|表示宽恕|饶了'),
+        'celebrate': ('两个人用星光和勾号庆祝一件好事', '庆祝|祝贺|庆贺|喝彩|恭喜|贺喜|欢庆|庆典|庆祝活动|祝贺的|庆祝的|鼓掌庆祝|庆贺的'),
+        'acknowledge': ('交谈中出现勾号，表示承认所说的内容', '承认|肯定|应认|公认|承认的|坦承事实|认可事实|确认事实|承认某事|表示肯定|自认'),
+        'entice': ('把一颗星作为诱饵，吸引另一个人过来', '诱惑|引诱|诱使|诱引|诱骗|吸引|招引|诱导|吸引的|引人|有吸引力的|诱人的|诱蛊|诱哄'),
+        'suspect': ('一个人在观察，旁边出现怀疑的问号', '猜疑|疑忌|猜忌|怀疑有问题|怀疑对象|对…起疑|起疑|心生疑虑|疑心|疑心重的|有疑心的'),
+        'deceive': ('掩盖真实面目的面具旁出现不真实的话', '欺骗|哄骗|骗人|愚弄|欺诈|骗|诓骗|欺瞒|蒙骗|诡计|诡诈|诳骗|蒙蔽|诈欺|欺骗行为|骗人话|说谎|撒谎|谎言|骗人地'),
+        'annoy': ('响声让对面的人明显不悦', '打扰|烦扰|烦恼|使烦恼|惹恼|恼怒|烦闷|恼火|烦恼的|使人烦恼|令人烦恼的|烦人的|讨厌的|使厌烦'),
+        'mock': ('一个人用取笑的话伤害另一个人', '嘲笑|讥笑|取笑|讥讽|嘲弄|揶揄|奚落|挖苦|轻蔑|鄙视|蔑视|轻视|藐视|讽刺|讽刺的|嘲讽|嘲笑的|冷嘲热讽|讥诮'),
+        'admire': ('一个人在欣赏另一个人，画面有爱心', '崇拜|崇敬|尊重|敬礼|尊崇|钦敬|尊重的|尊崇的|敬奉|景仰的人|膜拜'),
+        'encourage': ('一个人鼓励另一个人获得进步', '鼓励|鼓舞|鼓励的|勉励|鼓劲|勉勖|使振奋|使鼓舞|令人鼓舞的|鼓舞人心的|鼓励的话|鼓舞的|激励上进|鼓励人'),
+        'disturb': ('响声打断了另一个人的注意力', '干扰|扰乱|骚扰|干涉|介入|干扰的|使受干扰|搅扰|妨害|侵扰|横加干预|搅乱|捣乱|干扰注意力'),
+        'appreciate': ('向对方表示自己的好感和肯定', '欣赏的|对…感激|鉴赏|赞赏的感受|欣赏的态度|肯定别人'),
+        'compromise': ('两个不同的意见最后通过握手达成折中', '妥协|折中|折衷|让步|退让|妥协的|互相让步|作出让步|调解|仲裁|达成折中|调停|息争'),
+        'call-for': ('手持喇叭向另一个人呼吁行动', '呼吁|号召|倡议|召集|呼唤|召唤|呼请|大声号召|呼吁的|呼请响应|倡导行动'),
+        'propose': ('交谈时提出一个新想法', '建议|提议|提出建议|提出|建议的|建议书|建议内容|献议|提出方案|建议采用的方法'),
+        'admit': ('从叉号变成勾号，承认原来的过错', '招认|供认|坦白|坦承|坦白交代|承认过错|供述|承认错误|认错|认罪|自白'),
+        'reject': ('在交谈中对不实内容画了叉号', '申辩|否认说法|矢口否认|公开反驳|争辩否定|不承认说法'),
+        'favor': ('在两个对象之间对其中一个格外偏爱', '偏爱|偏袒|袒护|宠爱|宠幸|偏向|偏心|喜欢某一个|喜欢|尤其喜欢|偏爱某个|优待'),
+        'reconcile': ('先有分歧，随后握手和好', '和好|和解|调和关系|言归于好|恢复友好|和睦相处|重新和好|消除分歧|调解关系'),
+        'greet': ('两人见面后向彼此打招呼', '打招呼|问候|致意|向…问好|问好|迎接|招呼|打个招呼|向…致意|向人问候'),
+        'defy': ('一个人采取明确的抵抗立场', '抵抗|抵制|反抗|抗拒|抗争|抗御|对抗压力|反抗的|与…抗争|抵御|予以抵制'),
+        'hush': ('两个人之间原来的声音安静下来', '使沉默|噤声|使不出声|保持安静|叫人安静|停下声音|停止说话|压住声音|让…安静'),
+        'comfort': ('有人安慰对方的悲伤，画面有泪珠和爱心', '安慰|安抚|抚慰|宽慰|安慰的|使安心|安顿情绪|安抚的|劝慰|慰藉|同情|怜悯|同情的'),
+    },
+    movement: {
+        'walk': ('一个人的双腿交替向前迈步', '走路|步行|行走|散步|漫步|走|步行的|步行前进|慢步行走|踱步|踱|走动|徒步行走'),
+        'run': ('一个人身体前倾，迈大步向前跑', '跑|跑步|奔跑|奔|跑得快|飞跑|快跑|奔走|疾跑|小跑|慢跑|向前跑'),
+        'crawl': ('一个人的手和膝盖着地向前移动', '爬行|匍匐|匍匐前进|爬着走|趴着移动'),
+        'climb': ('一个人手脚配合，沿梯子向上爬', '爬|上爬|爬梯子|沿着…爬上|攀上去|爬上梯子'),
+        'swim': ('一个人在水里挥舞手臂游动', '游泳|游|游水|在水里游|水中游动'),
+        'sit': ('一个人坐在椅子上，两腿向下弯曲', '坐|坐下|坐着|坐在…上|坐下来|就座|落座|坐姿'),
+        'stand': ('一个人站直，双脚落在地面上', '站立|站|站着|站起|站起来|起身|直立的|直立|立着|直立地|直立的站姿'),
+        'lie': ('一个人的身体平躺在平台上', '躺|躺下|躺着|横卧|平躺|仰卧|躺平|平卧'),
+        'bend': ('一个人把上身向前弯下去', '弯腰|向前弯腰|俯身|低头弯腰|弯下身子|弓身|屈身|倾身'),
+        'carry': ('一个人抱着盒子向前走', '携带|搬运|搬|提着|抱着走|携|携带的|搬动|搬送|带在身边|负载|负重走|随身携带'),
+        'throw': ('一个人把手里的球抛了出去', '扔|抛|投掷|掷|丢出去|抛出|扔出|投|丢|投球|投出'),
+        'catch': ('飞过来的球被一双手接住', '接住|接|接球|接到|接住球|抓住飞来的物体|把球接住'),
+        'dance': ('一个人伸展四肢跳舞，身边有星星', '跳舞|舞蹈|起舞|跳舞的|共舞|舞动身体'),
+        'wave': ('一个人举起手向外挥动', '挥手|摆手|招手|挥手示意|挥手致意|挥手告别'),
+        'kneel': ('一个人弯着腿跪在地面上', '跪下|下跪|跪|跪着|跪倒|单膝跪下|屈膝'),
+    },
+})
+
 CONCEPTS = {
     ('seed',): ('一颗有纹理的种子', '种子|籽|种籽|植物种子'),
     ('sprout',): ('一棵刚长出叶片的小芽', '芽|嫩芽|新芽|幼芽|幼苗'),
@@ -843,11 +944,16 @@ def save_drawing(drawer, assets):
             raise ValueError('Unexpected illustration format')
         check.verify()
     name = hashlib.sha256(image).hexdigest()[:24] + '.webp'
-    (assets / name).write_bytes(image)
+    path = assets / name
+    if path.exists():
+        if check_image(path) != image:
+            raise ValueError(f'Image collision: {path}')
+    else:
+        atomic_write(path, image)
     return name
 
 
-def build(bank, output):
+def build(bank, output, previous=None):
     definitions = drawing_catalog()
     source_files = ('words.csv', 'words_v2.json')
     source_digests = {name: hashlib.sha256((bank / name).read_bytes()).hexdigest() for name in source_files}
@@ -859,6 +965,9 @@ def build(bank, output):
         raise ValueError('The source word bank changed during the read')
     assets = output / 'assets'
     assets.mkdir(parents=True, exist_ok=True)
+    previous_assets = previous / 'assets' if previous else None
+    previous_index = read_index(previous_assets / 'catalog.json') if previous_assets else {}
+    reused_files = set()
     rendered = {}
     index = {}
     needs_art = []
@@ -869,6 +978,25 @@ def build(bank, output):
         complete = True
         for sense in senses:
             total_senses += 1
+            key = meaning_key(sense['display'])
+            approved = previous_index.get(english, {}).get(key)
+            if approved:
+                filename = approved['file']
+                if filename not in reused_files:
+                    source = previous_assets / filename
+                    target = assets / filename
+                    check_image(source)
+                    if target.exists():
+                        check_image(target)
+                    else:
+                        try:
+                            os.link(source, target)
+                        except OSError:
+                            shutil.copyfile(source, target)
+                    reused_files.add(filename)
+                index.setdefault(english, {})[key] = approved
+                covered_senses += 1
+                continue
             match = match_drawing(definitions, sense['meaning'])
             if match is None:
                 complete = False
@@ -877,7 +1005,7 @@ def build(bank, output):
             drawer, alt = match
             if drawer not in rendered:
                 rendered[drawer] = save_drawing(drawer, assets)
-            index.setdefault(english, {})[meaning_key(sense['display'])] = {'file': rendered[drawer], 'alt': alt}
+            index.setdefault(english, {})[key] = {'file': rendered[drawer], 'alt': alt}
             covered_senses += 1
         full_words += complete
     (assets / 'catalog.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -894,7 +1022,8 @@ def build(bank, output):
         'senses': total_senses,
         'illustrated_senses': covered_senses,
         'missing_senses': len(needs_art),
-        'image_files': len(set(rendered.values())),
+        'image_files': len(reused_files | set(rendered.values())),
+        'reused_image_files': len(reused_files),
         'full_coverage': not missing_words,
     }
     (output / 'coverage.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
@@ -905,9 +1034,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bank', type=Path, required=True, help='Directory containing public words.csv and words_v2.json.')
     parser.add_argument('--output', type=Path, required=True, help='Output folder for WebP assets and coverage reports.')
+    parser.add_argument('--reuse', type=Path, help='Keep exact word and definition matches from an approved build.')
     parser.add_argument('--require-complete', action='store_true', help='Require at least one matching drawing for every word.')
     args = parser.parse_args()
-    report = build(args.bank, args.output)
+    report = build(args.bank, args.output, args.reuse)
     print(json.dumps(report, ensure_ascii=False))
     return int(args.require_complete and not report['full_coverage'])
 
