@@ -3,6 +3,7 @@
 from math import cos, pi, sin
 
 from word_image_concepts import motif
+from word_image_measures import number_label
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
 
 
@@ -82,6 +83,293 @@ VIGNETTES = {
     ('day', 'dusk', 'arrow'): ('天边的太阳逐渐降到地平线附近，天空颜色变暗', '黄昏|暮色|薄暮|日暮|黄昏时分'),
 }
 
+VIGNETTES.update({
+    ('result-dotted', 'question rising-chart', 'dotted'): ('读完掌握的线索后，对可能出现的趋势作出推测', '推测|推想|猜测|揣测|推测结果'),
+    ('pieces', 'fitted', 'dotted'): ('一个小方块向下插进两个物体之间的空位', '插入|嵌入|插入到中间|把…插进去|插进|插入动作'),
+    ('target', 'joy star', 'arrow'): ('人物见到期待参与的活动后露出热切而高兴的表情', '热情|热情的|热心的|充满热情的|满怀热情|热情高涨'),
+    ('speech pointer', 'person hand-stop', 'arrow'): ('一人一再向另一人发号施令', '专横的|专横|蛮横专断|强硬专断'),
+    ('warning', 'warning light-rays', 'different'): ('一个小问题变成需要高度留意的警报', '严重的|严重地|程度严重|情况严重|严峻的|严峻'),
+    ('mold-food', 'sad', 'arrow'): ('碰到让人不舒服的事物时露出不快的表情', '令人不快的|不愉快的|不愉快|令人不悦的'),
+    ('balance-biased', 'rising-chart', 'association'): ('其中一方在比较和变化趋势上占上风', '优势|占优势|占上风|处于优势|主导优势'),
+    ('person speech', 'many-speeches', 'arrow'): ('一个人接连说了很多话，旁边有好几个话语框', '健谈的|爱说话的|话多的|多话的|善于交谈的'),
+    ('path-choice', 'decided', 'arrow'): ('事情到关键处时，从两条路中明确选出一条', '决定性的|起决定作用的|举足轻重的决定|决定性'),
+    ('path-choice', 'warning', 'association'): ('前方路口标出一道危险的警示符号', '危险的|危险性高的|险恶的|有危险的|险峻的'),
+    ('time-empty', 'time-event', 'arrow'): ('时间线上原本空白的一格出现了一件事的标记', '发生|发生了|事件发生|事变发生'),
+    ('ordinary', 'odd', 'different'): ('几件形状相近的物品中，有一件与周围格外不同', '古怪的|奇特的|怪异的|怪诞的|稀奇古怪的'),
+    ('person clock', 'target heart', 'arrow'): ('一个人把时间和心力投入在同一个目标上', '奉献|献身于|献给|献出|贡献自己|全心投入|专心致力于'),
+    ('two-opponents', 'conflict', 'arrow'): ('两个人向中间逼近，准备用对抗解决分歧', '好斗的|好争斗的|爱争斗|喜好争吵'),
+    ('empty-outline', 'present-object', 'different'): ('左边只有空轮廓，右边确实有一个可见的物体', '存在|存在的事实|确实存在|实际存在|存在着'),
+    ('spread-small', 'spread-large', 'arrow'): ('图形从一个小区域扩展到四周大片区域', '广泛的|遍及各处的|广泛|范围广的|遍布的|广泛分布的'),
+    ('eye heart', 'person', 'association'): ('眼睛和心形分别代表知觉和感受', '感觉|感受|体感|感到|感觉到|知觉'),
+    ('scattered', 'lens check', 'arrow'): ('在散落的物件中仔细搜寻，直到找到目标', '搜寻|寻找|找寻|查找|寻觅|搜找|摸索寻找'),
+    ('hand-object', 'placed-object', 'arrow'): ('手把举起的小物件放到平面上', '放置|放下|放到某处|置于|摆放到|把…放好'),
+    ('path-choice', 'joined-path', 'arrow'): ('不同路线绕行过后仍然通往同一个终点', '无论如何|无论怎样|不管怎样|不管如何|无论怎样都|无论哪种情况'),
+    ('joy', 'walking light-rays', 'arrow'): ('人物带着愉快的表情，动作幅度大而有精神', '活泼的|有活力的|活跃的|活泼|活泼有生气|充满活力的'),
+    ('two-opponents', 'conflict light-rays', 'arrow'): ('两边激烈对峙，中间的线条表现紧张程度增大', '激烈的|激烈|激烈地|激烈程度高|激烈激动的'),
+    ('speech pointer', 'crowd light-rays', 'arrow'): ('向多个人喊话，带动整群人的情绪和行动', '煽动|挑动|煽动起来|怂恿他人'),
+    ('tool document', 'finished-object', 'arrow'): ('制作人熟练使用工具，把设计做成整齐的成品', '熟练的|熟练|娴熟的|精通的|有技能的|技术熟练的|熟练地'),
+    ('samples', 'selected-feature', 'arrow'): ('众多属性中，用箭头指出最能识别物体的一处', '特征|鲜明特征|特质|特性|独有特征|标志性特征'),
+    ('person heart', 'star gift', 'arrow'): ('用心形和一份礼物表达对另一人的祝愿', '祝福|祝愿|祈福|为…祝福|美好的祝愿'),
+    ('hidden-object', 'question', 'dotted'): ('有一个被遮住的物件，暂时不清楚是什么', '神秘的|神秘|难解的|谜一般的|隐秘难解的'),
+    ('hand-object', 'fallen-object', 'arrow'): ('手没有拿稳东西，小物件从手边滑落', '笨拙的|笨手笨脚的|不灵巧的|动作不灵活的|拙劣笨拙'),
+    ('large-parcel', 'person sweat', 'association'): ('尺寸过大的箱子让搬运它的人很难移动', '笨重的|庞大笨重的|难移动的|搬起来很费力的'),
+    ('person checklist', 'group chart', 'arrow'): ('负责人对照计划给团队安排任务和时间', '管理|组织管理|管理工作|管理活动|行政管理|统筹管理'),
+    ('person', 'tool document', 'association'): ('一个人物和日常工作用的工具、资料放在一起', '职业|工作职业|从事的工作|专业职业'),
+    ('question tool', 'person check', 'arrow'): ('遇到问题时，当事人有办法把任务完成', '能力|胜任能力|才干|才能|有能力的|能够胜任的|胜任的'),
+    ('warning', 'reject life', 'arrow'): ('一种危险旁边标出生命中断的示意', '致命的|可能致命的|会致死的|致命危险'),
+    ('warning', 'person shield', 'arrow'): ('人物面对危险，举起护具保护其他人', '英勇的|英雄般的|英勇|表现英勇|英勇无畏的'),
+    ('person', 'walking hand-object', 'association'): ('人物做出的走路和拿东西等动作放在一组', '行为|行为举止|举止行为|行动表现'),
+    ('coins', 'grab-all', 'arrow'): ('有人伸手把几份钱都往自己这边拉', '贪婪的|贪心的|贪得无厌的|贪婪|贪心|贪欲'),
+    ('person crown', 'house flag', 'association'): ('有冠饰的人站在传统的宅邸和家族标志旁', '贵族|贵族的|贵族阶层|贵族身份'),
+    ('food-plate', 'person', 'association'): ('餐盘上有几类日常食物', '食物|食品|可食用的东西|吃的食物|食用之物'),
+    ('small-parts', 'lens check', 'arrow'): ('做一件细小的工作时，逐项检查是否准确', '一丝不苟的|十分仔细的|细致的|细致入微的|严谨细致'),
+    ('eye', 'flash-object', 'arrow'): ('视线只短暂扫过一个很快移走的物件', '一瞥|瞥见|扫一眼|短暂一看|一眼看见'),
+    ('ordered', 'matched', 'association'): ('两排物件的形状、位置和颜色都相同', '一致性|统一性|一致|互相吻合'),
+    ('rising-chart', 'falling-chart', 'different'): ('对比原有趋势和不利的下降趋势', '不利的|不利|不利于|有负面影响的'),
+    ('person hand-stop', 'walking', 'pause'): ('有人被要求出发，先伸手表示犹豫和不愿意', '不情愿的|不愿意|勉强的|心不甘情不愿|不愿意的'),
+    ('laws', 'angry', 'association'): ('严厉的人板着脸指出规则不可违背', '严厉的|严厉|严苛的|严厉地|态度严厉'),
+    ('group', 'chairperson', 'arrow'): ('围在桌边的几个人中，主持会议的人被标记出来', '主席|会议主席|主持会议的人|会议主持'),
+    ('plain-page', 'theme-focus', 'arrow'): ('一页内容中与同一个主题相关的几处被标出', '主题|中心主题|主旨|主要题材|中心思想|主要话题'),
+    ('people', 'gesture-pair', 'association'): ('一个人的身体朝向和手势显示其举止', '举止|仪态|举止仪态|举止表现'),
+    ('calendar', 'time-event', 'association'): ('日程上标出发生的一件事', '事件|发生的一件事|事情|一个事件'),
+    ('person speech', 'two-voices', 'both'): ('两个人把各自说的话交换给对方', '交流|交流信息|互相交流|沟通交流|交谈沟通|交流沟通'),
+    ('seed', 'factory output', 'arrow'): ('由最初的投入输出一件新的成品', '产生|生成|生成的过程|形成产物|把…生产出来'),
+    ('family-tree', 'relative-focus', 'association'): ('一张有连接线的家庭图圈出其中一位亲属', '亲属|亲戚|亲族|亲人|有亲属关系的人'),
+    ('ceremony', 'people', 'association'): ('几个人到场一起完成一种有顺序的仪式', '仪式|礼仪仪式|典礼|举行仪式|仪式活动'),
+    ('two-people', 'handshake', 'association'): ('两个伙伴站在一起并握手', '伙伴|同伴|搭档|一起做事的伙伴|结伴的人'),
+    ('calendar', 'meeting', 'arrow'): ('日程上安排的时间到了，参与者围在一张桌旁开会', '会议|开会|会议会谈|聚会讨论|举行会议'),
+    ('document check', 'document reject', 'different'): ('一份带确认标记的真文件旁是一份仿造的文件', '伪造|伪造文件|伪造的|伪造品|仿冒|造假'),
+    ('map-grid', 'map-pin', 'arrow'): ('网格平面上标出一个特定的点', '位置|地点|所处位置|所在处|所在的位置'),
+    ('calendar', 'repeat-ticks', 'arrow'): ('同一个动作反复出现在好几天的日程中', '使习惯|适应习惯|养成习惯|惯于|习惯于'),
+    ('walking', 'bandage', 'arrow'): ('人原先在走路，受伤后脚踝缠上绷带', '使受伤|伤害到身体|弄伤|受了伤|造成受伤'),
+    ('gear check', 'broken-gear reject', 'arrow'): ('原本运转的设备失去正常作用', '使失效|使不起作用|使无效化|使丧失功能'),
+    ('plain-page', 'familiar-page', 'arrow'): ('同一份资料在多次接触后变得认识和熟悉', '使熟悉|使了解|让…熟悉|熟悉起来|熟悉某物'),
+    ('speech', 'surprise', 'arrow'): ('突如其来的消息使人物睁大双眼、张开嘴', '使震惊|使惊愕|让人震惊|使感到惊讶'),
+    ('rock-slope', 'eroded', 'arrow'): ('水多次冲过岩石，表面逐渐磨出凹槽', '侵蚀|侵蚀作用|冲蚀|水流侵蚀|逐渐侵蚀'),
+    ('parcel', 'hidden-grab', 'arrow'): ('一双手趁无人留意时悄悄拿走物件', '偷窃|偷走|盗窃|窃取|偷取'),
+    ('person group', 'chin-up', 'different'): ('两个人站在一起，抬着下巴的人显出傲慢的姿态', '傲慢的|自大的|傲慢|倨傲|目中无人的|高傲的'),
+    ('walking', 'door-shop', 'arrow'): ('一位来客走向向顾客开放的商店', '光顾|来店|到店光顾|经常光顾'),
+    ('plain-page', 'focus-reader', 'arrow'): ('正在阅读的人一直看着书，身边的动静没有打断阅读', '全神贯注的|全神贯注|专注的|专心的|注意力集中的'),
+    ('two-people', 'lock speech', 'association'): ('两个人把共同商议的一段话保密起来', '共谋|串通|合谋|秘密合谋|密谋合作'),
+    ('speech', 'topic-focus', 'association'): ('话语中用记号指出正在谈的主题', '关于|有关|就某主题而言|与…有关|涉及该主题'),
+    ('two-people', 'wave-goodbye', 'arrow'): ('原本见面的两个人分别离开，其中一人挥手告别', '再见|告别|道别|辞别|挥手道别'),
+    ('speech pointer', 'offended', 'arrow'): ('一句话说出来后，旁边的人露出被冒犯的表情', '冒犯|冒犯别人|惹人不快|得罪|冒犯行为'),
+    ('person parcel', 'value-offer', 'arrow'): ('对摆出来的物件，买方提出愿意支付的价格', '出价|报价|提出价格|对…出价|竞价'),
+    ('raised-tool', 'impact', 'arrow'): ('举起的工具落下，并在接触的地方画出撞击线', '击打|打击一下|敲打|击中物体|敲击'),
+    ('law-page', 'verdict', 'arrow'): ('查阅案卷后，用法槌和结论文件表示作出裁决', '判决|裁决|司法判决|定罪判决|作出判决'),
+    ('sample-circle', 'lens check', 'arrow'): ('看清眼前的事物以后作出判断', '判断|断定|作出判断|判断力'),
+    ('pointed', 'punctured', 'arrow'): ('尖物穿过薄片，薄片上留下一个小孔', '刺穿|刺破|穿孔|穿透薄片|扎穿'),
+    ('sound-waves', 'ears', 'arrow'): ('尖锐的声波出现后，旁边的人捂住耳朵', '刺耳的|尖而刺耳的|刺耳|声音尖利的|声音刺耳'),
+    ('large-bar', 'small-bar', 'arrow'): ('原来标出的一整段被缩减，只剩下一段较短部分', '削减|裁减|减少开支|缩小规模|削去一部分'),
+    ('warning', 'warning stack', 'arrow'): ('原先的一项警告加重成多项警告', '加剧|恶化加剧|更加严重|使更严重|加重事态'),
+    ('bridged-slats', 'reinforced', 'arrow'): ('桥板下原先单独的一条支撑增加为两条', '加强|加固|增强|强化|使更牢固'),
+    ('walking', 'hill-climb', 'arrow'): ('人物朝着山顶费力攀登，一步一步接近目标', '努力|作出努力|尽力|尽力而为|付出努力'),
+    ('mixed-shapes', 'distinct-shapes', 'arrow'): ('混在一起的圆形和方形按形状分到两处', '区分|分辨|辨别|区别开|区别对待|辨认不同之处'),
+    ('lower-level', 'upper-level', 'arrow'): ('同一物件从原有级别移动到更高一级', '升级|升级了|升级过的|上升一级|升一级|提高档次'),
+    ('speak-mouth', 'sound-waves', 'arrow'): ('人的嘴唇张开，声音从口部发出', '发音|用嘴发音|读音|发出语音|语音发声'),
+    ('event-pair', 'speech', 'arrow'): ('先后发生的几件事用话语按顺序讲出来', '叙述|讲述|记述|讲一个事情|叙说|复述故事'),
+    ('toy-bear', 'heart joy', 'arrow'): ('看见一只圆圆的玩具熊时露出喜爱的表情', '可爱的|惹人喜爱的|讨人喜欢的|可爱迷人的'),
+    ('plain-page question', 'check-text', 'arrow'): ('本来不明白的说明经过理解后，每一点都读懂了', '可理解的|能理解的|可以理解的|读得懂的'),
+    ('shield', 'equal-balance check', 'association'): ('有保护作用的物件经过多次检查仍然稳定可靠', '可靠的|可信赖的|值得信赖的|能够依靠的|可靠|靠得住'),
+    ('two-people', 'work group', 'association'): ('两人在同一处工作，旁边摆着团队使用的工具', '同事|同事关系|工作伙伴|共事的人'),
+    ('plain-page', 'critical-page', 'arrow'): ('有人把一份文件里每一点小瑕疵都圈出来批评', '吹毛求疵的|挑毛病的|吹毛求疵|过分挑剔的'),
+    ('person', 'name-tag', 'arrow'): ('人物旁贴上一个表示名字的标签', '命名|取名|给…命名|为…起名|起名字'),
+    ('path-choice', 'turn-back', 'both'): ('在左右两条选择之间来回改变决定', '善变的|反复无常的|变来变去的'),
+    ('crowd', 'many-waves', 'arrow'): ('几个人聚在一起发出很多响声', '喧闹的|喧嚣的|吵闹的|吵吵嚷嚷的|喧嚷'),
+    ('person', 'jail', 'arrow'): ('有人被关在有栏杆的房间里', '囚犯|犯人|被关押的人|监禁|关押|被监禁'),
+    ('person question', 'dead-end', 'dotted'): ('几道难题阻碍一个人继续做下去', '困扰|使困扰|使受困'),
+    ('group', 'among', 'association'): ('金色的小人在一群小人的中间', '在…之中|在…之间的一群中|位于…当中|当中|在…当中'),
+    ('path-choice', 'decided person', 'arrow'): ('即使还有另一条路，人也明确决定走选中的这一条', '坚决的|坚定的|坚定不移的|下定决心的|坚决|果断'),
+    ('many-stores', 'one-store', 'arrow'): ('原先有几家供应者，最后只有一家控制供应', '垄断|市场垄断|独家控制|独占市场'),
+    ('grave', 'memorial flowers', 'association'): ('墓穴已经被覆土，旁边摆着纪念花朵', '埋葬|下葬|安葬|土葬'),
+    ('simple-form', 'complex-form', 'focus-left'): ('先画出的几个简单部件是后续整体的基础', '基本的|基础的|最基本的|根本的组成|基础性的'),
+    ('soft-shape', 'formed-shape', 'arrow'): ('一团软材料被捏成有清楚轮廓的形状', '塑造|成形|使成形|把…塑成|造型'),
+    ('law-page', 'penalty', 'arrow'): ('规则一侧的叉号导致需要交一项罚金', '处罚|惩罚|罚款|受罚|受到处罚'),
+    ('wilted', 'sprout sun', 'arrow'): ('枯萎过的地方重新长出新芽', '复兴|恢复生机|重获生机|再次兴盛'),
+    ('seed', 'fruitful-tree', 'arrow'): ('树长成之后结出了许多果实', '多产的|丰产的|产量高的|多结果的'),
+    ('plant', 'thorny', 'different'): ('和普通叶子相比，右边植物有许多突出的小刺', '多刺的|有刺的|带刺的'),
+    ('small-bar', 'exaggerated', 'arrow'): ('原本不大的高度被画得比实际值大许多', '夸大|夸张|夸说|夸大其词|言过其实'),
+    ('gift', 'surprise star', 'arrow'): ('一个出乎预料的好结果令人惊叹', '奇迹|惊奇的事|不可思议的事|令人惊叹的事'),
+    ('person speech', 'praise-extra', 'arrow'): ('讲话的人用多颗星形表示过分的称赞', '奉承|吹捧|阿谀|谄媚|恭维'),
+    ('adult-child', 'mother-focus', 'association'): ('家庭里的孩子站在母亲身边，母亲被标出', '妈妈|母亲|母亲的|母亲本人'),
+    ('group', 'committee-table', 'association'): ('几名成员围着一张桌子讨论并作记录', '委员会|专门委员会|议事委员会|委员会成员组成'),
+    ('crowd', 'alone', 'different'): ('人群之外有一个独自坐在一边的人', '孤独的|孤单的|孤独|孤独地|独自一人的'),
+    ('noisy-area', 'peaceful-garden', 'different'): ('与嘈杂的一边相比，花园的一边安静下来', '宁静的|静谧的|宁静|寂静无声的'),
+    ('tool', 'installed', 'arrow'): ('零件已经嵌到指定位置并固定好', '安装|装设|安装好|安装过程|把…装上'),
+    ('parcel', 'container-open', 'association'): ('打开的容器里装着几个待收纳的物件', '容器|盛物的器具|盛装用的器皿|容纳器具'),
+    ('narrow-room', 'wide-room', 'different'): ('同样的两件物品放在宽敞的房间里，周围仍留有空地', '宽敞的|宽大的|空间宽阔的|地方宽裕的'),
+    ('small-house', 'landscape-scene', 'association'): ('一间带尖屋顶的小房子坐落在树和草地之间', '小屋|小木屋|茅舍|乡间小屋|简陋小屋'),
+    ('speech pointer', 'offended reject', 'arrow'): ('尖刻的话像一根细箭一样伤到了旁边的人', '尖刻的|尖刻|刻薄的|言辞尖刻|说话刻薄的'),
+    ('house', 'people in-house', 'association'): ('房屋内的几个人在这里生活', '居民|居住者|当地人|当地居民|居住的人'),
+    ('person', 'owned-tag', 'association'): ('标签把这一件物品和它的主人连在一起', '属于|归…所有|归属|属于某人|所有权归于'),
+    ('house', 'collapsed', 'arrow'): ('原本立着的房屋塌下来成为断裂的几块', '崩溃|垮塌|倒塌|塌陷|坍塌|垮下来'),
+    ('broadcast', 'poster-product', 'arrow'): ('醒目的招贴展示需要向公众推广的商品或活动', '广告|商业广告|广告宣传|公开的招贴宣传'),
+    ('small-bar', 'extended-bar', 'arrow'): ('原来较短的一段沿同一直线延伸为更长的一段', '延长|加长|拉长|延长长度|延长时间|延伸长度'),
+    ('large-parcel', 'strong-person', 'arrow'): ('人物用力举起了沉重的箱子', '强大的|力量强的|有很大力量的|有力的|强壮有力的'),
+    ('heart person', 'promise-kept', 'arrow'): ('重视承诺的人一直守着原先答应的事', '忠诚的|忠实的|忠诚|忠贞的|守信而忠诚'),
+    ('offended', 'angry clock', 'arrow'): ('受到冒犯后过了较久仍然心里生气', '怨恨|记恨|愤懑不平|负有怨气|怨忿'),
+    ('items', 'total-bar', 'arrow'): ('把分开的几项合在一起后得到总数', '总计|合计|合起来的数量|合计起来|总量|总数'),
+    ('person', 'bowing', 'arrow'): ('人物微微低头，向身旁的人郑重行礼', '恭敬的|有礼貌地尊敬|恭敬|恭敬地|礼敬的'),
+    ('food-plate', 'bad-smell', 'arrow'): ('臭气从变坏的食物上升起，人物捂住鼻子', '恶臭的|有恶臭的|恶臭|臭气|难闻的'),
+    ('musical-notes', 'joy ears', 'arrow'): ('有旋律的音符使听的人露出愉快的表情', '悦耳的|动听的|优美动听的|好听的|声音悦耳'),
+    ('sad', 'tears', 'arrow'): ('难过的人眼睛下流下眼泪', '悲伤|悲哀|悲痛|悲痛的|忧伤'),
+    ('empty-outline', 'remarkable surprise', 'arrow'): ('从未预料到的东西突然出现，让人非常吃惊', '惊人的|令人惊奇的|令人吃惊的|让人惊讶的|惊人'),
+    ('coins', 'gift person', 'arrow'): ('人物把一部分有价值的东西大方地送给别人', '慷慨的|慷慨|大方的|乐意给予的|慷慨地'),
+    ('checklist', 'sleep', 'association'): ('眼前有没做的事情，人却躺下呼呼睡觉', '懒惰的|懒惰|懒散的|懒散|懒得做事'),
+    ('unripe', 'fruitful-tree', 'arrow'): ('树上的果实从生青色变成成熟的颜色', '成熟|变成熟|熟透|果实成熟|熟了'),
+    ('straight-strip', 'twisted-strip', 'arrow'): ('原来笔直的带子被转出了弯曲的形态', '扭曲|歪曲形状|使弯扭|扭曲变形|扭转变形'),
+    ('question clue', 'check-text', 'arrow'): ('从几条先前掌握的线索推到一个结果', '推断|推论|推出结论|由此推断|据此推知'),
+    ('object', 'description-page', 'arrow'): ('先看清物品，再把它的不同细节写出来', '描述|描写|叙述细节|描述出来|详细描写'),
+    ('dull-sample', 'shining-sample', 'arrow'): ('擦拭一块原本发暗的表面后，反光变得明亮', '擦亮|抛光|磨光|使有光泽|擦拭发亮'),
+    ('teacher-board', 'students', 'association'): ('教师在黑板前讲解，学生坐在课桌前听课', '教学|上课教学|课堂教学|讲课|授课|用于教学'),
+    ('number-symbols', 'counted', 'association'): ('用数字记录所数出的几个点', '数字|数字符号|用数字表示|数值符号'),
+    ('tool', 'novice', 'association'): ('刚开始学一项技能的人拿着入门工具和练习纸', '新手|初学者|刚学的人|生手|新手，初学者'),
+    ('empty-wallet', 'no-value', 'different'): ('一件东西旁的标价被划掉，表示不值钱', '无价值的|毫无价值|不值钱的|没有价值的'),
+    ('ordered', 'countless', 'arrow'): ('点的数量大到在眼前一时数不完', '无数的|数不清的|不可胜数|多得数不过来|成千上万的'),
+    ('path-choice', 'endless', 'arrow'): ('路线越过画面边界还在继续，没有画出终点', '无限的|无穷的|无尽的|没有边界的|没有尽头的'),
+    ('old-page', 'new-page', 'arrow'): ('一份已经变旧的资料被换为新版本', '更新|翻新|换新|更新版本|使焕然一新'),
+    ('broken-gear', 'gear check', 'arrow'): ('尝试一种做法之后，齿轮成功转动，效果出现了', '有效的|起作用的|有成效的|有效果的|见效'),
+    ('warning', 'toxic', 'association'): ('瓶子的毒性标志提示接触这种东西有害', '有毒的|有毒|毒性的|含毒素的|毒性强的'),
+    ('food-plate', 'heart pulse', 'association'): ('多样的食物旁配有表示身体健康的图案', '有益健康的|有益身体的|有益健康|健康有益的'),
+    ('question document', 'other-convinced', 'arrow'): ('听者看完几条证据后，对主张表示认可', '有说服力的|令人信服的|令人相信的|说服力强的'),
+    ('checklist', 'certificate', 'arrow'): ('各项条件都核对完毕后授予合格凭证', '有资格的|符合资格的|有资格|合乎资格条件|具备条件的|符合要求'),
+    ('small-parts', 'complex-form', 'arrow'): ('几件小部件组成一个完整的图形', '构成|组成|组成部分结合|构成整体|形成组合'),
+    ('question', 'idea-shape', 'arrow'): ('一个新概念通过脑海里的具体形状表示出来', '概念|观念|基本概念|抽象概念|形成观念'),
+    ('mold-food', 'bad-smell', 'arrow'): ('物体上方的波浪形线条代表闻到的气味', '气味|味道（嗅觉）|气息|闻到的气味|发出的气味'),
+    ('person', 'thinking', 'association'): ('人安静地思考问题，旁边出现思考气泡', '沉思的|静静思考的|陷入沉思'),
+    ('water', 'submerged', 'arrow'): ('水面上涨，原来露在水面外的物件被盖住', '淹没|浸没|使没入水下|被水盖住|没入水中'),
+    ('dot-statement', 'clear-page', 'arrow'): ('看不清的原稿换成字形清楚、容易阅读的版本', '清晰的|清楚易读的|清清楚楚|清晰可辨'),
+    ('angry', 'gentle-hand', 'different'): ('与激烈的表情相比，另一边用温和平缓的动作', '温和的|温柔的|和缓的|态度温和|温和地'),
+    ('ordered', 'rapid-growth', 'arrow'): ('最初只有几项，很快增加到许多项', '激增|猛增|快速增长|骤增|迅速增多'),
+    ('landscape-scene', 'photo-frame', 'arrow'): ('把眼前的风景拍进一张有边框的照片', '照片|相片|摄影照片|拍下的相片'),
+    ('balloon', 'burst shock-wave', 'arrow'): ('气球突然破裂，空气和碎片向外扩散', '爆炸|爆炸了|发生爆炸|突然炸开|爆炸声'),
+    ('walking', 'fast-run', 'arrow'): ('人物突然加快速度，朝着同一方向猛冲', '猛冲|冲刺|飞奔|急冲过去|猛然冲过去'),
+    ('hand-object', 'grip', 'arrow'): ('手的几根手指合紧，把物件牢牢抓住', '紧握|握紧|抓紧|紧紧抓住|牢牢握着'),
+    ('checklist', 'missed-item', 'arrow'): ('检查中有一个该做的项目被忽略，留下醒目的空格', '疏忽的|粗心的|失察|疏于照看'),
+    ('two-people', 'separated', 'arrow'): ('原本靠得近的两个人逐渐各走各的路', '疏远|使疏远|关系疏远|离间|渐渐疏远'),
+    ('person', 'ill-bed', 'arrow'): ('生病的人躺在床上休息，身边放着温度计', '疾病|生病|病症|病患|身体不适|患病'),
+    ('person', 'pain', 'arrow'): ('人物扶着疼痛处，旁边画出痛感线', '痛苦|疼痛|很痛苦|难受|遭受痛苦'),
+    ('person lens', 'work group', 'association'): ('监督的人观察团队是否按工作清单行动', '监督|督导|督察|监视工作|监督过程'),
+    ('gear', 'coupled', 'arrow'): ('两只齿轮接触，并互相带动转动', '相互作用|相互影响|互动|相互影响作用|交流互动'),
+    ('topic-focus', 'related', 'association'): ('同主题的几项用连线连成一组', '相关的|有关联的|有关系的|相联系的|相关联的|彼此相关'),
+    ('question', 'real-check', 'arrow'): ('有疑问的事物经过核对，确认与事实相符', '真实的|确实的|真的|与事实相符的|真实可靠的'),
+    ('two-voices', 'contradiction', 'different'): ('相同问题收到两个互相冲突的回答', '矛盾的|互相矛盾|相互冲突的|自相矛盾的'),
+    ('boat', 'dock', 'arrow'): ('小船靠在伸进水中的码头平台旁边', '码头|栈桥码头|停船码头|港口码头'),
+    ('teacher-board', 'meeting question', 'association'): ('参与者围桌就一项内容提问讨论', '研讨会|专题讨论会|学术讨论会|研讨活动'),
+    ('old-page', 'tattered-building', 'association'): ('年久失修的房屋墙面出现裂缝和缺角', '破旧的|破败的|陈旧破损的|年久失修的|衰败破旧的'),
+    ('rough-strip', 'worn-strip', 'arrow'): ('材料经过反复接触，原来的边缘磨平了', '磨损|磨耗|磨掉|磨损的|磨损过程'),
+    ('family-tree', 'ancestor-focus', 'arrow'): ('家族图上方圈出较早的一代长辈', '祖先|先祖|祖辈|祖先世系|祖上'),
+    ('person', 'lock document', 'association'): ('需要保密的文件被锁住，只有指定的人接触它', '秘密的|保密的|机密的|隐蔽的秘密|暗中的'),
+    ('item-single', 'items', 'arrow'): ('一个物品反复添加，渐渐堆积成一组', '积累|累积|聚积|积聚|大量积攒'),
+    ('still-ball', 'moving-ball', 'arrow'): ('放在地面的球从原位置移开', '移动|搬移|移位|移开|移动中的|使移动'),
+    ('house person', 'cross-border', 'arrow'): ('人离开原先居住地，搬往地图边界的另一侧', '移居国外|迁居国外|移民到外国|移居他国'),
+    ('cross-border', 'person house', 'arrow'): ('跨越边界来到新的地方后，在那里安家生活', '移民|迁入|迁入者|外来移民'),
+    ('plain-page', 'short-page', 'arrow'): ('较长的资料提炼成一张只写几个要点的简报', '简报|情况简报|简要报告|简讯|简短通报'),
+    ('speech', 'offended hand-stop', 'arrow'): ('听到无礼的话之后，谈话对象用手示意停止', '粗鲁的|无礼的|粗鲁|粗鲁无礼|行为无礼'),
+    ('sleep', 'fast-run joy', 'different'): ('与休息时相比，活动的人看起来精力充沛', '精力充沛的|有精神的|劲头十足的|朝气蓬勃的|精神饱满的'),
+    ('sprout', 'town-thrives', 'arrow'): ('从几个新事物起步，逐渐发展得茂盛、兴旺', '繁荣|兴旺|兴盛|欣欣向荣|繁荣发展'),
+})
+
+CUE_COMPOSITIONS = {
+    'adult-child': (('person',-28,-7,.74),('person',33,21,.45)),
+    'alone': (('person',0,21,.6),('cloud',0,-39,.4)),
+    'bad-smell': (('mold-food',-26,23,.59),('steam',1,-31,.47),('disgust',38,2,.53)),
+    'bandage': (('walking',-25,1,.75),('bandage-mark',35,35,.49)),
+    'bowing': (('bow-figure',-31,9,.65),('person',39,6,.64)),
+    'ceremony': (('people',-27,14,.65),('memorial',38,-15,.6),('star',11,-37,.21)),
+    'certificate': (('page-heading',-8,0,1),('seal',36,31,.45)),
+    'chairperson': (('meeting',0,13,1),('star',0,-50,.35)),
+    'chin-up': (('person',-32,22,.6),('raised-face',35,-8,.74)),
+    'clear-page': (('plain-page',0,0,1.04),('check',43,29,.33)),
+    'committee-table': (('meeting',0,0,1),('document',41,44,.33)),
+    'contradiction': (('speech',-33,-7,.51),('check',-36,27,.29),('speech',33,5,.51),('reject',34,42,.29)),
+    'coupled': (('gear',-35,-13,.59),('gear',32,23,.61)),
+    'critical-page': (('plain-page',-13,0,.92),('lens',37,12,.46),('reject',37,-37,.27)),
+    'decided': (('safe-choice',0,0,1),('star',42,-32,.28)),
+    'description-page': (('document',-15,0,.83),('eye',35,-26,.45),('small-parts',40,31,.38)),
+    'endless': (('route',-5,12,1.0),('pointer',47,-31,.43)),
+    'eroded': (('rock-slope',-3,9,.93),('water',27,17,.43)),
+    'event-pair': (('time-event',-27,-20,.54),('time-event',29,24,.61)),
+    'factory': (('house',-20,14,.66),('gears',39,3,.61)),
+    'fallen-object': (('item-single',15,44,.47),('pointer',-20,0,.45)),
+    'familiar-page': (('two-documents',-13,0,.82),('eye',39,9,.4)),
+    'fast-run': (('walking',14,1,.9),('speed-lines',-31,12,.55)),
+    'finished-object': (('formed-shape',-12,0,.8),('check',45,28,.42)),
+    'flash-object': (('object',0,4,.59),('light-rays',0,-5,.84)),
+    'focus-reader': (('person',-31,3,.77),('plain-page',31,14,.67),('lens',31,-38,.27)),
+    'gentle-hand': (('hand-object',-9,6,.89),('heart',42,-26,.39)),
+    'gesture-pair': (('walking',-32,5,.63),('bow-figure',35,5,.64)),
+    'gift': (('parcel',2,9,1),('star',-1,-28,.37)),
+    'grab-all': (('hand-object',-29,10,.8),('coins',32,3,.78)),
+    'grip': (('hand-object',-10,4,.92),('check',42,25,.29)),
+    'hidden-grab': (('parcel',2,26,.75),('hand-object',-26,-22,.54),('blindfold',34,-34,.42)),
+    'hill-climb': (('mountain',3,4,.98),('walking',-18,25,.5),('star',37,-33,.17)),
+    'idea-shape': (('question',-27,11,.62),('formed-shape',38,-13,.59),('light-rays',36,-13,.55)),
+    'ill-bed': (('sleep',-7,7,1.0),('thermometer',41,-34,.49)),
+    'impact': (('raised-tool',0,-24,.73),('placed-object',8,35,.62),('burst',12,2,.42)),
+    'in-house': (('house',0,5,1),('person',3,19,.34)),
+    'installed': (('fitted',-9,0,.9),('check',42,30,.29)),
+    'laws': (('law-page',-13,0,.9),('shield',39,26,.39)),
+    'life': (('heart',-13,0,.85),('pulse',32,27,.45)),
+    'lower-level': (('levels',-8,10,.86),('item-single',-41,36,.43)),
+    'many-speeches': (('speech',-38,19,.49),('speech',5,-33,.59),('speech',40,17,.51)),
+    'many-stores': (('door-shop',-36,23,.57),('door-shop',34,23,.57),('door-shop',0,-31,.51)),
+    'many-waves': (('sound-waves',-34,0,.56),('sound-waves',32,6,.64)),
+    'map-pin': (('map-grid',0,0,.95),('pin',23,-19,.52)),
+    'matched': (('ordinary',-11,3,.88),('check',49,35,.42)),
+    'missed-item': (('done-list',-10,0,.95),('reject',36,29,.45)),
+    'name-tag': (('person',-26,2,.65),('tag',34,22,.59)),
+    'new-page': (('plain-page',-6,0,.94),('light-rays',40,-26,.31)),
+    'no-value': (('price',-7,7,.88),('reject',39,-28,.42)),
+    'noisy-area': (('crowd',-12,13,.72),('sound-waves',32,-29,.65)),
+    'novice': (('person',-28,0,.68),('checklist',35,15,.56),('question',31,-44,.28)),
+    'offended': (('angry',-8,2,.88),('reject',42,-29,.39)),
+    'old-page': (('plain-page',-9,5,.95),('clock',41,37,.41)),
+    'one-store': (('door-shop',-6,5,.96),('star',40,-41,.34)),
+    'other-convinced': (('person',-30,13,.67),('speech',33,-16,.57),('check',38,33,.37)),
+    'output': (('parcel',-10,12,.77),('pointer',39,-25,.53)),
+    'owned-tag': (('object',-17,4,.72),('name-tag',35,13,.55)),
+    'pain': (('sad',-20,-5,.86),('burst',33,-18,.38)),
+    'peaceful-garden': (('tree',-31,-2,.64),('flower',39,21,.5),('silent',33,-38,.33)),
+    'penalty': (('coins',-28,12,.67),('reject',34,-22,.55)),
+    'photo-frame': (('picture-border',0,0,1),('landscape-scene',0,5,.78)),
+    'poster-product': (('picture-border',0,0,1),('parcel',0,2,.86),('light-rays',35,-31,.31)),
+    'praise-extra': (('speech',-21,0,.69),('star',38,-27,.35),('star',41,7,.3),('star',24,32,.24)),
+    'present-object': (('formed-shape',0,0,.9),),
+    'promise-kept': (('handshake',-14,5,.82),('check',42,-14,.4)),
+    'real-check': (('lens',-19,0,.75),('check',38,12,.48)),
+    'related': (('network',-2,0,.95),),
+    'repeat-ticks': (('calendar',-12,2,1.04),('done-list',34,25,.51)),
+    'selected-feature': (('distinct-shapes',0,0,.96),('lens',34,-33,.38)),
+    'separated': (('person',-46,9,.57),('person',46,9,.53),('two-arrows',0,12,.36)),
+    'shock-wave': (('light-rays',0,0,.87),),
+    'short-page': (('page-heading',-3,0,.82),('pointer',44,-27,.35)),
+    'small-house': (('house',-15,15,.88),('tree',43,8,.53)),
+    'speak-mouth': (('loud-face',0,0,.88),),
+    'stack': (('parcel',-24,-20,.62),('parcel',0,5,.64),('parcel',36,28,.62)),
+    'students': (('person',-38,13,.56),('person',5,-9,.56),('person',47,13,.56)),
+    'strong-person': (('walking',-15,10,.92),('large-parcel',27,-25,.62)),
+    'surprise': (('loud-face',-16,6,.91),('light-rays',39,-30,.49)),
+    'sweat': (('drop',6,-21,.47),('drop',-17,20,.32)),
+    'tattered-building': (('house',-8,5,.93),('crack',8,23,.64)),
+    'teacher-board': (('person',-38,18,.6),('board',32,-4,.83)),
+    'tears': (('sad',-19,1,.94),('drop',32,18,.39)),
+    'theme-focus': (('plain-page',-7,0,.92),('target',42,-20,.39)),
+    'thinking': (('person',-22,17,.73),('question',31,-24,.59)),
+    'topic-focus': (('speech',-12,0,.83),('lens',36,22,.45)),
+    'town-thrives': (('house',-32,19,.62),('house',38,17,.57),('rising-chart',4,-30,.54)),
+    'toxic': (('jar',0,3,.87),('warning',-2,6,.39)),
+    'turn-back': (('path-choice',0,4,.91),('two-arrows',0,-25,.51)),
+    'two-people': (('person',-32,0,.69),('person',35,0,.7)),
+    'two-voices': (('speech',-30,-15,.66),('speech',34,17,.66)),
+    'unripe': (('small-fruit',-31,-9,.74),('small-fruit',28,25,.65)),
+    'upper-level': (('levels',-9,10,.86),('item-single',38,-18,.46)),
+    'value-offer': (('parcel',-25,8,.77),('price',36,-11,.54),('coins',39,28,.42)),
+    'verdict': (('law-page',-26,-2,.66),('mallet',37,9,.58)),
+    'wave-goodbye': (('person',-36,5,.64),('hand-stop',16,-18,.48),('pointer',35,42,.42)),
+    'wilted': (('stump',-13,10,.68),('leaf',33,27,.49)),
+}
+
 
 def vignette(left, right, relation):
     art = scenery('#ecf0e7', '#dce6d9', '#c8d8cd')
@@ -113,6 +401,11 @@ def vignette(left, right, relation):
 
 
 def cue(art, name, x, y, scale):
+    if name in CUE_COMPOSITIONS:
+        for part, dx, dy, size in CUE_COMPOSITIONS[name]:
+            cue(art, part, x+dx*scale, y+dy*scale, scale*size)
+        return
+
     def points(coords):
         return [(x+a*scale,y+b*scale) for a,b in coords]
 
@@ -397,5 +690,251 @@ def cue(art, name, x, y, scale):
             box(-48,-43,48,43,GOLD)
     elif name=='route':
         art.line(curve(points([(-59,28),(-29,-39),(13,46),(56,-43)])),TEAL,6)
+    elif name in {'large-bar','small-bar','exaggerated','extended-bar','total-bar','falling-chart','spread-small',
+                  'spread-large','countless','counted','rapid-growth','number-symbols','time-empty','time-event',
+                  'levels','map-grid','board','two-arrows','joined-path','cross-border','small-parts',
+                  'simple-form','complex-form','empty-outline','odd','mixed-shapes','distinct-shapes','item-single'}:
+        if name in {'large-bar','small-bar','exaggerated','extended-bar','total-bar'}:
+            widths={'large-bar':111,'small-bar':47,'exaggerated':128,'extended-bar':122,'total-bar':114}
+            width=widths[name]
+            box(-61,-18,-61+width,20,GOLD if name in {'exaggerated','total-bar'} else BLUE,6)
+            line([(-62,30),(65,30)],TEAL,3)
+        elif name in {'falling-chart','time-empty','time-event','map-grid','board'}:
+            box(-65,-48,65,47,'#daebe1')
+            if name=='falling-chart':
+                arrow(art,p(-44,-24),p(44,28),CORAL,6)
+            elif name=='map-grid':
+                for u in (-38,-12,13,39):
+                    line([(u,-43),(u,41)],TEAL,3)
+                for v in (-24,0,24):
+                    line([(-61,v),(61,v)],TEAL,3)
+            else:
+                line([(-49,1),(49,1)],TEAL,4)
+                if name=='time-event':
+                    dot(16,1,12,GOLD)
+                elif name=='board':
+                    line([(-38,24),(12,-4),(46,-17)],BLUE,4)
+        elif name in {'spread-small','spread-large','countless','counted','rapid-growth','number-symbols'}:
+            if name=='number-symbols':
+                number_label(art,123,*p(-44,-18),scale*1.22,TEAL)
+            else:
+                total={'spread-small':4,'spread-large':16,'countless':36,'counted':3,'rapid-growth':18}[name]
+                cols=6 if total>=18 else 4 if total>4 else total
+                for i in range(total):
+                    col,row=i%cols,i//cols
+                    a=(col-(cols-1)/2)*(21 if total>=18 else 31)
+                    b=(row-(total/cols-1)/2)*18
+                    dot(a,b,5 if total>=18 else 8,GOLD if total<=4 else TEAL)
+                if name=='rapid-growth':
+                    arrow(art,p(42,36),p(67,-30),CORAL,5)
+        elif name in {'joined-path','cross-border','two-arrows','levels'}:
+            if name=='joined-path':
+                for side in (-1,1):
+                    art.line(curve(points([(side*61,45),(side*36,21),(side*32,-32),(0,-48)])),TEAL,5)
+                dot(0,-44,8,GOLD)
+            elif name=='cross-border':
+                line([(0,-59),(0,58)],INK,4)
+                line([(-58,28),(-6,4),(6,4),(57,-31)],TEAL,6)
+                arrow(art,p(28,-11),p(57,-31),CORAL,5)
+            elif name=='two-arrows':
+                arrow(art,p(-5,-13),p(-56,-13),CORAL,5)
+                arrow(art,p(7,15),p(58,15),TEAL,5)
+            else:
+                line([(-62,49),(-11,49),(-11,7),(31,7),(31,-33),(65,-33)],TEAL,7)
+        else:
+            counts={'small-parts':2,'simple-form':3,'complex-form':4,'empty-outline':1,'odd':4,
+                    'mixed-shapes':4,'distinct-shapes':4,'item-single':1}
+            count=counts[name]
+            if name=='empty-outline':
+                art.polygon(points([(0,-49),(53,-7),(34,42),(-41,42),(-54,-7)]),None,INK,3)
+            elif name=='item-single':
+                box(-18,-17,19,19,GOLD,5)
+            else:
+                for i in range(count):
+                    a,b=(-31+62*(i%2),-24+49*(i//2))
+                    fill=GOLD if i==count-1 else BLUE
+                    round_items = {'mixed-shapes': (0, 3), 'distinct-shapes': (1, 3), 'odd': (1,)}
+                    if i in round_items.get(name, ()):
+                        dot(a,b,15,fill)
+                    else:
+                        box(a-16,b-14,a+16,b+14,fill,4)
+    elif name in {'hand-object','placed-object','formed-shape','soft-shape','pointed','punctured','dull-sample',
+                  'shining-sample','straight-strip','twisted-strip','rough-strip','worn-strip','raised-tool','mallet',
+                  'bow-figure','speed-lines','pulse','crack','thermometer','bandage-mark','conflict',
+                  'ears','seal','pin','small-fruit','toy-bear','thorny'}:
+        if name in {'hand-object','placed-object','formed-shape','soft-shape','toy-bear','small-fruit'}:
+            if name=='hand-object':
+                line([(-56,8),(-10,27),(18,13),(28,-8)],TAN,15)
+                box(6,-38,51,-2,GOLD,6)
+            elif name=='placed-object':
+                box(-20,-31,23,23,GOLD)
+                line([(-61,26),(61,26)],TEAL,5)
+            elif name=='formed-shape':
+                poly([(0,-49),(53,-7),(34,42),(-41,42),(-54,-7)],BLUE)
+            elif name=='soft-shape':
+                poly([(-56,28),(-39,-1),(-51,-24),(-8,-34),(11,-47),(49,-16),(54,33),(-3,50)],TAN)
+            elif name=='toy-bear':
+                for a in (-37,37):
+                    dot(a,-35,19,TAN)
+                dot(0,-4,46,TAN)
+                dot(-16,-11,3,INK)
+                dot(16,-11,3,INK)
+                dot(0,14,13,GOLD)
+            else:
+                dot(0,6,35,GREEN)
+                line([(1,-29),(12,-47),(25,-42)],TEAL,5)
+        elif name in {'pointed','punctured','raised-tool','mallet'}:
+            if name in {'pointed','punctured'}:
+                box(-52,10,53,41,BLUE)
+                poly([(-9,-53),(9,-53),(0,31 if name=='punctured' else -6)],CORAL)
+                if name=='punctured':
+                    dot(1,26,4,INK)
+            else:
+                line([(-35,33),(34,-29)],TAN,10)
+                line([(12,-43),(47,-15)],CORAL,23)
+        elif name in {'straight-strip','twisted-strip','rough-strip','worn-strip','dull-sample','shining-sample'}:
+            if name=='twisted-strip':
+                coords=curve(points([(-60,7),(-23,-59),(22,58),(60,-6)]))
+                art.line(coords,TEAL,18)
+            elif name=='rough-strip':
+                line([(-61,11),(-42,-9),(-16,5),(11,-19),(33,7),(58,-2)],TEAL,11)
+            else:
+                line([(-59,2),(58,2)],'#809e99' if name=='dull-sample' else TEAL,18)
+                if name=='shining-sample':
+                    for a in (-35,0,35):
+                        line([(a-5,11),(a+7,-9)],WHITE,4)
+        elif name in {'speed-lines','pulse','crack','conflict','thorny'}:
+            sequences={
+                'speed-lines':[((-53,-23),(-5,-23)),((-61,3),(-19,3)),((-43,26),(-5,26))],
+                'pulse':[((-58,5),(-20,5),(-8,-20),(9,27),(21,5),(56,5))],
+                'crack':[((-10,-50),(6,-29),(-7,-14),(14,12),(-4,44))],
+                'conflict':[((-62,-12),(-24,-5),(-6,-23)),((62,18),(20,12),(4,29))],
+                'thorny':[((-46,40),(-13,-20),(24,-35),(52,-6)),((-31,7),(-56,-5)),
+                          ((-8,-19),(-19,-48)),((27,-31),(32,-56)),((42,-18),(61,-40))],
+            }[name]
+            for path in sequences:
+                line(path,CORAL if name in {'crack','conflict'} else TEAL,6)
+        elif name in {'bow-figure','ears','thermometer','bandage-mark','pin','seal'}:
+            if name=='bow-figure':
+                dot(29,-15,17,TAN)
+                line([(-31,45),(-13,5),(13,-15)],TEAL,11)
+                line([(-18,16),(12,27),(35,23)],TEAL,7)
+            elif name=='ears':
+                for side in (-1,1):
+                    dot(side*32,-7,21,TAN)
+                    line([(side*51,9),(side*27,31),(side*16,13)],TEAL,7)
+            elif name=='thermometer':
+                box(-12,-51,12,28,WHITE,8)
+                dot(0,31,14,WHITE)
+                line([(0,31),(0,-23)],CORAL,6)
+            elif name=='bandage-mark':
+                box(-39,-12,39,13,TAN,5)
+                box(-12,-11,12,12,WHITE,5)
+            elif name=='pin':
+                dot(0,-17,21,CORAL)
+                poly([(-16,-13),(16,-13),(0,32)],CORAL)
+                dot(0,-17,6,WHITE)
+            else:
+                dot(0,-8,27,GOLD)
+                poly([(-21,7),(22,7),(17,48),(0,33),(-17,48)],CORAL)
+    elif name in {'boat','dock','door-shop','family-tree','ancestor-focus','relative-focus','mother-focus','meeting',
+                  'among','jail','grave','narrow-room','wide-room','rock-slope','landscape-scene','collapsed',
+                  'bridged-slats','reinforced','food-plate','fruitful-tree','picture-border'}:
+        if name in {'boat','dock','rock-slope','landscape-scene','collapsed','fruitful-tree'}:
+            if name in {'boat','dock'}:
+                box(-62,13,62,45,BLUE,4)
+                poly([(-55,-2),(3,-2),(-11,19),(-44,19)],TAN)
+                line([(-26,-4),(-26,-37)],INK,5)
+                if name=='dock':
+                    box(2,-12,61,4,TAN,3)
+                    line([(11,2),(11,36)],INK,4)
+            elif name=='rock-slope':
+                poly([(-62,43),(-39,-8),(12,-21),(39,-41),(63,43)],TAN)
+                line([(-51,24),(-9,1),(28,-3),(53,-17)],BLUE,5)
+            elif name=='landscape-scene':
+                poly([(-61,34),(-26,-17),(5,22),(34,-31),(61,34)],GREEN)
+                dot(-13,-32,12,GOLD)
+            elif name=='collapsed':
+                poly([(-56,35),(-34,-6),(-5,8),(19,-31),(57,31)],TAN)
+                line([(-8,4),(11,17),(-3,35)],CORAL,5)
+            else:
+                motif(art,'tree',x,y,.96*scale)
+                for a,b in ((-29,-19),(15,-38),(29,-13),(3,-4)):
+                    dot(a,b,8,CORAL)
+        elif name in {'family-tree','ancestor-focus','relative-focus','mother-focus','meeting','among'}:
+            if name=='meeting':
+                art.ellipse((*p(-59,-19),*p(59,42)),TAN,INK,3)
+                for a,b in ((-48,1),(0,-34),(49,2),(0,50)):
+                    dot(a,b,12,TEAL)
+            elif name=='among':
+                for a,b in ((-40,-22),(40,-22),(-41,34),(41,34),(0,7)):
+                    motif(art,'person',*p(a,b),.39*scale)
+                art.ellipse((*p(-19,-16),*p(19,31)),None,CORAL,4)
+            elif name=='mother-focus':
+                box(-49,6,-5,39,TEAL,11)
+                art.ellipse((*p(-48,-37),*p(-6,15)),'#695453',INK,2)
+                dot(-27,-11,15,TAN)
+                motif(art,'person',*p(35,18),.44*scale)
+                art.ellipse((*p(-57,-47),*p(3,47)),None,CORAL,4)
+            else:
+                line([(0,-38),(0,-8),(-43,-8),(-43,9)],TEAL,5)
+                line([(0,-8),(43,-8),(43,9)],TEAL,5)
+                for a,b in ((0,-35),(-43,27),(43,27)):
+                    motif(art,'person',*p(a,b),.43*scale)
+                mark=(0,-35) if name=='ancestor-focus' else (-43,27) if name=='relative-focus' else None
+                if mark:
+                    a,b=mark
+                    art.ellipse((*p(a-19,b-25),*p(a+19,b+25)),None,CORAL,4)
+        elif name in {'door-shop','jail','grave','narrow-room','wide-room','picture-border'}:
+            if name=='door-shop':
+                box(-51,-13,50,46,TAN)
+                poly([(-60,-18),(-48,-43),(49,-43),(60,-18)],CORAL)
+                box(16,-10,38,46,TEAL,2)
+            elif name=='jail':
+                box(-54,-48,55,49,'#b0bdbe')
+                motif(art,'person',x,y,.67*scale)
+                for a in (-32,-11,11,32):
+                    line([(a,-46),(a,46)],INK,5)
+            elif name=='grave':
+                art.ellipse((*p(-61,18),*p(62,46)),TAN,INK,3)
+                box(-22,-36,23,25,BLUE,10)
+                motif(art,'flower',*p(39,23),.32*scale)
+            else:
+                a=38 if name=='narrow-room' else 64
+                box(-a,-47,a,47,'#d4e1d1')
+                if name!='picture-border':
+                    dot(-22,14,11,GOLD)
+                    box(7,-4,28,25,BLUE,3)
+        elif name in {'bridged-slats','reinforced'}:
+            box(-63,-17,63,3,TAN,2)
+            for a in ((0,) if name=='bridged-slats' else (-29,29)):
+                line([(a,-2),(a,43)],TEAL,8)
+        else:
+            art.ellipse((*p(-63,-38),*p(62,48)),WHITE,INK,3)
+            for a,b,fill in ((-24,-4,GREEN),(14,15,TAN),(27,-9,CORAL)):
+                dot(a,b,14,fill)
+    elif name=='container-open':
+        poly([(-51,-11),(53,-11),(44,41),(-42,41)],TAN)
+        poly([(-49,-11),(-63,-35),(-10,-31),(4,-15),(29,-37),(67,-32),(54,-9)],GOLD)
+        dot(-17,-15,10,BLUE)
+        dot(17,-14,12,TEAL)
+    elif name=='submerged':
+        box(-65,-24,65,57,BLUE,5)
+        box(-24,-4,24,42,TAN,4)
+        line([(-58,-24),(58,-24)],TEAL,5)
+    elif name=='large-parcel':
+        box(-64,-48,64,51,TAN,5)
+        line([(1,-45),(1,50)],GOLD,14)
+        line([(-61,-2),(59,-2)],GOLD,7)
+    elif name=='musical-notes':
+        for a,b in ((-35,27),(1,9),(36,25)):
+            dot(a,b,12,TEAL)
+            line([(a+10,b),(a+10,b-44),(a+26,b-35)],INK,5)
+    elif name=='raised-face':
+        dot(3,-4,37,TAN)
+        line([(-15,-26),(-4,-28)],INK,4)
+        dot(-10,-17,3,INK)
+        line([(-12,8),(8,4),(20,-6)],CORAL,4)
+        arrow(art,p(45,29),p(45,-30),CORAL,5)
     else:
         motif(art,name,x,y,scale)
