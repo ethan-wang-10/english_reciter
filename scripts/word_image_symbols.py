@@ -66,11 +66,11 @@ def format_symbol(markup):
     return ET.tostring(root, encoding='utf-8')
 
 
-def render_symbol(markup):
+def render_vector(markup):
     with TemporaryDirectory(prefix='word-symbol-') as work:
         source = Path(work) / 'symbol.svg'
         target = source.with_suffix('.png')
-        source.write_bytes(format_symbol(markup))
+        source.write_bytes(markup)
         if shutil.which('rsvg-convert'):
             command = ['rsvg-convert', '-o', str(target), str(source)]
         elif shutil.which('sips'):
@@ -84,6 +84,10 @@ def render_symbol(markup):
     if box is None:
         raise ValueError('Empty Mulberry symbol')
     return symbol.crop(box)
+
+
+def render_symbol(markup):
+    return render_vector(format_symbol(markup))
 
 
 def compose_symbol(symbol, setting):

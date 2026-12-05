@@ -1,0 +1,8 @@
+Open Clip Art Library
+Source: https://openclipart.org/
+Package: https://deb.debian.org/debian/pool/main/o/openclipart/openclipart-svg_0.18+dfsg-21_all.deb
+Rights: Public Domain Dedication, as stated in the package copyright file.
+
+English Reciter removes text and external references, recolors linework,
+and places reviewed figures on illustrated backgrounds. The pack stores
+the original filename and source credit alongside each figure.

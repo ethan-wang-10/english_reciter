@@ -23,6 +23,7 @@ from word_images import meaning_key
 from wordbank_v2 import format_single_sense_chinese, normalize_english_key
 from publish_word_illustrations import atomic_write, check_image, read_index
 from word_image_activity import activity, movement
+from word_image_clipart import clip_recipes, draw_clip
 from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
@@ -1102,6 +1103,10 @@ def build(bank, output, previous=None):
     exact = dict(SENSE_DRAWINGS)
     for recipe in symbol_recipes():
         draw = partial(draw_symbol, recipe['svg'], recipe['setting'], recipe['source'])
+        for word, display, alt in recipe['senses']:
+            exact.setdefault((word, meaning_key(display)), (draw, alt))
+    for recipe in clip_recipes():
+        draw = partial(draw_clip, recipe['svg'], recipe['setting'])
         for word, display, alt in recipe['senses']:
             exact.setdefault((word, meaning_key(display)), (draw, alt))
     source_files = ('words.csv', 'words_v2.json')
