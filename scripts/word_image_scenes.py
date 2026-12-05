@@ -1223,3 +1223,603 @@ def people_action(kind):
     else:
         raise ValueError(kind)
     return art.frame()
+
+
+def household(kind):
+    art = scenery('#e6efea', '#d4e3d9', '#c0d3c9')
+    if kind in {'phone', 'camera', 'computer', 'keyboard', 'monitor', 'television', 'radio'}:
+        if kind == 'phone':
+            art.rect((169, 62, 311, 314), INK, INK, 4, radius=25)
+            art.rect((181, 94, 299, 277), '#bbdadb', INK, 3, radius=9)
+            art.line([(218, 79), (261, 79)], '#7fa5a8', 5)
+            art.ellipse((232, 285, 249, 301), '#bbd2ce')
+        elif kind == 'camera':
+            art.rect((103, 130, 374, 281), BLUE, INK, 4, radius=18)
+            art.polygon([(155, 130), (177, 105), (248, 105), (264, 130)], BLUE, INK, 4)
+            art.ellipse((164, 149, 299, 270), '#385c68', INK, 4)
+            art.ellipse((189, 171, 274, 250), '#add6d9', INK, 4)
+            art.ellipse((207, 178, 231, 198), WHITE)
+            art.rect((311, 150, 349, 175), GOLD, INK, 3, radius=5)
+        elif kind in {'computer', 'monitor', 'television'}:
+            surround = CORAL if kind == 'television' else '#4b6872'
+            art.rect((99, 83, 380, 255), surround, INK, 4, radius=16)
+            r = (114, 98, 339, 241) if kind == 'television' else (114, 98, 365, 238)
+            art.rect(r, '#a9d0d4', INK, 4, radius=8)
+            art.line([(139, 218), (175, 183), (211, 216)], '#e1eee0', 7)
+            if kind == 'television':
+                art.line([(240, 85), (210, 52)], INK, 5)
+                art.line([(240, 85), (270, 51)], INK, 5)
+                for y in (148, 177):
+                    art.ellipse((350, y, 365, y + 15), GOLD, INK, 2)
+            elif kind == 'monitor':
+                art.rect((221, 254, 258, 288), surround, INK, 3, radius=4)
+                art.rect((178, 282, 302, 301), surround, INK, 3, radius=6)
+            else:
+                art.polygon([(104, 255), (375, 255), (411, 295), (69, 295)], '#7da2a9', INK, 4)
+                art.rect((197, 274, 282, 286), '#b2cac9', INK, 2, radius=4)
+        elif kind == 'keyboard':
+            art.rect((76, 132, 404, 274), BLUE, INK, 4, radius=13)
+            for row in range(3):
+                for col in range(8):
+                    x, y = 91 + col * 38, 148 + row * 27
+                    art.rect((x, y, x + 29, y + 20), WHITE, INK, 2, radius=4)
+            art.rect((147, 235, 338, 255), WHITE, INK, 2, radius=4)
+        else:
+            art.rect((97, 131, 382, 283), TAN, INK, 4, radius=18)
+            art.line([(209, 133), (347, 46)], INK, 5)
+            for y in range(162, 249, 18):
+                art.line([(124, y), (210, y)], '#907459', 4)
+            art.rect((229, 151, 356, 190), WHITE, INK, 3, radius=6)
+            for x in range(241, 351, 15):
+                art.line([(x, 162), (x, 177)], '#907459', 2)
+            art.ellipse((268, 207, 314, 252), GOLD, INK, 3)
+    elif kind in {'mirror', 'toothbrush', 'comb', 'brush', 'paintbrush', 'broom', 'soap', 'towel'}:
+        if kind == 'mirror':
+            art.ellipse((132, 69, 346, 318), TAN, INK, 4)
+            art.ellipse((149, 86, 329, 301), '#badce0', INK, 4)
+            art.line([(184, 211), (252, 144)], '#f1fcf6', 9)
+            art.line([(226, 239), (291, 175)], '#e4f2ec', 6)
+        elif kind in {'toothbrush', 'comb', 'brush', 'paintbrush', 'broom'}:
+            if kind == 'toothbrush':
+                art.line([(104, 260), (252, 197), (346, 159)], TEAL, 26)
+                art.rect((288, 139, 369, 169), BLUE, INK, 3, radius=7)
+                for x in range(292, 361, 8):
+                    art.line([(x, 140), (x, 121)], WHITE, 5)
+            elif kind == 'comb':
+                art.rect((100, 125, 381, 169), CORAL, INK, 4, radius=13)
+                for x in range(110, 371, 17):
+                    art.line([(x, 169), (x, 254)], CORAL, 10)
+                    art.line([(x - 5, 172), (x - 5, 251)], INK, 2)
+            elif kind == 'broom':
+                art.line([(302, 58), (219, 236)], INK, 17)
+                art.line([(302, 58), (219, 236)], TAN, 11)
+                art.polygon([(205, 190), (250, 217), (224, 313), (125, 266)], GOLD, INK, 4)
+                for x, y in ((155, 278), (181, 294), (206, 304)):
+                    art.line([(x, y), (226, 219)], '#ba8955', 3)
+            elif kind == 'paintbrush':
+                art.line([(350, 95), (207, 235)], INK, 23)
+                art.line([(350, 95), (207, 235)], TAN, 16)
+                art.polygon([(236, 211), (208, 248), (180, 223), (212, 190)], '#b2ccd0', INK, 3)
+                art.polygon([(180, 223), (208, 248), (150, 295), (128, 288), (149, 250)], CORAL, INK, 4)
+            else:
+                art.line([(343, 211), (238, 211)], TAN, 31)
+                art.rect((111, 151, 276, 219), CORAL, INK, 4, radius=14)
+                for x in range(121, 268, 12):
+                    art.line([(x, 220), (x, 266)], '#8c735b', 6)
+        elif kind == 'soap':
+            art.rect((128, 151, 353, 279), '#dda2a6', INK, 4, radius=38)
+            art.ellipse((171, 167, 299, 256), '#edc1bb', '#c5878b', 4)
+            for x, y, r in [(132, 93, 21), (270, 111, 17), (325, 74, 25), (385, 137, 15)]:
+                art.ellipse((x - r, y - r, x + r, y + r), '#c2e0df', TEAL, 2)
+        else:
+            art.line([(110, 114), (369, 114)], INK, 9)
+            art.rect((143, 103, 332, 295), BLUE, INK, 4, radius=6)
+            art.rect((147, 245, 328, 269), '#b5d9d5')
+    elif kind in {'chair', 'bed', 'table', 'sofa', 'cupboard', 'door', 'window', 'fence'}:
+        if kind == 'chair':
+            art.rect((218, 72, 294, 191), TAN, INK, 4, radius=13)
+            art.polygon([(139, 193), (281, 193), (324, 239), (163, 239)], '#e2b889', INK, 4)
+            for x, y in [(165, 239), (284, 238), (307, 233), (146, 212)]:
+                art.line([(x, y), (x - 7, y + 67)], INK, 8)
+        elif kind == 'bed':
+            art.rect((90, 117, 146, 280), TAN, INK, 4, radius=12)
+            art.rect((118, 173, 386, 267), '#a0c3be', INK, 4, radius=12)
+            art.rect((124, 149, 200, 194), WHITE, INK, 3, radius=13)
+            art.rect((204, 168, 387, 250), BLUE, INK, 4, radius=8)
+            art.line([(122, 275), (122, 303)], INK, 9)
+            art.line([(358, 267), (358, 304)], INK, 9)
+        elif kind == 'table':
+            art.polygon([(90, 154), (382, 154), (416, 210), (62, 210)], TAN, INK, 4)
+            for x, y in [(100, 210), (366, 210), (390, 216), (81, 214)]:
+                art.line([(x, y), (x, 316)], INK, 12)
+        elif kind == 'sofa':
+            art.rect((105, 121, 372, 249), BLUE, INK, 4, radius=25)
+            art.rect((82, 192, 396, 288), '#94b9c3', INK, 4, radius=20)
+            art.line([(235, 160), (235, 247)], TEAL, 4)
+            for x in (122, 352):
+                art.line([(x, 288), (x, 312)], INK, 8)
+        elif kind == 'cupboard':
+            art.rect((121, 77, 358, 300), TAN, INK, 4, radius=7)
+            art.line([(240, 80), (240, 298)], INK, 5)
+            for x in (218, 259):
+                art.ellipse((x - 7, 181, x + 7, 196), GOLD, INK, 2)
+        elif kind in {'door', 'window'}:
+            art.rect((131, 69, 348, 305), TAN, INK, 4, radius=7)
+            if kind == 'door':
+                art.rect((147, 86, 330, 301), '#ebc394', INK, 4, radius=4)
+                art.ellipse((294, 181, 312, 200), GOLD, INK, 3)
+            else:
+                art.rect((145, 84, 333, 289), '#adcfd7', INK, 4, radius=3)
+                cloud(art, 171, 153, .48, WHITE)
+                art.line([(240, 86), (240, 288)], INK, 4)
+                art.line([(145, 184), (333, 184)], INK, 4)
+        else:
+            art.line([(69, 191), (411, 191)], TAN, 20)
+            art.line([(69, 251), (411, 251)], TAN, 20)
+            for x in range(86, 399, 57):
+                art.polygon([(x - 13, 291), (x - 13, 146), (x, 125),
+                             (x + 13, 146), (x + 13, 291)], TAN, INK, 3)
+    elif kind in {'glass', 'bottle', 'bucket', 'basket', 'fork', 'spoon', 'plate', 'kettle'}:
+        if kind == 'glass':
+            art.polygon([(143, 106), (338, 106), (310, 297), (173, 297)], '#b3d8df', INK, 4)
+            art.line([(161, 123), (181, 267)], WHITE, 5)
+        elif kind == 'bottle':
+            art.rect((179, 124, 303, 314), BLUE, INK, 4, radius=22)
+            art.rect((203, 77, 278, 138), BLUE, INK, 4, radius=7)
+            art.rect((198, 75, 283, 99), CORAL, INK, 3, radius=5)
+            art.rect((181, 186, 301, 250), WHITE, INK, 3, radius=6)
+        elif kind in {'bucket', 'basket'}:
+            if kind == 'basket':
+                art.line(curve([(153, 177), (164, 45), (315, 45), (327, 177)]), INK, 15)
+                art.line(curve([(153, 177), (164, 45), (315, 45), (327, 177)]), TAN, 10)
+            else:
+                art.line(curve([(143, 151), (159, 56), (325, 56), (342, 151)]), INK, 7)
+            fill = TAN if kind == 'basket' else BLUE
+            art.polygon([(121, 158), (361, 158), (329, 303), (154, 303)], fill, INK, 4)
+            art.ellipse((121, 134, 363, 185), '#9e7959' if kind == 'basket' else '#7aa8b4', INK, 4)
+            if kind == 'basket':
+                for y in (198, 219, 240, 261, 282):
+                    margin = (y - 158) * .2
+                    art.line([(124 + margin, y), (359 - margin, y)], '#a07955', 3)
+                for x in range(148, 358, 30):
+                    art.line([(x, 184), (x + (241 - x) * .23, 296)], '#a07955', 2)
+        elif kind == 'plate':
+            art.ellipse((89, 91, 391, 303), WHITE, INK, 4)
+            art.ellipse((129, 119, 351, 275), '#d5e6dd', '#8bb2ab', 3)
+        elif kind == 'kettle':
+            art.line(curve([(298, 139), (414, 104), (426, 246), (328, 249)]), INK, 12)
+            art.polygon([(159, 180), (83, 119), (85, 179), (157, 239)], BLUE, INK, 4)
+            art.ellipse((142, 121, 350, 308), BLUE, INK, 4)
+            art.rect((172, 123, 321, 148), TEAL, INK, 3, radius=10)
+            art.ellipse((226, 89, 265, 128), TAN, INK, 3)
+        else:
+            art.line([(240, 181), (240, 318)], INK, 18)
+            art.line([(240, 181), (240, 318)], '#b9cdd0', 12)
+            if kind == 'fork':
+                for x in (215, 231, 248, 265):
+                    art.line([(x, 91), (x, 161)], INK, 9)
+                art.line([(215, 156), (221, 176), (258, 176), (265, 156)], INK, 10)
+            else:
+                art.ellipse((199, 76, 281, 190), '#bed5d6', INK, 4)
+                art.line([(221, 107), (218, 141)], '#e1eeee', 5)
+    elif kind in {'bag', 'box', 'gift', 'stamp', 'bell', 'lock', 'magnify', 'light', 'paper', 'ruler'}:
+        if kind == 'bag':
+            art.line(curve([(172, 133), (176, 66), (304, 66), (307, 133)]), INK, 11)
+            art.polygon([(136, 127), (345, 127), (371, 307), (109, 307)], '#edca94', INK, 4)
+            art.line([(140, 141), (136, 296)], '#bf9c72', 4)
+        elif kind in {'box', 'gift'}:
+            art.polygon([(123, 127), (241, 86), (357, 130), (357, 273), (241, 318), (123, 276)], GOLD, INK, 4)
+            art.line([(123, 127), (241, 173), (357, 130)], INK, 4)
+            art.line([(241, 173), (241, 318)], INK, 4)
+            if kind == 'gift':
+                art.line([(178, 109), (296, 152), (296, 292)], CORAL, 18)
+                art.line([(304, 107), (178, 150), (178, 295)], CORAL, 16)
+                art.ellipse((185, 67, 241, 114), None, CORAL, 8)
+                art.ellipse((241, 67, 296, 114), None, CORAL, 8)
+        elif kind == 'stamp':
+            art.rect((130, 97, 350, 298), WHITE, INK, 4, radius=4)
+            for x in range(141, 348, 22):
+                art.ellipse((x - 3, 92, x + 6, 101), '#e6efea', INK, 1)
+                art.ellipse((x - 3, 294, x + 6, 303), '#d4e3d9', INK, 1)
+            art.rect((152, 118, 329, 275), BLUE, INK, 3, radius=6)
+            art.polygon([(168, 249), (216, 172), (258, 226), (291, 184), (318, 249)], GREEN, INK, 3)
+        elif kind == 'bell':
+            art.ellipse((216, 65, 265, 111), TAN, INK, 4)
+            art.polygon(curve([(127, 256), (161, 224), (153, 123), (206, 96),
+                               (265, 71), (304, 122), (313, 198), (317, 229), (337, 248), (354, 256)]),
+                        GOLD, INK, 4)
+            art.ellipse((126, 244, 354, 273), '#b58450', INK, 4)
+            art.ellipse((212, 261, 267, 307), GOLD, INK, 4)
+        elif kind == 'lock':
+            art.line(curve([(176, 168), (176, 53), (303, 53), (303, 168)]), INK, 20)
+            art.line(curve([(176, 168), (176, 53), (303, 53), (303, 168)]), '#96b4b8', 12)
+            art.rect((142, 151, 339, 310), GOLD, INK, 4, radius=21)
+            art.ellipse((224, 200, 257, 233), INK)
+            art.polygon([(235, 226), (247, 226), (251, 249), (230, 249)], INK)
+        elif kind == 'magnify':
+            art.ellipse((105, 72, 294, 261), '#c6e4e0', INK, 7)
+            art.line([(271, 235), (366, 328)], INK, 22)
+            art.line([(271, 235), (366, 328)], TAN, 15)
+            art.line(curve([(138, 174), (135, 132), (162, 104), (192, 104)]), WHITE, 7)
+        elif kind == 'light':
+            art.ellipse((162, 97, 318, 254), GOLD, INK, 4)
+            art.rect((213, 233, 266, 306), '#94b2b3', INK, 4, radius=12)
+            for y in (256, 276):
+                art.line([(220, y), (260, y)], TEAL, 3)
+            for angle in [i * pi / 4 for i in range(8) if i != 2]:
+                art.line([(240+94*cos(angle), 174+94*sin(angle)),
+                          (240+118*cos(angle), 174+118*sin(angle))], GOLD, 7)
+        elif kind == 'paper':
+            art.polygon([(133, 63), (286, 63), (351, 127), (351, 307), (133, 307)], WHITE, INK, 4)
+            art.polygon([(286, 63), (286, 127), (351, 127)], '#c8ded7', INK, 3)
+        else:
+            art.polygon([(100, 242), (335, 100), (370, 156), (132, 294)], GOLD, INK, 4)
+            for i in range(9):
+                x, y = 114 + i * 26, 235 - i * 16
+                art.line([(x, y), (x + 8, y + 14)], '#8c795a', 3)
+    else:
+        raise ValueError(kind)
+    return art.frame()
+
+
+def traffic_scene(kind):
+    art = scenery(SKY, '#d8e3d5', '#c8d6c8')
+    if kind in {'traffic-light', 'crosswalk', 'traffic', 'traffic-jam'}:
+        if kind == 'traffic-light':
+            art.line([(240, 293), (240, 345)], INK, 14)
+            art.rect((181, 68, 299, 296), '#425d68', INK, 4, radius=21)
+            for y, color in [(117, CORAL), (183, GOLD), (249, '#85b582')]:
+                art.ellipse((218, y - 23, 262, y + 23), color, INK, 3)
+        else:
+            art.polygon([(134, 98), (313, 98), (462, 359), (19, 359)], '#7a9091', INK, 4)
+            for a, b in [(118, 137), (161, 188), (220, 257), (289, 339)]:
+                art.polygon([(229, a), (247, a), (248, b), (228, b)], WHITE)
+            if kind == 'crosswalk':
+                for offset in range(-2, 3):
+                    x = 239 + offset * 43
+                    art.polygon([(x - 15, 242), (x + 15, 242), (x + 24, 300), (x - 24, 300)], WHITE, INK, 2)
+            else:
+                positions = [(191, 200, 29, GOLD), (294, 263, 39, CORAL)]
+                if kind == 'traffic-jam':
+                    positions.extend([(195, 157, 23, CORAL), (180, 255, 37, BLUE),
+                                      (179, 327, 44, CORAL), (288, 210, 31, BLUE), (302, 331, 44, GOLD)])
+                for x, y, size, color in positions:
+                    art.rect((x - size/2, y-size*.68, x+size/2, y+size*.68), color, INK, 3, radius=8)
+                    art.rect((x-size*.33, y-size*.43, x+size*.33, y-size*.08), '#b5d8d9', INK, 2, radius=3)
+    elif kind in {'elevator', 'stairs', 'entrance', 'exit', 'barrier'}:
+        if kind == 'stairs':
+            points = [(87, 302), (87, 258), (143, 258), (143, 214), (199, 214), (199, 170),
+                      (255, 170), (255, 126), (311, 126), (311, 82), (388, 82), (388, 302)]
+            art.polygon(points, TAN, INK, 4)
+            arrow(art, (92, 229), (272, 95), BLUE, 6)
+        elif kind == 'barrier':
+            for x in (119, 361):
+                art.line([(x, 200), (x, 320)], INK, 13)
+            art.rect((94, 147, 388, 222), WHITE, INK, 4, radius=8)
+            for x in range(123, 374, 60):
+                art.polygon([(x-24, 214), (x+9, 153), (x+36, 153), (x+3, 214)], CORAL)
+        else:
+            art.rect((134, 62, 346, 313), '#7d9f9f', INK, 4, radius=8)
+            art.rect((154, 81, 326, 313), '#d8e6dd' if kind == 'elevator' else '#456677', INK, 4, radius=4)
+            if kind == 'elevator':
+                art.line([(240, 83), (240, 310)], INK, 4)
+                arrow(art, (378, 222), (378, 174), TEAL, 5)
+                arrow(art, (411, 175), (411, 223), CORAL, 5)
+            else:
+                arrow(art, (66, 187) if kind == 'entrance' else (241, 187),
+                      (240, 187) if kind == 'entrance' else (407, 187), GOLD, 8)
+    else:
+        raise ValueError(kind)
+    return art.frame()
+
+
+def motion(kind):
+    art = scenery('#eaf1e6', '#dce6d1', '#c9d7c0')
+
+    def dot(x, y, radius=26, color=GOLD):
+        art.ellipse((x-radius, y-radius, x+radius, y+radius), color, INK, 3)
+
+    def tile(x, y, fill, size=48):
+        art.rect((x-size/2, y-size/2, x+size/2, y+size/2), fill, INK, 3, radius=6)
+
+    if kind in {'rise', 'fall', 'drop', 'sink', 'float', 'lift', 'roll', 'bounce', 'cross', 'push', 'pull'}:
+        if kind in {'sink', 'float'}:
+            art.rect((76, 167, 406, 306), '#a9d2d8', INK, 4, radius=12)
+            art.line(curve([(90, 181), (178, 156), (328, 205), (388, 176)]), TEAL, 5)
+            dot(235, 161 if kind == 'float' else 257, 34, GOLD)
+            if kind == 'sink':
+                arrow(art, (310, 180), (310, 249), CORAL, 7)
+        elif kind in {'rise', 'fall', 'drop', 'lift'}:
+            art.line([(122, 301), (358, 301)], '#adbdad', 5)
+            if kind in {'rise', 'fall'}:
+                dot(210, 246 if kind == 'rise' else 106, 26, '#cfd9c8')
+                dot(210, 106 if kind == 'rise' else 246)
+                arrow(art, (297, 241 if kind == 'rise' else 112),
+                      (297, 113 if kind == 'rise' else 241), TEAL if kind == 'rise' else CORAL, 8)
+            elif kind == 'lift':
+                tile(205, 131, GOLD, 61)
+                art.line([(171, 207), (188, 165), (221, 165), (236, 213)], TAN, 13)
+                arrow(art, (291, 227), (291, 115), TEAL, 8)
+            else:
+                dot(220, 207)
+                art.line([(174, 79), (209, 107), (259, 113)], TAN, 17)
+                arrow(art, (301, 158), (301, 266), CORAL, 7)
+        elif kind in {'roll', 'bounce'}:
+            art.line([(70, 274), (410, 274)], TEAL, 6)
+            if kind == 'roll':
+                dot(218, 218, 49)
+                art.line([(184, 201), (241, 240)], CORAL, 8)
+                arrow(art, (287, 214), (371, 214), BLUE, 7)
+            else:
+                path = curve([(90, 134), (169, 135), (161, 254), (220, 250),
+                              (265, 247), (274, 146), (359, 144)])
+                art.line(path, TEAL, 5)
+                dot(359, 144, 24)
+        elif kind == 'cross':
+            art.rect((181, 62, 291, 331), BLUE, INK, 3, radius=8)
+            art.polygon([(155, 172), (321, 172), (321, 220), (155, 220)], TAN, INK, 4)
+            arrow(art, (91, 196), (383, 196), CORAL, 7)
+        else:
+            tile(236, 232, GOLD, 92)
+            art.line([(104, 280), (382, 280)], '#adbdad', 4)
+            if kind == 'push':
+                art.line([(108, 224), (187, 224)], TAN, 19)
+                arrow(art, (276, 165), (377, 165), TEAL, 7)
+            else:
+                art.line([(281, 226), (361, 204)], '#9e7859', 5)
+                arrow(art, (278, 160), (377, 160), TEAL, 7)
+    elif kind in {'fill', 'pour', 'drain', 'absorb', 'flow', 'leak', 'spray', 'wash'}:
+        if kind not in {'absorb', 'flow'}:
+            art.polygon([(120, 126), (248, 126), (226, 289), (143, 289)], WHITE, INK, 4)
+        if kind in {'fill', 'pour', 'spray', 'wash'}:
+            art.polygon([(138, 196), (230, 196), (221, 282), (148, 282)], BLUE, TEAL, 2)
+            art.line([(320, 98), (276, 137), (215, 137)], INK, 17)
+            for x in range(192, 233, 12):
+                if kind == 'spray':
+                    xend = x + (x-213)*1.1
+                    art.line([(213, 148), (xend, 196)], BLUE, 4)
+                else:
+                    art.line([(x, 150), (x-3, 196)], BLUE, 4)
+            if kind == 'wash':
+                art.line([(169, 224), (180, 203), (197, 207), (201, 236)], TAN, 16)
+                for x, y, r in [(280, 241, 20), (302, 201, 12), (332, 240, 16)]:
+                    art.ellipse((x-r, y-r, x+r, y+r), '#c4e2e0', TEAL, 2)
+        elif kind in {'leak', 'drain'}:
+            art.polygon([(138, 172), (234, 172), (224, 271), (146, 271)], BLUE, TEAL, 3)
+            start = (224, 248) if kind == 'leak' else (182, 290)
+            x, y = start
+            art.line(curve([(x, y), (x+31, y+9), (x+47, y+31), (x+63, y+33)]), BLUE, 6)
+        elif kind == 'absorb':
+            art.rect((263, 191, 371, 266), '#ebd08b', INK, 4, radius=9)
+            art.ellipse((107, 225, 217, 267), BLUE, TEAL, 3)
+            for x, y in ((284, 216), (312, 240), (334, 211), (349, 233)):
+                dot(x, y, 4, TEAL)
+            arrow(art, (202, 191), (267, 191), BLUE, 7)
+        else:
+            curve_path = curve([(89, 142), (210, 108), (247, 269), (383, 231)])
+            art.line(curve_path, BLUE, 32)
+            arrow(art, curve_path[-9], curve_path[-1], TEAL, 7)
+    elif kind in {'barrier', 'approach', 'leave', 'enter', 'escape', 'jump', 'cross-out', 'hide', 'reveal', 'cover'}:
+        if kind in {'barrier', 'approach', 'leave', 'enter', 'escape', 'jump'}:
+            art.rect((249, 137, 332, 280), TAN, INK, 4, radius=6)
+            if kind in {'enter', 'escape'}:
+                art.rect((269, 159, 317, 265), INK, INK, 3, radius=6)
+            dot(130 if kind not in {'escape', 'jump'} else 362, 224 if kind != 'jump' else 124, 20)
+            if kind == 'barrier':
+                arrow(art, (158, 219), (234, 219), CORAL, 6)
+            elif kind in {'approach', 'enter'}:
+                arrow(art, (158, 218), (269 if kind == 'enter' else 232, 218), TEAL, 7)
+            elif kind == 'jump':
+                arc = curve([(130, 232), (170, 55), (293, 59), (355, 115)])
+                art.line(arc, TEAL, 6)
+                arrow(art, arc[-5], arc[-1], TEAL, 6)
+            elif kind == 'leave':
+                arrow(art, (222, 218), (152, 218), TEAL, 7)
+            else:
+                arrow(art, (319, 190), (370, 146), TEAL, 7)
+        elif kind == 'cross-out':
+            tile(227, 200, '#c1d9d2', 133)
+            art.line([(175, 153), (278, 247)], CORAL, 9)
+            art.line([(278, 153), (175, 247)], CORAL, 9)
+        else:
+            dot(230, 210, 36)
+            if kind in {'hide', 'cover'}:
+                art.rect((160, 138, 304, 253), TEAL, INK, 4, radius=10)
+                art.line([(172, 164), (291, 164)], '#a7c9bd', 4)
+                if kind == 'hide':
+                    dot(170, 254, 9)
+            else:
+                art.rect((253, 116, 382, 202), TEAL, INK, 4, radius=10)
+                arrow(art, (276, 179), (326, 99), CORAL, 6)
+    elif kind in {'combine', 'mix', 'exchange', 'transfer', 'divide', 'sort', 'distribute', 'concentrate', 'spread', 'replace'}:
+        if kind in {'combine', 'mix', 'divide'}:
+            dot(118, 205, 35, BLUE)
+            dot(176, 205, 35, GOLD)
+            dot(334, 205, 50, TEAL)
+            arrow(art, (276, 205), (222, 205), CORAL, 6) if kind == 'divide' else arrow(art, (223, 205), (273, 205), TEAL, 6)
+            if kind == 'mix':
+                art.line(curve([(306, 217), (326, 194), (343, 236), (365, 193)]), GOLD, 4)
+        elif kind in {'exchange', 'transfer', 'replace'}:
+            tile(143, 187, BLUE, 77)
+            tile(337, 187, GOLD, 77)
+            arrow(art, (190, 166), (293, 166), TEAL, 6)
+            if kind == 'exchange':
+                arrow(art, (293, 218), (189, 218), CORAL, 6)
+            if kind == 'replace':
+                art.line([(120, 166), (165, 209)], CORAL, 7)
+                art.line([(165, 166), (120, 209)], CORAL, 7)
+        elif kind == 'sort':
+            for i, color in enumerate((BLUE, GOLD, CORAL)):
+                x = 123 + i * 116
+                art.rect((x - 43, 138, x + 43, 257), WHITE, INK, 3, radius=8)
+                for j in range(3):
+                    dot(x, 167 + j * 30, 10, color)
+        elif kind == 'distribute':
+            tile(240, 102, GOLD)
+            for x in (123, 240, 357):
+                arrow(art, (240, 139), (x, 218), TEAL, 5)
+                tile(x, 250, BLUE, 38)
+        else:
+            for index in range(8):
+                angle = index*pi/4
+                inner = (240+55*cos(angle), 192+55*sin(angle))
+                outer = (240+135*cos(angle), 192+135*sin(angle))
+                arrow(art, inner, outer, CORAL, 5) if kind == 'spread' else arrow(art, outer, inner, TEAL, 5)
+            dot(240, 192, 25)
+    else:
+        raise ValueError(kind)
+    return art.frame()
+
+
+def learning_scene(kind):
+    art = scenery('#f5ecd9', '#e8dbc3', '#dbc9ad')
+    skin = '#ca8d70'
+
+    def bubble(x, y, fill=WHITE):
+        art.ellipse((x, y, x + 150, y + 83), fill, INK, 3)
+        art.polygon([(x+14, y+69), (x+4, y+94), (x+44, y+78)], fill, INK, 2)
+
+    def check(x, y, color=TEAL):
+        art.line([(x-18, y), (x-4, y+14), (x+23, y-18)], color, 8)
+
+    if kind in {'write', 'draw', 'note', 'record', 'read', 'study'}:
+        art.polygon([(130, 68), (365, 113), (332, 319), (102, 282)], WHITE, INK, 4)
+        art.line([(138, 103), (123, 260)], '#b4cfc6', 4)
+        if kind == 'draw':
+            art.polygon([(157, 249), (214, 143), (289, 241)], BLUE, INK, 4)
+            art.ellipse((278, 136, 326, 184), GOLD, INK, 3)
+        elif kind == 'record':
+            for x, y, h in [(155, 182, 51), (192, 157, 79), (229, 188, 57), (266, 171, 72)]:
+                art.rect((x, y, x+23, y+h), BLUE, INK, 3, radius=4)
+        else:
+            for y, span in [(120, 134), (150, 167), (184, 151), (214, 111), (244, 75)]:
+                art.line([(152, y), (152 + span, y + span*.16)], '#91b3aa', 4)
+        if kind in {'write', 'draw', 'note'}:
+            art.polygon([(366, 181), (389, 201), (261, 304), (236, 318), (245, 284)], GOLD, INK, 4)
+            art.polygon([(236, 318), (244, 296), (256, 309)], INK)
+        elif kind == 'study':
+            art.ellipse((277, 172, 407, 304), '#e4e9ca', INK, 3)
+            check(340, 236)
+        elif kind == 'read':
+            art.ellipse((283, 146, 387, 249), '#c1dcd7', INK, 4)
+            art.line([(366, 232), (402, 283)], INK, 12)
+    elif kind in {'call', 'announce', 'warn', 'promise', 'confuse', 'doubt', 'imagine', 'explain', 'praise'}:
+        person(art, 153, 133, 1, '#617f9d', skin, '#41404a', heated=kind == 'warn')
+        if kind == 'call':
+            pointing_arm(art, [(154, 270), (215, 238), (178, 189), (163, 166)], skin, '#617f9d')
+            art.rect((147, 140, 170, 194), '#5d8a95', INK, 3, radius=7)
+            for offset in (0, 13, 26):
+                art.line([(218 + offset, 129 - offset*.45), (218 + offset, 161 + offset*.45)], TEAL, 4)
+        elif kind == 'announce':
+            art.polygon([(213, 160), (322, 112), (322, 221), (213, 188)], CORAL, INK, 4)
+            art.line([(240, 190), (241, 220)], INK, 10)
+            for y in (128, 171, 213):
+                art.line([(342, y), (381, y + (y-171)*.25)], TEAL, 5)
+        else:
+            bubble(222, 63, '#fff5d9' if kind == 'warn' else WHITE)
+            if kind == 'warn':
+                art.polygon([(298, 76), (337, 133), (260, 133)], GOLD, INK, 3)
+                art.line([(299, 95), (299, 112)], CORAL, 6)
+                art.ellipse((296, 118, 302, 124), CORAL)
+            elif kind == 'promise':
+                art.line([(258, 104), (289, 96), (314, 122), (339, 102)], TAN, 13)
+                check(304, 88)
+            elif kind == 'confuse':
+                for angle in (0, 1.5, 3, 4.5):
+                    arrow(art, (299, 104), (299+38*cos(angle), 104+23*sin(angle)), CORAL, 4)
+            elif kind == 'doubt':
+                art.line(curve([(279, 94), (285, 73), (327, 73), (317, 100),
+                                (307, 110), (296, 111), (296, 120)]), TEAL, 6)
+                art.ellipse((292, 127, 300, 135), TEAL)
+            elif kind in {'imagine', 'praise'}:
+                star(art, 299, 104, 28)
+                if kind == 'imagine':
+                    art.ellipse((206, 136, 218, 148), WHITE, INK, 2)
+            else:
+                art.rect((244, 92, 273, 120), BLUE, INK, 2, radius=4)
+                arrow(art, (278, 107), (316, 107), TEAL, 4)
+                art.rect((324, 92, 349, 120), GOLD, INK, 2, radius=4)
+    elif kind in {'award', 'win', 'fail', 'recommend', 'refuse', 'decide', 'hesitate', 'wait', 'delay', 'hurry'}:
+        if kind in {'award', 'win'}:
+            art.ellipse((114, 104, 205, 225), None, TAN, 11)
+            art.ellipse((276, 104, 364, 225), None, TAN, 11)
+            art.polygon(curve([(159, 98), (156, 167), (179, 224), (239, 235),
+                               (299, 225), (320, 169), (321, 98)]), GOLD, INK, 4)
+            art.line([(240, 232), (240, 280)], INK, 12)
+            art.rect((180, 278, 299, 303), TAN, INK, 4, radius=8)
+            if kind == 'win':
+                check(240, 167)
+            else:
+                star(art, 240, 163, 29, WHITE)
+        elif kind in {'fail', 'recommend', 'refuse'}:
+            art.rect((114, 87, 368, 278), WHITE, INK, 4, radius=12)
+            if kind == 'recommend':
+                star(art, 240, 181, 67)
+                check(350, 237)
+            elif kind == 'refuse':
+                art.line([(178, 191), (298, 191)], CORAL, 12)
+                art.ellipse((161, 115, 320, 266), None, CORAL, 8)
+            else:
+                art.line([(191, 144), (289, 233)], CORAL, 12)
+                art.line([(289, 144), (191, 233)], CORAL, 12)
+        elif kind in {'decide', 'hesitate'}:
+            art.line([(240, 277), (240, 203)], INK, 12)
+            arrow(art, (240, 205), (151, 111), TEAL if kind == 'decide' else BLUE, 12)
+            arrow(art, (240, 205), (329, 111), '#b7c2ad' if kind == 'decide' else CORAL, 12)
+            if kind == 'decide':
+                check(114, 102)
+        else:
+            art.ellipse((153, 105, 327, 279), WHITE, INK, 4)
+            art.line([(240, 133), (240, 192), (286, 219)], TEAL, 7)
+            if kind == 'hurry':
+                for x, y in [(63, 143), (80, 176), (74, 237)]:
+                    art.line([(x, y), (x+54, y)], CORAL, 6)
+            elif kind == 'delay':
+                arrow(art, (340, 166), (403, 166), CORAL, 6)
+            else:
+                art.ellipse((91, 201, 113, 224), GOLD, INK, 3)
+                art.ellipse((367, 201, 389, 224), GOLD, INK, 3)
+    elif kind in {'clean', 'sweep', 'garbage', 'recycle', 'protect', 'harm', 'rescue', 'wash-hands'}:
+        if kind in {'garbage', 'recycle'}:
+            art.polygon([(155, 128), (325, 128), (302, 302), (177, 302)], BLUE, INK, 4)
+            art.rect((139, 116, 340, 143), TEAL, INK, 3, radius=6)
+            art.rect((213, 91, 268, 119), BLUE, INK, 3, radius=6)
+            if kind == 'recycle':
+                points = [(239, 161), (198, 240), (281, 240), (239, 161)]
+                for a, b in zip(points, points[1:]):
+                    arrow(art, a, b, WHITE, 5)
+            else:
+                for x in (208, 240, 272):
+                    art.line([(x, 162), (x+3, 277)], '#b4d7d4', 4)
+        elif kind in {'protect', 'harm', 'rescue'}:
+            star(art, 242, 193, 41)
+            if kind == 'protect':
+                art.polygon([(139, 110), (240, 84), (339, 110), (320, 236), (240, 303), (160, 236)],
+                            None, TEAL, 9)
+            elif kind == 'rescue':
+                art.ellipse((138, 89, 344, 297), None, CORAL, 25)
+                for x, y in [(208, 104), (301, 162), (211, 268), (163, 186)]:
+                    art.line([(x, y), (x+15, y+13)], WHITE, 10)
+            else:
+                art.line([(200, 148), (269, 235)], CORAL, 8)
+        elif kind == 'wash-hands':
+            art.line([(361, 71), (279, 71), (241, 112)], INK, 19)
+            for x in (213, 235, 257):
+                art.line([(x, 124), (x-7, 191)], BLUE, 5)
+            art.line([(115, 219), (193, 229), (266, 207), (326, 223)], TAN, 23)
+            for x, y, r in [(184, 187, 12), (270, 176, 14), (319, 167, 19)]:
+                art.ellipse((x-r, y-r, x+r, y+r), '#bddfdf', TEAL, 2)
+        else:
+            art.polygon([(110, 198), (365, 198), (402, 277), (78, 277)], '#a9c4b8', INK, 4)
+            art.line([(311, 58), (232, 214)], TAN, 14)
+            art.polygon([(208, 180), (257, 216), (230, 264), (168, 233)], GOLD, INK, 4)
+            if kind == 'sweep':
+                for x, y in [(275, 230), (319, 230), (292, 256), (327, 260)]:
+                    art.ellipse((x-6, y-5, x+7, y+6), '#8d7c65')
+                arrow(art, (257, 175), (324, 175), CORAL, 6)
+            else:
+                for x, y in [(139, 178), (302, 170), (350, 208)]:
+                    star(art, x, y, 12, WHITE)
+    else:
+        raise ValueError(kind)
+    return art.frame()
