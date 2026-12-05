@@ -27,6 +27,7 @@ from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
+from word_image_landforms import LAND_SCENES, landform
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
 from word_image_relations import logic, spatial
@@ -249,6 +250,7 @@ DRAWINGS.update({
     measure: MEASURE_SCENES,
     place: PLACES,
     role: ROLE_SCENES,
+    landform: LAND_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
