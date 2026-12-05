@@ -29,8 +29,10 @@ from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
+from word_image_grammar import GRAMMAR_SCENES, grammar
 from word_image_landforms import LAND_SCENES, landform
 from word_image_materials import MATERIAL_SCENES, material
+from word_image_people_time import PEOPLE_TIME_SCENES, people_time
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
 from word_image_records import RECORD_SCENES, record_scene
@@ -258,6 +260,8 @@ DRAWINGS.update({
     landform: LAND_SCENES,
     material: MATERIAL_SCENES,
     record_scene: RECORD_SCENES,
+    people_time: PEOPLE_TIME_SCENES,
+    grammar: GRAMMAR_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
@@ -795,6 +799,7 @@ SENSE_DRAWINGS = {
     ('numerator', 'n. 分子'): (partial(measure, 'numerator'), '分隔线上方的三个点被标亮'),
     ('grade', 'n. 分数'): (partial(measure, 'score'), '试卷右上方圈出了答题所获的分数'),
     ('mark', 'n. 分数'): (partial(measure, 'score'), '试卷右上方圈出了答题所获的分数'),
+    ('at', 'prep. 在'): (partial(grammar, 'at'), '箭头和红点标出约定的具体地点'),
 }
 
 CONCEPTS = {
