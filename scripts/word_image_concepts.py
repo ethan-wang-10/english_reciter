@@ -4,7 +4,7 @@ from math import cos, pi, sin
 
 from word_image_scenes import (
     BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE,
-    arrow, curve, scenery, star,
+    arrow, curve, person, scenery, star,
 )
 
 
@@ -381,4 +381,229 @@ def sequence(*objects):
         arrow(art, (302, 184), (336, 184), TEAL, 5)
     else:
         raise ValueError('A sequence needs one to three illustrated objects')
+    return art.frame()
+
+
+def frequency(marked):
+    art = scenery('#eaf0e7', '#dae5d7', '#c5d9cb')
+    art.rect((64, 89, 416, 280), WHITE, INK, 4, radius=15)
+    art.rect((67, 93, 413, 128), CORAL, INK, 3, radius=9)
+    for x in (102, 378):
+        art.line([(x, 76), (x, 105)], INK, 7)
+    positions = {0: (), 1: (3,), 2: (1, 5), 3: (0, 2, 6),
+                 4: (0, 2, 3, 6), 5: (0, 1, 2, 4, 6), 6: (0, 1, 2, 3, 5, 6), 7: tuple(range(7))}
+    for i in range(7):
+        x = 103 + i*46
+        art.rect((x-15, 174, x+15, 213), '#dce6db', INK, 3, radius=5)
+        if i in positions[marked]:
+            art.line([(x-9, 194), (x-2, 201), (x+11, 183)], TEAL, 5)
+    return art.frame()
+
+
+def emphasis(kind):
+    art = scenery('#f0ede2', '#dedecd', '#ced4bf')
+    if kind == 'uniform':
+        art.rect((71, 104, 408, 264), WHITE, INK, 4, radius=12)
+        for x in (121, 200, 279, 358):
+            art.ellipse((x-19,164,x+19,202), TEAL, INK, 3)
+        for x in (129, 208, 287):
+            art.line([(x+16,228),(x+50,228)],GOLD,4)
+    elif kind in {'excellent', 'poor', 'average', 'maximum', 'minimum', 'extreme'}:
+        art.rect((67, 90, 413, 270), WHITE, INK, 4, radius=18)
+        if kind in {'excellent', 'poor', 'average'}:
+            value = {'excellent': 5, 'poor': 1, 'average': 3}[kind]
+            for i in range(5):
+                star(art, 111+65*i, 177, 27, GOLD if i<value else '#d8e1d4')
+        else:
+            bars = (36, 58, 80, 103, 125)
+            for i,h in enumerate(bars):
+                x = 118+i*57
+                selected = (i==0 and kind=='minimum') or (i==4 and kind!='minimum')
+                art.rect((x-15, 238-h, x+15, 238), CORAL if selected else '#b1c7bd', INK, 3,radius=4)
+            art.line([(93,239),(382,239)],INK,4)
+            if kind == 'extreme':
+                art.line([(350,94),(375,82)], CORAL, 5)
+                art.line([(352,111),(386,109)], CORAL, 5)
+    elif kind in {'complete', 'partial', 'little', 'abundant', 'enough', 'excess', 'shortage', 'main', 'extra'}:
+        completely = {
+            'complete': 12, 'partial': 6, 'little': 2, 'abundant': 11, 'enough': 8,
+            'excess': 10, 'shortage': 4, 'main': 12, 'extra': 9,
+        }[kind]
+        art.rect((101, 93, 377, 281), WHITE, INK, 4, radius=13)
+        for i in range(12):
+            x,y=144+64*(i%4),138+46*(i//4)
+            color=TEAL if i<completely else '#d3e0d4'
+            if kind == 'main':
+                color=GOLD if i==5 else '#b3c9bd'
+            elif kind in {'excess','extra'} and 8<=i<completely:
+                color=CORAL
+            r=20 if kind=='main' and i==5 else 15
+            art.ellipse((x-r,y-r,x+r,y+r),color,INK,3)
+        if kind in {'enough','excess','shortage','extra'}:
+            art.line([(118,208),(359,208)],INK,3)
+    elif kind in {'sudden', 'gradual', 'fast', 'slow', 'regular', 'irregular', 'variable', 'trend-up', 'trend-down'}:
+        art.rect((66, 68, 414, 289), WHITE, INK, 4, radius=13)
+        for y in range(109,268,43):
+            art.line([(94,y),(386,y)],'#d4e1d5',3)
+        art.line([(96,91),(96,261),(391,261)],INK,4)
+        heights = {
+            'sudden': (243,240,239,117,117,113), 'gradual': (245,222,200,178,158,135),
+            'fast': (248,239,216,160,118,99), 'slow': (241,230,222,214,205,197),
+            'regular': (222,161,222,161,222,161), 'irregular': (236,111,218,182,239,131),
+            'variable': (216,133,191,147,243,131), 'trend-up': (241,201,220,162,179,104),
+            'trend-down': (106,152,131,199,177,243),
+        }[kind]
+        points=list(zip((109,160,211,262,313,364),heights,strict=True))
+        art.line(points,CORAL if kind=='sudden' else TEAL,8)
+        arrow(art,points[-2],points[-1],CORAL if kind=='sudden' else TEAL,7)
+    elif kind in {'famous','important','obvious','similar','unusual','complex','simple','unique','typical','hidden'}:
+        if kind == 'famous':
+            motif(art,'person',239,191,1.55)
+            for x,y in [(115,158),(181,85),(297,91),(358,157)]:
+                art.line([(x,y),(x+(239-x)*.27,y+(190-y)*.27)],GOLD,6)
+                star(art,x,y,18)
+        elif kind in {'important','obvious','unique','unusual','similar','typical','hidden'}:
+            for i,x in enumerate((139,240,341)):
+                size=70 if i==1 and kind in {'important','obvious'} else 49
+                if kind in {'unusual','unique'} and i==1:
+                    art.polygon([(x,143),(x+36,181),(x,221),(x-36,181)],GOLD,INK,4)
+                else:
+                    color=TEAL if i==1 else '#abc9bf'
+                    if kind=='hidden' and i==1:
+                        color='#dee4d7'
+                    art.ellipse((x-size/2,181-size/2,x+size/2,181+size/2),color,INK,4)
+            if kind in {'important','obvious'}:
+                arrow(art,(241,95),(241,135),CORAL,7)
+            elif kind in {'similar','typical'}:
+                art.line([(202,239),(279,239)],TEAL,4)
+        else:
+            motif(art,'network' if kind=='complex' else 'gear',240,187,2)
+    else:
+        raise ValueError(kind)
+    return art.frame()
+
+
+def skill_scene(kind):
+    art = scenery('#f2ebdd', '#e8ddc7', '#d6c6aa')
+    skin = '#d0a084'
+    if kind == 'accident':
+        art.line([(71,265),(414,265)],TAN,13)
+        art.polygon([(196,154),(272,194),(228,256),(172,211)],WHITE,INK,4)
+        art.line([(192,152),(269,195)],CORAL,5)
+        art.ellipse((265,245,377,269),BLUE,INK,3)
+        art.line(curve([(264,194),(308,207),(314,225),(319,246)]),BLUE,6)
+        art.line([(103,128),(124,175),(169,177)],skin,21)
+        star(art,184,133,20,GOLD)
+    elif kind == 'lean':
+        art.rect((303,79,364,300), TAN, INK, 4, radius=4)
+        art.ellipse((253,111,294,152), skin, INK,3)
+        art.line([(272,151),(242,219),(228,253),(211,277)],TEAL,23)
+        art.line([(242,219),(252,269),(248,282)],TEAL,18)
+        art.line([(267,163),(284,196),(300,194)],skin,12)
+        art.line([(200,283),(263,283)],INK,5)
+    elif kind in {'imitate','compete','cooperate','dispute','guide','discipline','admire','criticize','request'}:
+        hot = kind in {'dispute','criticize','discipline'}
+        person(art,135,115,1,TEAL,skin,'#42414b',heated=hot)
+        person(art,350,112,-1,CORAL,'#be8c72','#42414b',heated=kind=='dispute')
+        if kind=='imitate':
+            for x in (116,365):
+                star(art,x,76,22,GOLD)
+            arrow(art,(190,101),(289,101),TEAL,6)
+        elif kind=='compete':
+            star(art,242,169,38,GOLD)
+            arrow(art,(179,222),(215,186),BLUE,6)
+            arrow(art,(306,220),(271,186),CORAL,6)
+        elif kind=='cooperate':
+            motif(art,'handshake',244,210,1.22)
+        elif kind=='guide':
+            arrow(art,(189,167),(290,148),TEAL,8)
+            art.line([(189,209),(208,237),(289,237)],GOLD,7)
+        elif kind in {'dispute','discipline','criticize'}:
+            art.rect((193,58,293,127),WHITE,INK,3,radius=17)
+            art.line([(219,76),(265,106)],CORAL,6)
+            art.line([(265,76),(219,106)],CORAL,6)
+            if kind=='dispute':
+                arrow(art,(188,204),(224,191),CORAL,6)
+                arrow(art,(296,204),(260,191),TEAL,6)
+        elif kind=='admire':
+            motif(art,'heart',242,112,.8)
+        else:
+            motif(art,'question',242,117,.87)
+    elif kind == 'continue':
+        for index, (dx, dy) in enumerate(((104,261), (198,221), (292,181), (386,141))):
+            art.rect((dx-27,dy-28,dx+27,dy+28), WHITE, INK, 3, radius=7)
+            if index < 3:
+                art.line([(dx-13,dy),(dx-3,dy+10),(dx+15,dy-12)],TEAL,5)
+                arrow(art,(dx+33,dy-4),(dx+61,dy-24),GOLD,5)
+    elif kind in {'prepare','plan','choose','organize','combine','build','abandon','try','learn','solve','pretend',
+                  'understand','depend','urge','ignore','notice','interrupt'}:
+        mapping = {
+            'prepare': ('list','tool'), 'plan': ('calendar','list'), 'choose': ('list','star'),
+            'organize': ('fragment','list'), 'combine': ('fragment','whole'), 'build': ('tool','whole'),
+            'abandon': ('document','reject'), 'try': ('question','tool'),
+            'learn': ('document','lens'), 'solve': ('question','check'), 'pretend': ('mask','speech'),
+            'understand': ('question','eye'), 'depend': ('person','shield'), 'urge': ('loud','target'),
+            'ignore': ('document','blindfold'), 'notice': ('eye','spark'), 'interrupt': ('speech','silent'),
+        }
+        a,b=mapping[kind]
+        motif(art,a,129,190,1.32)
+        motif(art,b,349,190,1.32)
+        arrow(art,(212,188),(266,188),CORAL if kind in {'abandon','ignore','interrupt'} else TEAL,7)
+    else:
+        raise ValueError(kind)
+    return art.frame()
+
+
+def mood(kind):
+    art = scenery('#f1eddf', '#e7dbca', '#d8c8b6')
+    colors = {
+        'bored':'#c6b9cc','confident':'#e9bc75','disappointed':'#b7c8cf',
+        'excited':'#edbd80','curious':'#dfbeac','worried':'#d5c2c9','nervous':'#d5bfbd',
+        'calm':'#a7c8b3','tired':'#c5b7cf','relaxed':'#b6cdb7','shy':'#e5b2ad',
+        'sad':'#b5cbd0','pleased':'#e9c087','optimistic':'#e9c087','pessimistic':'#b4c4ce',
+    }
+    art.ellipse((125,80,355,311),colors[kind],INK,4)
+    if kind in {'bored','tired','relaxed','calm','shy'}:
+        for x in (188,290):
+            art.line(curve([(x-18,167),(x-8,185),(x+8,185),(x+18,167)]),INK,6)
+    else:
+        for x in (188,290):
+            art.ellipse((x-8,158,x+8,181),INK)
+            if kind in {'worried','nervous','disappointed','sad','pessimistic','shy'}:
+                art.line([(x-14,146),(x+13,137 if x<240 else 153)],INK,4)
+    if kind == 'excited':
+        art.ellipse((213,208,268,254),'#894857',INK,4)
+        art.line([(225,220),(257,220)],WHITE,4)
+    elif kind in {'confident','curious','pleased','optimistic','relaxed','calm','shy'}:
+        art.line(curve([(201,219),(220,252),(259,252),(278,219)]),INK,6)
+    elif kind in {'worried','nervous','disappointed','sad','pessimistic'}:
+        art.line(curve([(204,251),(224,213),(263,213),(277,251)]),INK,6)
+    else:
+        art.line([(209,228),(273,228)],INK,6)
+    if kind == 'excited':
+        star(art,378,113,28,GOLD)
+        star(art,90,147,20)
+    elif kind in {'confident','pleased'}:
+        motif(art,'check',377,113,.68)
+        if kind == 'confident':
+            star(art,87,145,20,GOLD)
+    elif kind=='curious':
+        motif(art,'question',379,95,.63)
+    elif kind == 'shy':
+        art.ellipse((164,192,196,208), '#d47e80')
+        art.ellipse((285,192,317,208), '#d47e80')
+    elif kind == 'nervous':
+        motif(art,'drop',338,129,.38)
+    elif kind == 'worried':
+        for x,y in [(377,149),(396,180),(378,222)]:
+            art.line([(x,y),(x+19,y-7)],CORAL,4)
+    elif kind in {'relaxed','calm'}:
+        for y in (148,192,233):
+            art.line(curve([(365,y),(382,y+8),(393,y-7),(410,y)]),TEAL,4)
+    elif kind in {'tired','bored'}:
+        motif(art,'drained-battery' if kind=='tired' else 'clock',378,101,.62)
+    elif kind in {'sad','disappointed','pessimistic'}:
+        motif(art,'rain' if kind=='pessimistic' else 'drop',377,123,.54)
+    elif kind=='optimistic':
+        motif(art,'sun',378,106,.52)
     return art.frame()
