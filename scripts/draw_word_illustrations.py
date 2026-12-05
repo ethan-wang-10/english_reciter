@@ -28,6 +28,7 @@ import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
 from word_image_landforms import LAND_SCENES, landform
+from word_image_materials import MATERIAL_SCENES, material
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
 from word_image_relations import logic, spatial
@@ -251,6 +252,7 @@ DRAWINGS.update({
     place: PLACES,
     role: ROLE_SCENES,
     landform: LAND_SCENES,
+    material: MATERIAL_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
@@ -949,6 +951,16 @@ COLORS = {
     '#242e38': '黑|黑色|黑色的|黑的',
     '#fffdf4': '白|白色|白色的|白的',
     '#6caea7': '青绿色|蓝绿色|蓝绿色的',
+    '#9a513e': '赤褐色|赤褐色的',
+    '#dbc49f': '米色|米色的|米黄色',
+    '#ad7d49': '青铜色|青铜色的',
+    '#a62442': '深红色|深红色的|猩红色',
+    '#695242': '暗褐色|暗褐色的',
+    '#b6b9b9': '浅灰色|浅灰色的',
+    '#46538b': '靛蓝色|靛蓝色的|靛青色',
+    '#f0e9d7': '乳白色|乳白色的',
+    '#afbcc3': '银色|银色的|银白色',
+    '#b28463': '棕褐色|棕褐色的',
 }
 
 
