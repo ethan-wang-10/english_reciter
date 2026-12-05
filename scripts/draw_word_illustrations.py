@@ -34,6 +34,7 @@ from word_image_grammar import GRAMMAR_SCENES, grammar
 from word_image_home import HOME_SCENES, home
 from word_image_landforms import LAND_SCENES, landform
 from word_image_materials import MATERIAL_SCENES, material
+from word_image_observation import OBSERVATION_SCENES, observation
 from word_image_people_time import PEOPLE_TIME_SCENES, people_time
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
@@ -265,6 +266,7 @@ DRAWINGS.update({
     people_time: PEOPLE_TIME_SCENES,
     grammar: GRAMMAR_SCENES,
     home: HOME_SCENES,
+    observation: OBSERVATION_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
@@ -804,6 +806,7 @@ SENSE_DRAWINGS = {
     ('mark', 'n. 分数'): (partial(measure, 'score'), '试卷右上方圈出了答题所获的分数'),
     ('at', 'prep. 在'): (partial(grammar, 'at'), '箭头和红点标出约定的具体地点'),
     ('cushion', 'n. 垫子'): (partial(home, 'cushion'), '长沙发上靠着一只柔软的方垫'),
+    ('horn', 'n. 角'): (partial(observation, 'horn'), '动物头顶有两只坚硬的弯角'),
 }
 
 CONCEPTS = {
