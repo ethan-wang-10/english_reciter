@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#58CC02">
     <title>智能英语背诵系统</title>
     <link rel="icon" type="image/svg+xml" href="/static/assets/brand/logo-mark.39d2e72c73f29bc0.svg">
-    <link rel="stylesheet" href="/static/assets/css/style.bff6544a59c68f70.css">
+    <link rel="stylesheet" href="/static/assets/css/style.88c3a77c3dfa7958.css">
     <link rel="stylesheet" href="/static/assets/css/exam-preparation.1b272a86e5061bea.css">
     <link rel="stylesheet" href="/static/assets/css/subject-switch.4a8cdd20b9fb56be.css">
     <link rel="stylesheet" href="/static/assets/css/english-dictation.8b8ec94a7bc03075.css">
@@ -331,6 +331,7 @@
                                     </div>
                                     <div id="new-word-study-chinese" class="new-word-study-chinese"></div>
                                     <div id="new-word-study-examples" class="new-word-study-examples"></div>
+                                    <img id="new-word-study-image" class="review-illustration" alt="" width="480" height="384" decoding="async" hidden />
                                     <button type="button" id="new-word-study-start" class="btn btn-primary" aria-keyshortcuts="Enter">开始作答</button>
                                 </div>
                                 <div class="review-def-example-wrap" id="review-def-example-wrap">
@@ -339,6 +340,10 @@
                                     <div id="current-word-example" class="review-example-root">This is an example.</div>
                                     <button id="speak-example-btn" class="btn-speak" title="朗读例句">🔊</button>
                                 </div>
+                                <details id="review-illustration" class="review-illustration-disclosure" hidden>
+                                    <summary>联想图</summary>
+                                    <img id="review-illustration-image" class="review-illustration" alt="" width="480" height="384" decoding="async" />
+                                </details>
                                 </div>
                                 <div id="semantic-question" class="semantic-question" hidden>
                                     <div id="semantic-question-prompt" class="semantic-question-prompt"></div>
@@ -1611,7 +1616,7 @@
     </div>
     
     <script src="/static/assets/js/performance.cabc7fdc8aff1192.js" defer></script>
-    <script src="/static/assets/js/app.6879f8c8d0fe7239.js" defer></script>
+    <script src="/static/assets/js/app.d6c8f6cf2e726541.js" defer></script>
     <script src="/static/assets/js/english-dictation-host.10c6b22669f3fff1.js" defer></script>
     <script src="/static/assets/js/english-dictation.4df2e4d003cec3c5.js" defer></script>
     <script src="/static/assets/js/exam-preparation.4489aae2c8a8182d.js" defer></script>

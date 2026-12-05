@@ -58,6 +58,7 @@ import challenges as challenges_mod
 import leaderboard_periods as leaderboard_periods_mod
 import chat_room
 import wordbank_v2
+from word_images import find_word_image
 import gaokao_questions
 import gaokao_backfill
 from question_authoring_routes import register_question_authoring_routes
@@ -1679,14 +1680,17 @@ def apply_review_display_from_wordbank(
             item["chinese"] = wordbank_v2.format_single_sense_chinese(senses[si])
         item["examples"] = one_ex
         item["review_polyseme"] = True
-        return
-
-    exs = examples_from_csv_row(csv_row)
-    if len(exs) > 1:
-        item["examples"] = one_ex
-        item["review_polyseme"] = True
     else:
-        item["examples"] = exs
+        exs = examples_from_csv_row(csv_row)
+        if len(exs) > 1:
+            item["examples"] = one_ex
+            item["review_polyseme"] = True
+        else:
+            item["examples"] = exs
+
+    illustration = find_word_image(w_english, item.get('chinese'))
+    if illustration:
+        item['illustration'] = illustration
 
 
 def other_v2_sense_chinese_lines_for_review_slot(english: str) -> List[str]:
@@ -3736,6 +3740,10 @@ def _review_words_payload(
                 'phonetic': item.get('phonetic', ''),
                 'examples': list(item.get('examples') or []),
             }
+            if item.get('illustration'):
+                item['study']['illustration'] = item['illustration']
+        if item['exercise_type'] != 'spelling':
+            item.pop('illustration', None)
         if item['exercise_type'] in gaokao_questions.QUESTION_TYPES:
             question = gaokao_questions.get_question(
                 w.english, item['exercise_type'], source=_current_gaokao_source(w.english),

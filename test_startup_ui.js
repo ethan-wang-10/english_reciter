@@ -6,6 +6,52 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, 'static/js/app.js'), 'utf8');
 
+test('spelling illustrations load when opened and reset when the word changes', () => {
+    const image = {
+        src: '',
+        removeAttribute(name) { if (name === 'src') this.src = ''; },
+        getAttribute(name) { return this[name]; },
+    };
+    const disclosure = { hidden: true, open: false };
+    const context = vm.createContext({
+        URLSearchParams,
+        window: { location: { search: '' } },
+        localStorage: { getItem: () => null },
+        document: {
+            getElementById: (id) => ({ image, disclosure })[id] || null,
+            addEventListener() {},
+        },
+    });
+    vm.runInContext(source, context);
+    const first = { src: '/static/word-illustrations/' + '1'.repeat(24) + '.webp', alt: '两个人在争论' };
+    const second = { src: '/static/word-illustrations/' + '2'.repeat(24) + '.webp', alt: '一把伞' };
+    context.setWordIllustration('image', first, 'disclosure');
+    assert.equal(disclosure.hidden, false);
+    assert.equal(disclosure.open, false);
+    assert.equal(image.src, '');
+    disclosure.open = true;
+    disclosure.ontoggle();
+    assert.equal(image.src, first.src);
+
+    context.setWordIllustration('image', second, 'disclosure');
+    assert.equal(disclosure.open, false);
+    assert.equal(image.src, '');
+    disclosure.open = true;
+    disclosure.ontoggle();
+    assert.equal(image.src, second.src);
+    assert.equal(image.alt, second.alt);
+
+    context.setWordIllustration('image', null, 'disclosure');
+    assert.equal(disclosure.hidden, true);
+    assert.equal(image.src, '');
+    assert.equal(disclosure.ontoggle, null);
+
+    context.setWordIllustration('image', second);
+    assert.equal(image.src, second.src);
+    image.onerror();
+    assert.equal(image.hidden, true);
+});
+
 test('parent navigation keeps word browsing and the quick form adds a private pending word', async () => {
     const inputEnglish = { value: '  look   after  ', focus() {} };
     const inputChinese = { value: ' 照顾 ' };

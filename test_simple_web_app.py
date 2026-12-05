@@ -1154,6 +1154,47 @@ def test_new_word_payload_includes_study_preview_before_semantic_question(
     assert word['task_imported_today'] is True
 
 
+@pytest.mark.parametrize('exercise,slot,expected', [
+    ('spelling', '1', '1'),
+    ('spelling', '2', '2'),
+    ('context', '2', '2'),
+    ('listening', '1', '1'),
+])
+def test_review_illustration_follows_active_sense_and_stays_out_of_other_questions(
+    monkeypatch, exercise, slot, expected,
+):
+    import word_images
+
+    reciter = _SemanticReciter(exercise)
+    reciter.word.english = 'bank'
+    reciter.task_item.update(word_key='bank', reason='new')
+    definitions = {'1': '银行', '2': '河岸'}
+    entry = {'english': 'bank', 'senses': [
+        {'pos': 'noun', 'definition_zh': text} for text in definitions.values()
+    ]}
+    monkeypatch.setattr(web.wordbank_v2, 'load_words_v2_by_key', lambda: {'bank': entry})
+    monkeypatch.setattr(web, '_pick_example_slot_key', lambda row, english: slot)
+    monkeypatch.setattr(web, 'lookup_csv_word', lambda english: {
+        'english': 'bank', 'chinese': 'n. 银行；n. 河岸', 'example1': 'bank example one',
+        'example2': 'bank example two',
+    })
+    monkeypatch.setattr(web.gaokao_questions, 'get_question', lambda *args, **kwargs: None)
+    monkeypatch.setattr(word_images, '_index', lambda: {'bank': {
+        f'n. {text}': {'file': key * 24 + '.webp', 'alt': text}
+        for key, text in definitions.items()
+    }})
+
+    item = web._review_words_payload(reciter, [reciter.word], {'items': [reciter.task_item]})['words'][0]
+    illustration = {'src': word_images.ASSET_URL + expected * 24 + '.webp', 'alt': definitions[expected]}
+    assert item['study']['chinese'] == f'n. {definitions[expected]}'
+    assert item['study']['illustration'] == illustration
+    if exercise == 'spelling':
+        assert item['illustration'] == illustration
+    else:
+        assert 'illustration' not in item
+    assert word_images.find_word_image('bank', 'n. 储备') is None
+
+
 def test_remedial_semantic_payload_keeps_study_preview(monkeypatch) -> None:
     reciter = _SemanticReciter('context')
     reciter.task_item.update({'phase': 'remedial', 'attempts': 2, 'reason': 'due'})

@@ -2513,6 +2513,38 @@ body {
     justify-self: start;
 }
 
+.review-illustration[hidden],
+.review-illustration-disclosure[hidden] {
+    display: none;
+}
+
+.review-illustration {
+    display: block;
+    width: min(100%, 320px);
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.review-illustration-disclosure {
+    margin-top: 8px;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--text-secondary);
+}
+
+.review-illustration-disclosure summary {
+    width: fit-content;
+    padding-block: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.review-illustration-disclosure .review-illustration {
+    margin-top: 4px;
+}
+
 .new-word-study.is-remedial {
     border-left-color: var(--error-color);
 }

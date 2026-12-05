@@ -39,6 +39,7 @@ COPY leaderboard_periods.py .
 COPY challenges.py .
 COPY chat_room.py .
 COPY wordbank_v2.py .
+COPY word_images.py .
 COPY app_time.py .
 COPY deepseek_policy.py .
 COPY gaokao_backfill.py .

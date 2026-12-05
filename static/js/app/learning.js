@@ -378,6 +378,8 @@ function resetSessionReviewStats() {
 }
 
 function resetActiveReviewSession() {
+    setWordIllustration('new-word-study-image', null);
+    setWordIllustration('review-illustration-image', null, 'review-illustration');
     listeningPlaybackAttempt += 1;
     stopSpeakPlayback();
     endTtsSpeakUi();
@@ -1150,6 +1152,7 @@ function prepareRemedialStudyWord(word) {
             chinese,
             phonetic: String(existingStudy.phonetic || word?.phonetic || '').trim(),
             examples: studyExamples.map((example) => ({ ...example })),
+            illustration: existingStudy.illustration || word?.illustration,
         },
         _remedialStudy: true,
         _introSeen: false,
@@ -1769,6 +1772,35 @@ function shouldShowNewWordStudy(word) {
     );
 }
 
+function setWordIllustration(imageId, illustration, disclosureId) {
+    const image = document.getElementById(imageId);
+    const disclosure = disclosureId ? document.getElementById(disclosureId) : null;
+    const container = disclosure || image;
+    if (!image || !container) return;
+
+    const src = typeof illustration?.src === 'string' ? illustration.src : '';
+    const available = /^\/static\/word-illustrations\/[0-9a-f]{24}\.webp$/.test(src);
+    if (disclosure) {
+        disclosure.ontoggle = null;
+        disclosure.open = false;
+    }
+    image.removeAttribute('src');
+    image.alt = '';
+    container.hidden = !available;
+    image.onerror = null;
+    if (!available) return;
+
+    image.alt = String(illustration.alt || '词义联想图');
+    image.onerror = () => { container.hidden = true; };
+    if (disclosure) {
+        disclosure.ontoggle = () => {
+            if (disclosure.open && !disclosure.hidden && !image.getAttribute('src')) image.src = src;
+        };
+    } else {
+        image.src = src;
+    }
+}
+
 function renderNewWordStudy(word) {
     const study = word.study || {};
     const isRemedialStudy = Boolean(word._remedialStudy && wrongRoundNumber > 0);
@@ -1811,6 +1843,7 @@ function renderNewWordStudy(word) {
         phonetic.hidden = !phonetic.textContent;
     }
     document.getElementById('new-word-study-chinese').textContent = String(study.chinese || '').trim();
+    setWordIllustration('new-word-study-image', study.illustration);
 
     const examplesEl = document.getElementById('new-word-study-examples');
     if (examplesEl) {
@@ -1857,6 +1890,8 @@ function renderNewWordStudy(word) {
 }
 
 async function showCurrentWord() {
+    setWordIllustration('new-word-study-image', null);
+    setWordIllustration('review-illustration-image', null, 'review-illustration');
     listeningPlaybackAttempt += 1;
     stopSpeakPlayback();
     endTtsSpeakUi();
@@ -1926,6 +1961,9 @@ async function showCurrentWord() {
 
     const isListening = word.exercise_type === 'listening';
     const isSemantic = isSemanticExercise(word.exercise_type);
+    if (!isListening && !isSemantic) {
+        setWordIllustration('review-illustration-image', word.illustration || word.study?.illustration, 'review-illustration');
+    }
     if (isListening) word._listeningAudioPlayed = false;
     const modeEl = document.getElementById('review-exercise-type');
     if (modeEl) {
