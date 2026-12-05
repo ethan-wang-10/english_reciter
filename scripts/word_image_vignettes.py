@@ -2,6 +2,7 @@
 
 from math import cos, pi, sin
 
+from word_image_actions_catalog import ACTION_CUES, ACTION_SCENES
 from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_measures import number_label
@@ -373,6 +374,8 @@ CUE_COMPOSITIONS = {
 
 VIGNETTES.update(CONTEXT_SCENES)
 CUE_COMPOSITIONS.update(CONTEXT_CUES)
+VIGNETTES.update(ACTION_SCENES)
+CUE_COMPOSITIONS.update(ACTION_CUES)
 
 
 def vignette(left, right, relation):
@@ -1020,5 +1023,143 @@ def cue(art, name, x, y, scale):
         box(-61,-44,60,35,BLUE,6)
         box(-51,-33,51,24,'#c9ddda',4)
         line([(0,35),(0,48),(-28,48)],INK,5)
+    elif name=='ear-outline':
+        path=curve(points([(-33,3),(-59,-54),(39,-72),(45,-15),
+                           (52,15),(20,25),(8,45),(-5,65),(-31,48),(-25,24)]))
+        art.polygon(path,TAN,INK,4)
+        art.line(curve(points([(-21,-10),(-24,-37),(35,-32),(21,1),
+                               (16,13),(-6,13),(-7,30)])),TEAL,5)
+    elif name=='deep-inhale':
+        dot(-31,-13,30,TAN)
+        poly([(-10,-24),(13,-7),(-10,3)],TAN)
+        for a in (1,14):
+            arrow(art,p(69,a),p(14,a),TEAL,5)
+    elif name in {'three-sign','two-ticks','both-in','rotate-arc','future-clock'}:
+        if name=='three-sign':
+            number_label(art,3,*p(-15,-37),1.9*scale,TEAL)
+        elif name=='two-ticks':
+            line([(-60,22),(60,22)],TEAL,5)
+            for a in (-28,28):
+                dot(a,21,11,GOLD)
+            number_label(art,2,*p(-13,-46),1.45*scale)
+        elif name=='both-in':
+            arrow(art,p(-63,8),p(-17,8),TEAL,6)
+            arrow(art,p(63,8),p(17,8),CORAL,6)
+        elif name=='rotate-arc':
+            coords=curve(points([(-48,28),(-72,-43),(59,-51),(52,12)]))
+            art.line(coords,TEAL,6)
+            arrow(art,coords[-4],coords[-1],TEAL,5)
+        else:
+            motif(art,'clock',*p(-26,11),.63*scale)
+            arrow(art,p(14,9),p(64,9),TEAL,6)
+    elif name in {'face-profile','dog-head','tongue','hand-open','long-finger','hands-cupped',
+                  'hugging','one-foot-hop','shoe-print','swim-arm','stomach-symbol'}:
+        if name=='face-profile':
+            dot(-8,-9,37,TAN)
+            poly([(15,-26),(46,-11),(18,3)],TAN)
+            dot(9,-23,4,INK)
+            line([(18,13),(31,15)],CORAL,5)
+        elif name=='dog-head':
+            dot(-9,-7,37,TAN)
+            poly([(-45,-25),(-56,-48),(-27,-47),(-16,-19)],'#956751')
+            box(4,1,54,34,TAN,13)
+            dot(42,9,9,INK)
+            dot(3,-22,5,INK)
+        elif name=='tongue':
+            art.ellipse((*p(-55,-20),*p(52,29)), '#ad665a',INK,3)
+            box(-17,7,41,37,CORAL,13)
+        elif name in {'hand-open','long-finger','hands-cupped'}:
+            if name=='hands-cupped':
+                for direction in (-1,1):
+                    line([(direction*58,-1),(direction*30,31),(direction*6,42)],TAN,14)
+                    line([(direction*53,-10),(direction*33,13),(direction*11,20)],INK,3)
+            elif name=='long-finger':
+                line([(-61,22),(-27,8),(29,5),(54,6)],TAN,16)
+                line([(-29,8),(-4,28),(20,29)],TAN,13)
+            else:
+                line([(-57,33),(-23,18),(17,15),(47,8)],TAN,16)
+                for a in (-18,4,24):
+                    line([(a,13),(a+13,-19)],TAN,10)
+        elif name=='hugging':
+            motif(art,'person',*p(-26,0),.61*scale)
+            motif(art,'person',*p(28,0),.65*scale)
+            line([(-41,14),(-9,34),(14,23),(41,11)],CORAL,10)
+        elif name=='one-foot-hop':
+            dot(-7,-40,16,TAN)
+            line([(-6,-21),(-5,10),(-18,37),(-37,37)],TEAL,10)
+            line([(-5,10),(19,15),(27,-1)],TEAL,10)
+            line([(-30,54),(40,54)],INK,4)
+            arrow(art,p(54,34),p(54,-21),CORAL,5)
+        elif name=='shoe-print':
+            art.ellipse((*p(-48,-25),*p(26,35)),BLUE,INK,4)
+            box(13,-13,52,27,TEAL,9)
+            for a in (-22,-2,19):
+                line([(a,-11),(a,20)],WHITE,4)
+        elif name=='swim-arm':
+            line([(-47,8),(-17,-21),(21,-18),(51,13)],TAN,12)
+        else:
+            path=curve(points([(-26,-38),(-37,-6),(-42,23),(-17,42),
+                               (10,63),(44,28),(43,0),(45,-30),(14,-15),(10,-35)]))
+            art.polygon(path,CORAL,INK,4)
+            dot(8,20,12,GOLD)
+    elif name in {'bitten-piece','flat-paper','folded-paper','torn-paper','window-frame','umbrella','wedding-band',
+                  'wheel-control','bicycle-shape','ice-blade','board-wheels','sled-runner','plane-shape',
+                  'shovel','hole-ground','pill'}:
+        if name=='bitten-piece':
+            poly([(-53,24),(-45,-38),(37,-37),(28,-20),(43,-9),(23,4),(37,20),(27,39),(-43,41)],GOLD)
+        elif name in {'flat-paper','folded-paper','torn-paper','window-frame'}:
+            if name=='flat-paper':
+                box(-53,-42,52,40,WHITE,5)
+            elif name=='folded-paper':
+                poly([(-52,-34),(22,-34),(53,-2),(53,41),(-52,41)],WHITE)
+                poly([(21,-34),(53,-2),(21,-2)],BLUE)
+                line([(0,-28),(0,36)],TEAL,3)
+            elif name=='torn-paper':
+                poly([(-57,-42),(-6,-42),(-16,-20),(-5,-2),(-23,17),(-10,42),(-57,42)],WHITE)
+                poly([(14,-41),(55,-41),(55,42),(16,42),(3,17),(20,-2),(8,-20)],WHITE)
+            else:
+                box(-62,-44,61,47,'#c0dcd5',4)
+                poly([(-40,-38),(3,-24),(3,37),(-42,46)],BLUE)
+                line([(12,2),(57,2)],WHITE,5)
+        elif name=='umbrella':
+            canopy=curve(points([(-65,13),(-62,-52),(62,-52),(66,13)]))
+            art.polygon(canopy,CORAL,INK,4)
+            line([(0,-29),(0,49),(15,49)],INK,5)
+        elif name=='wedding-band':
+            for a in (-23,23):
+                art.ellipse((*p(a-27,-28),*p(a+27,26)),None,GOLD,7)
+        elif name in {'wheel-control','bicycle-shape','ice-blade','board-wheels','sled-runner'}:
+            if name=='wheel-control':
+                art.ellipse((*p(-41,-40),*p(41,40)),None,INK,7)
+                for a,b in ((-33,-15),(33,-15),(0,31)):
+                    line([(0,0),(a,b)],TEAL,7)
+                dot(0,0,8,GOLD)
+            elif name=='bicycle-shape':
+                for a in (-40,40):
+                    art.ellipse((*p(a-22,3),*p(a+22,47)),None,INK,5)
+                line([(-40,24),(-9,-13),(40,24),(-40,24),(-1,23),(-9,-13)],TEAL,5)
+            elif name=='ice-blade':
+                box(-40,-28,43,1,BLUE,4)
+                line([(-32,4),(-32,18),(43,18),(55,11)],INK,5)
+                line([(-57,32),(59,32)],TEAL,4)
+            elif name=='board-wheels':
+                line([(-61,-12),(-46,-5),(46,-5),(60,-14)],TEAL,9)
+                for a in (-33,33):
+                    dot(a,12,11,INK)
+            else:
+                line([(-52,-11),(54,-11)],TAN,12)
+                line([(-60,16),(55,16),(61,7)],TEAL,8)
+        elif name=='plane-shape':
+            poly([(-61,8),(-10,-4),(-28,-44),(0,-43),(23,-12),(54,-13),(66,0),
+                  (41,18),(19,17),(-8,43),(-28,43),(-12,20),(-61,22)],WHITE)
+        elif name=='shovel':
+            line([(-44,-39),(24,14)],TAN,10)
+            poly([(14,11),(41,1),(57,29),(44,45),(23,39)],BLUE)
+        elif name=='hole-ground':
+            art.ellipse((*p(-58,-28),*p(56,33)),TAN,INK,4)
+            art.ellipse((*p(-39,-17),*p(39,24)),INK,INK,3)
+        else:
+            box(-49,-20,45,22,WHITE,19)
+            box(-43,-18,-2,20,CORAL,15)
     else:
         motif(art,name,x,y,scale)
