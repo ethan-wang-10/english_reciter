@@ -34,6 +34,7 @@ HOME_SCENES = {
     'shower': ('莲蓬头喷下多股水流，下面有人正在淋浴', '淋浴|洗淋浴|淋浴装置|冲淋'),
     'jar': ('有一只旋拧盖子的玻璃罐', '罐子|玻璃罐|小罐|玻璃瓶罐'),
     'tin': ('一只圆形金属罐打开了罐盖，里面装着食物', '罐头|罐装食品|罐头食品'),
+    'porcelain': ('白瓷茶杯与茶碟上有蓝色的装饰花纹', '瓷器|陶瓷器|瓷器制品'),
     'doorbell': ('门旁有按钮，旁边画出代表铃声的线条', '门铃|电铃门铃|门边的铃'),
     'lamppost': ('高高的灯柱在道路上投下一片灯光', '灯柱|路灯柱|街灯灯杆'),
     'letterbox': ('门边的邮箱里露出一封信', '邮箱|信箱（实物）|投信邮筒|邮箱信箱'),
@@ -193,7 +194,7 @@ def home(kind):
             disk(239,155,15,GOLD)
             line([(239,243),(239,285)],INK,10)
             line([(179,286),(300,286)],TEAL,12)
-    elif kind in {'oven','bake','kitchen','pan','pot','fry','chopsticks','beaker','basin','bath','shower','jar','tin'}:
+    elif kind in {'oven','bake','kitchen','pan','pot','fry','chopsticks','beaker','basin','bath','shower','jar','tin','porcelain'}:
         if kind=='kitchen':
             box(69,147,345,118,TAN)
             box(67,128,350,25,TEAL)
@@ -234,6 +235,13 @@ def home(kind):
             line([(99,95),(323,206)],TAN,12)
             line([(108,160),(321,226)],TAN,12)
             box(306,199,68,53,CORAL,7)
+        elif kind=='porcelain':
+            plate(237,225,151,48)
+            art.ellipse((282,115,378,202),None,BLUE,13)
+            art.polygon([(130,123),(319,123),(295,224),(161,224)],WHITE,INK,4)
+            art.ellipse((130,100,319,152),'#dde8e2',INK,4)
+            for x in (174,225,276):
+                line(curve([(x-14,194),(x-12,147),(x+13,208),(x+15,168)]),TEAL,7)
         elif kind in {'basin','bath','beaker','shower'}:
             if kind=='shower':
                 line([(204,91),(258,91),(279,122)],INK,9)

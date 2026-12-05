@@ -35,7 +35,7 @@ def clip_recipes():
     return json.loads(CLIP_DATA.read_text(encoding='utf-8')) if CLIP_DATA.is_file() else []
 
 
-def geometry(markup):
+def geometry(markup, *, recolor=True):
     """Keep only local vector geometry and safe styling attributes."""
     source = ET.fromstring(markup)
     if source.tag != f'{{{SVG}}}svg':
@@ -74,7 +74,7 @@ def geometry(markup):
                 continue
             if 'url(' in value.lower() and not LOCAL_URL.fullmatch(value):
                 continue
-            node.set(key, COLORS.get(value.lower(), value))
+            node.set(key, COLORS.get(value.lower(), value) if recolor else value)
 
     def copy_children(original, parent):
         for child in original:

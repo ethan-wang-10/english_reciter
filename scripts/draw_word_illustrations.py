@@ -29,6 +29,7 @@ from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
+from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
 from word_image_home import HOME_SCENES, home
 from word_image_landforms import LAND_SCENES, landform
@@ -1141,6 +1142,10 @@ def build(bank, output, previous=None):
             exact.setdefault((word, meaning_key(display)), (draw, alt))
     for recipe in clip_recipes():
         draw = partial(draw_clip, recipe['svg'], recipe['setting'])
+        for word, display, alt in recipe['senses']:
+            exact.setdefault((word, meaning_key(display)), (draw, alt))
+    for recipe in geography_data()['recipes']:
+        draw = partial(draw_geography, recipe['id'])
         for word, display, alt in recipe['senses']:
             exact.setdefault((word, meaning_key(display)), (draw, alt))
     source_files = ('words.csv', 'words_v2.json')
