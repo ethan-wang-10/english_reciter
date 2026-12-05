@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 
 from word_images import meaning_key
 from wordbank_v2 import format_single_sense_chinese, normalize_english_key
+from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
@@ -786,6 +787,10 @@ def drawing_catalog():
         ('duration', '钟表的圆边标出持续经过的一段时间。', '持续时间|时长|历时|持续期间'),
     ):
         register(partial(calendar_mark, kind), alt, aliases)
+    for recipe in component_recipes():
+        terms = [meaning for meaning in recipe['meanings'] if meaning_key(meaning) not in rows]
+        if terms:
+            register(partial(draw_component, recipe), recipe['alt'], '|'.join(terms))
     return rows
 
 
