@@ -17,6 +17,7 @@ import sys
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+REVIEWED_SENSE_LINKS = Path(__file__).with_name('word_image_sense_links.json')
 sys.path.insert(0, str(ROOT))
 
 from word_images import meaning_key
@@ -32,6 +33,7 @@ from word_image_landforms import LAND_SCENES, landform
 from word_image_materials import MATERIAL_SCENES, material
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
+from word_image_records import RECORD_SCENES, record_scene
 from word_image_relations import logic, spatial
 from word_image_roles import ROLE_SCENES, role
 from word_image_science import SCIENTIFIC_SCENES, science
@@ -255,6 +257,7 @@ DRAWINGS.update({
     role: ROLE_SCENES,
     landform: LAND_SCENES,
     material: MATERIAL_SCENES,
+    record_scene: RECORD_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
@@ -1101,6 +1104,26 @@ def save_drawing(drawer, assets):
     return name
 
 
+def apply_reviewed_links(index, remaining):
+    if not REVIEWED_SENSE_LINKS.is_file():
+        return remaining
+    links = {
+        (word, meaning_key(display)): (source, meaning_key(source_display))
+        for word, display, source, source_display in
+        json.loads(REVIEWED_SENSE_LINKS.read_text(encoding='utf-8'))
+    }
+    unresolved = []
+    for sense in remaining:
+        word, key = sense['english'], meaning_key(sense['display'])
+        source, source_key = links.get((word, key), ('', ''))
+        drawing = index.get(source, {}).get(source_key)
+        if drawing is None:
+            unresolved.append(sense)
+        else:
+            index.setdefault(word, {})[key] = drawing
+    return unresolved
+
+
 def build(bank, output, previous=None):
     definitions = drawing_catalog()
     exact = dict(SENSE_DRAWINGS)
@@ -1129,10 +1152,7 @@ def build(bank, output, previous=None):
     index = {}
     needs_art = []
     total_senses = 0
-    covered_senses = 0
-    full_words = 0
     for english, (level, senses) in sorted(inventory.items()):
-        complete = True
         for sense in senses:
             total_senses += 1
             key = meaning_key(sense['display'])
@@ -1152,19 +1172,16 @@ def build(bank, output, previous=None):
                             shutil.copyfile(source, target)
                     reused_files.add(filename)
                 index.setdefault(english, {})[key] = approved
-                covered_senses += 1
                 continue
             match = exact.get((english, key)) or match_drawing(definitions, sense['meaning'])
             if match is None:
-                complete = False
                 needs_art.append({'english': english, 'level': level, **sense})
                 continue
             drawer, alt = match
             if drawer not in rendered:
                 rendered[drawer] = save_drawing(drawer, assets)
             index.setdefault(english, {})[key] = {'file': rendered[drawer], 'alt': alt}
-            covered_senses += 1
-        full_words += complete
+    needs_art = apply_reviewed_links(index, needs_art)
     (assets / 'catalog.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (output / 'missing.jsonl').write_text(''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in needs_art),
                                          encoding='utf-8')
@@ -1173,11 +1190,11 @@ def build(bank, output, previous=None):
     report = {
         'source_sha256': source_digests,
         'words': len(inventory),
-        'fully_illustrated_words': full_words,
+        'fully_illustrated_words': len(inventory) - len({sense['english'] for sense in needs_art}),
         'words_with_an_illustration': len(index),
         'missing_words': len(missing_words),
         'senses': total_senses,
-        'illustrated_senses': covered_senses,
+        'illustrated_senses': total_senses - len(needs_art),
         'missing_senses': len(needs_art),
         'image_files': len(reused_files | set(rendered.values())),
         'reused_image_files': len(reused_files),
