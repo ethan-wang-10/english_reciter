@@ -3,6 +3,7 @@
 from math import cos, pi, sin
 
 from word_image_concepts import motif
+from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_measures import number_label
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
 
@@ -369,6 +370,9 @@ CUE_COMPOSITIONS = {
     'wave-goodbye': (('person',-36,5,.64),('hand-stop',16,-18,.48),('pointer',35,42,.42)),
     'wilted': (('stump',-13,10,.68),('leaf',33,27,.49)),
 }
+
+VIGNETTES.update(CONTEXT_SCENES)
+CUE_COMPOSITIONS.update(CONTEXT_CUES)
 
 
 def vignette(left, right, relation):
@@ -936,5 +940,85 @@ def cue(art, name, x, y, scale):
         dot(-10,-17,3,INK)
         line([(-12,8),(8,4),(20,-6)],CORAL,4)
         arrow(art,p(45,29),p(45,-30),CORAL,5)
+    elif name in {'left-pointer','down-pointer','up-pointer'}:
+        start,end={
+            'left-pointer': ((57,9),(-63,9)),
+            'down-pointer': ((0,-53),(0,48)),
+            'up-pointer': ((0,51),(0,-54)),
+        }[name]
+        arrow(art,p(*start),p(*end),CORAL,6)
+    elif name=='moderate-meter':
+        for i in range(5):
+            a=-53+25*i
+            box(a,-7,a+20,14,GOLD if i==2 else '#c7ddd1',3)
+        arrow(art,p(5,-51),p(5,-15),CORAL,5)
+    elif name=='straight-arrow':
+        arrow(art,p(-59,26),p(55,-31),TEAL,8)
+    elif name=='beat-pattern':
+        line([(-60,31),(58,31)],TEAL,3)
+        for a, top in ((-54,-34),(-22,-13),(6,-34),(40,-13)):
+            line([(a,26),(a,top)],CORAL if top==-34 else TEAL,9)
+    elif name=='world':
+        dot(0,0,42,BLUE)
+        art.ellipse((*p(-17,-40),*p(17,39)),None,WHITE,3)
+        line([(-40,1),(40,1)],WHITE,3)
+    elif name=='garment':
+        poly([(-20,-41),(-45,-29),(-62,-7),(-43,12),(-33,0),(-32,45),
+              (32,45),(34,0),(49,12),(62,-6),(45,-28),(21,-41),(0,-31)],VIOLET)
+    elif name=='flat-sheet':
+        poly([(-59,-28),(45,-36),(63,37),(-43,44)],'#c1d7ce')
+    elif name=='dented-sheet':
+        poly([(-59,-28),(45,-36),(63,37),(-43,44)],'#c1d7ce')
+        art.line(curve(points([(-53,-4),(-27,-16),(-31,34),(0,29),
+                               (22,25),(22,-13),(52,-15)])),TEAL,6)
+        arrow(art,p(1,-50),p(1,-13),CORAL,5)
+    elif name=='refilled':
+        poly([(-34,-39),(34,-39),(28,42),(-27,42)],'#bad9d7')
+        poly([(-30,-25),(30,-25),(26,39),(-26,39)],BLUE)
+    elif name=='blue-flag':
+        line([(-27,-51),(-27,51)],INK,6)
+        poly([(-23,-49),(55,-29),(-23,-5)],BLUE)
+    elif name=='ink-spot':
+        for a,b,r in ((0,0,27),(-19,-9,12),(16,-11,15),(20,11,10),(26,-27,5)):
+            dot(a,b,r,'#8b715f')
+    elif name=='soft-seat':
+        box(-59,-13,54,37,BLUE,14)
+        box(-52,-45,47,3,TEAL,15)
+        for a in (-42,41):
+            line([(a,37),(a,49)],INK,5)
+    elif name=='truck-outline':
+        box(-58,-27,18,26,TAN)
+        box(19,-10,59,26,BLUE)
+        for a in (-37,40):
+            dot(a,31,12,INK)
+    elif name=='multi-lane':
+        poly([(-19,-49),(18,-49),(66,49),(-66,49)],'#8fa7a4')
+        for a in (-1,1):
+            line([(a*11,-42),(a*15,-14)],WHITE,4)
+            line([(a*20,-4),(a*29,25)],WHITE,4)
+    elif name in {'ink-signature','curve-mark'}:
+        local=[(-49,20),(-44,-42),(-12,33),(8,3),(23,-16),(27,-4),(57,-28)]
+        art.line(curve(points(local)),TEAL,6)
+        if name=='ink-signature':
+            line([(-53,39),(55,39)],INK,3)
+    elif name=='circles-spread':
+        for a,b,r in ((0,0,11),(-29,-23,9),(34,-19,9),(-27,28,9),(35,30,9)):
+            dot(a,b,r,CORAL)
+    elif name=='office-block':
+        box(-43,-53,45,49,TAN,5)
+        for a in (-27,5):
+            for b in (-38,-8,22):
+                box(a,b,a+17,b+15,BLUE,2)
+    elif name=='small-rays':
+        for a,b in ((-16,-28),(28,-20),(36,19)):
+            line([(a*.76,b*.69),(a,b)],CORAL,5)
+    elif name=='close-barrier':
+        box(-59,-41,56,42,TAN,5)
+        for a in (-38,-11,11,38):
+            line([(a,-37),(a,38)],INK,4)
+    elif name=='computer-display':
+        box(-61,-44,60,35,BLUE,6)
+        box(-51,-33,51,24,'#c9ddda',4)
+        line([(0,35),(0,48),(-28,48)],INK,5)
     else:
         motif(art,name,x,y,scale)
