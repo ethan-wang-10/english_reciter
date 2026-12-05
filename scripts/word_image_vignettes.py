@@ -7,6 +7,7 @@ from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_measures import number_label
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
+from word_image_transformations import TRANSFORMATION_CUES, TRANSFORMATION_SCENES
 
 
 VIGNETTES = {
@@ -376,6 +377,8 @@ VIGNETTES.update(CONTEXT_SCENES)
 CUE_COMPOSITIONS.update(CONTEXT_CUES)
 VIGNETTES.update(ACTION_SCENES)
 CUE_COMPOSITIONS.update(ACTION_CUES)
+VIGNETTES.update(TRANSFORMATION_SCENES)
+CUE_COMPOSITIONS.update(TRANSFORMATION_CUES)
 
 
 def vignette(left, right, relation):
@@ -1034,6 +1037,39 @@ def cue(art, name, x, y, scale):
         poly([(-10,-24),(13,-7),(-10,3)],TAN)
         for a in (1,14):
             arrow(art,p(69,a),p(14,a),TEAL,5)
+    elif name in {'straight-rails','off-rails'}:
+        for v in (-18,19):
+            line([(-59,v),(60,v)],TEAL,6)
+        for a in range(-47,54,24):
+            line([(a,-18),(a,19)],INK,3)
+        if name=='off-rails':
+            arrow(art,p(-6,1),p(45,-49),CORAL,6)
+            dot(40,-43,10,GOLD)
+        else:
+            dot(-30,0,10,GOLD)
+    elif name=='crossed-coin':
+        dot(0,3,38,GOLD)
+        line([(-31,35),(32,-31)],CORAL,7)
+    elif name=='decimal-mark':
+        number_label(art,12,*p(-48,-23),1.2*scale,TEAL)
+        dot(9,17,5,CORAL)
+        number_label(art,3,*p(24,-23),1.2*scale,TEAL)
+    elif name=='cutoff-line':
+        line([(7,-43),(7,48)],CORAL,8)
+        arrow(art,p(-36,22),p(1,22),CORAL,5)
+    elif name=='branches-outline':
+        line([(0,49),(0,-14),(21,-49)],TEAL,7)
+        line([(0,11),(-35,-14),(-51,-39)],TEAL,6)
+        line([(-35,-14),(-31,-47)],TEAL,4)
+        line([(5,-24),(39,-28),(51,-52)],TEAL,5)
+        line([(0,26),(34,8),(57,2)],TEAL,6)
+    elif name in {'low-density','high-density'}:
+        box(-60,-44,60,45,WHITE,5)
+        columns=2 if name=='low-density' else 4
+        for i in range(columns*columns):
+            a=(i%columns-(columns-1)/2)*26
+            b=(i//columns-(columns-1)/2)*18
+            dot(a,b,5,TEAL)
     elif name in {'three-sign','two-ticks','both-in','rotate-arc','future-clock'}:
         if name=='three-sign':
             number_label(art,3,*p(-15,-37),1.9*scale,TEAL)

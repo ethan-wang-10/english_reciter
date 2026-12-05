@@ -807,6 +807,7 @@ SENSE_DRAWINGS = {
     ('at', 'prep. 在'): (partial(grammar, 'at'), '箭头和红点标出约定的具体地点'),
     ('cushion', 'n. 垫子'): (partial(home, 'cushion'), '长沙发上靠着一只柔软的方垫'),
     ('horn', 'n. 角'): (partial(observation, 'horn'), '动物头顶有两只坚硬的弯角'),
+    ('frozen', 'adj. 冷冻的'): (partial(science, 'freeze'), '冷却的水里有几块冰晶'),
 }
 
 CONCEPTS = {
@@ -1127,8 +1128,17 @@ def apply_reviewed_links(index, remaining):
     unresolved = []
     for sense in remaining:
         word, key = sense['english'], meaning_key(sense['display'])
-        source, source_key = links.get((word, key), ('', ''))
-        drawing = index.get(source, {}).get(source_key)
+        target = (word, key)
+        source = links.get(target)
+        visited = {target}
+        drawing = None
+        while source is not None and source not in visited:
+            source_word, source_key = source
+            drawing = index.get(source_word, {}).get(source_key)
+            if drawing is not None:
+                break
+            visited.add(source)
+            source = links.get(source)
         if drawing is None:
             unresolved.append(sense)
         else:
