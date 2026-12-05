@@ -36,6 +36,7 @@ from word_image_relations import logic, spatial
 from word_image_roles import ROLE_SCENES, role
 from word_image_science import SCIENTIFIC_SCENES, science
 from word_image_symbols import draw_symbol, symbol_recipes
+from word_image_vignettes import VIGNETTES, vignette
 
 
 # A row assigns one authored scene to equivalent meanings. Unmatched meanings
@@ -980,6 +981,8 @@ def drawing_catalog():
             register(partial(draw, style), description, meanings)
     for objects, (description, meanings) in CONCEPTS.items():
         register(partial(sequence, *objects), description, meanings)
+    for panels, (description, meanings) in VIGNETTES.items():
+        register(partial(vignette, *panels), description, meanings)
     for checked, (description, meanings) in FREQUENCIES.items():
         register(partial(frequency, checked), description, meanings)
     register(scenes.disagreement, '两个人指着同一张纸，激烈地争辩。', '争论|争辩|争执|争吵|吵架|激烈的争吵')
