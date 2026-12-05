@@ -1,0 +1,10 @@
+Mulberry Symbols
+Copyright 2018-2026 Steve Lee
+Source: https://github.com/mulberrysymbols/mulberry-symbols/tree/fa94a93ca1b5357c0b6e0d9f8a81c426a1dfefdf/EN
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+English Reciter removes labels, recolors the symbols, and composes them
+on illustrated backgrounds. These adapted Mulberry WebP files are licensed
+under CC BY-SA 4.0. Each file carries the source, credit, and license in its
+XMP metadata. The source paths are also recorded in word_image_symbols.json.

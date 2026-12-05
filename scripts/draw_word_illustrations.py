@@ -30,6 +30,7 @@ from word_image_daily import anatomy, calendar_mark, clothing, profession
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_relations import logic, spatial
 from word_image_science import SCIENTIFIC_SCENES, science
+from word_image_symbols import draw_symbol, symbol_recipes
 
 
 # A row assigns one authored scene to equivalent meanings. Unmatched meanings
@@ -1061,7 +1062,8 @@ def match_drawing(catalog, meaning):
 
 def save_drawing(drawer, assets):
     with BytesIO() as stream:
-        drawer().save(stream, format='WEBP', quality=80, method=6)
+        picture = drawer()
+        picture.save(stream, format='WEBP', quality=80, method=6, xmp=picture.info.get('xmp', b''))
         image = stream.getvalue()
     with Image.open(BytesIO(image)) as check:
         if check.format != 'WEBP' or check.size != (scenes.W, scenes.H):
@@ -1079,6 +1081,11 @@ def save_drawing(drawer, assets):
 
 def build(bank, output, previous=None):
     definitions = drawing_catalog()
+    exact = dict(SENSE_DRAWINGS)
+    for recipe in symbol_recipes():
+        draw = partial(draw_symbol, recipe['svg'], recipe['setting'], recipe['source'])
+        for word, display, alt in recipe['senses']:
+            exact.setdefault((word, meaning_key(display)), (draw, alt))
     source_files = ('words.csv', 'words_v2.json')
     source_digests = {name: hashlib.sha256((bank / name).read_bytes()).hexdigest() for name in source_files}
     inventory = load_inventory(bank)
@@ -1121,7 +1128,7 @@ def build(bank, output, previous=None):
                 index.setdefault(english, {})[key] = approved
                 covered_senses += 1
                 continue
-            match = SENSE_DRAWINGS.get((english, key)) or match_drawing(definitions, sense['meaning'])
+            match = exact.get((english, key)) or match_drawing(definitions, sense['meaning'])
             if match is None:
                 complete = False
                 needs_art.append({'english': english, 'level': level, **sense})
