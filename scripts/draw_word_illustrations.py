@@ -27,7 +27,9 @@ from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
+from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_relations import logic, spatial
+from word_image_science import SCIENTIFIC_SCENES, science
 
 
 # A row assigns one authored scene to equivalent meanings. Unmatched meanings
@@ -240,6 +242,8 @@ DRAWINGS = {
 }
 
 DRAWINGS.update({
+    science: SCIENTIFIC_SCENES,
+    measure: MEASURE_SCENES,
     scenes.household: {
         'phone': ('一部带触摸屏的手机', '电话|手机|移动电话|智能手机|手提电话|便携式电话'),
         'camera': ('一部带镜头和快门的相机', '相机|照相机|摄影机|摄像机|照像机'),
@@ -771,6 +775,12 @@ DRAWINGS.update({
 SENSE_DRAWINGS = {
     ('angle', 'n. 角'): (partial(spatial, 'angle'), '圆弧标出两根线之间的夹角'),
     ('fraction', 'n. 分数;小部分'): (partial(spatial, 'fraction'), '四格中有两格被填色，表示整体的一半'),
+    ('axis', 'n. 轴'): (partial(science, 'earth-axis'), '红线穿过旋转的地球并标出地轴'),
+    ('electron', 'n. 电子'): (partial(science, 'electron'), '箭头指向原子示意图外围的一颗电子'),
+    ('molecule', 'n. 分子'): (partial(science, 'molecule'), '一个氧原子连接两个氢原子，组成水分子'),
+    ('numerator', 'n. 分子'): (partial(measure, 'numerator'), '分隔线上方的三个点被标亮'),
+    ('grade', 'n. 分数'): (partial(measure, 'score'), '试卷右上方圈出了答题所获的分数'),
+    ('mark', 'n. 分数'): (partial(measure, 'score'), '试卷右上方圈出了答题所获的分数'),
 }
 
 CONCEPTS = {
@@ -965,6 +975,14 @@ def drawing_catalog():
         if number == 12:
             aliases += '|一打'
         register(partial(scenes.count_objects, number), f'方框中有 {number} 个圆点。', aliases)
+    large_numbers = {
+        30: '三十', 40: '四十', 50: '五十', 60: '六十', 70: '七十', 80: '八十', 90: '九十',
+        100: '一百|一百个|一百的', 1000: '一千', 10000: '一万',
+        1000000: '百万|一百万', 100000000: '一亿', 1000000000: '十亿',
+        1000000000000: '万亿|一万亿',
+    }
+    for number, meanings in large_numbers.items():
+        register(partial(large_count, number), f'数字 {number} 表示所指的数值。', meanings)
     for number, zh in enumerate('一二三四五六日', 1):
         aliases = f'星期{zh}|周{zh}|礼拜{zh}'
         if number == 7:
