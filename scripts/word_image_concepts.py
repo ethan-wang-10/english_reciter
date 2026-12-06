@@ -8,6 +8,16 @@ from word_image_scenes import (
 )
 
 
+def place_cues(parts):
+    names = parts.split()
+    slots = {
+        1: ((0, 9, 1.0),),
+        2: ((-34, 6, .67), (33, 19, .65)),
+        3: ((-36, 8, .59), (35, 22, .57), (6, -31, .46)),
+    }[len(names)]
+    return tuple((name, *slot) for name, slot in zip(names, slots, strict=True))
+
+
 def motif(art, name, x, y, scale):
     def point(px, py):
         return x + px * scale, y + py * scale

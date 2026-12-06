@@ -1,5 +1,7 @@
 """Pictures of habits, settings, science, and everyday actions."""
 
+from word_image_concepts import place_cues
+
 SCENES_GH = {
     ('smooth-speech', 'fast-unclear-speech', 'different'): ('说话从连贯清楚变得又快又含混，听者难以分辨', '急促不清地说|叽里咕噜说|胡言乱语'),
     ('gable-wall', '', 'scene'): ('双坡屋顶端部支撑屋顶的三角形墙面被单独标亮', '山墙|屋顶端部的三角形墙'),
@@ -481,14 +483,4 @@ _COMPOSITIONS = {
 }
 
 
-def _placements(parts):
-    names = parts.split()
-    slots = {
-        1: ((0, 9, 1.0),),
-        2: ((-34, 6, .67), (33, 19, .65)),
-        3: ((-36, 8, .59), (35, 22, .57), (6, -31, .46)),
-    }[len(names)]
-    return tuple((name, *slot) for name, slot in zip(names, slots, strict=True))
-
-
-CUES_GH = {name: _placements(parts) for name, parts in _COMPOSITIONS.items()}
+CUES_GH = {name: place_cues(parts) for name, parts in _COMPOSITIONS.items()}
