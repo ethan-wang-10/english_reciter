@@ -6,6 +6,7 @@ from word_image_actions_catalog import ACTION_CUES, ACTION_SCENES
 from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_measures import number_label
+from word_image_phrases import PHRASE_CUES, draw_phrase_cue
 from word_image_primary import PRIMARY_CUES, draw_primary_cue
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
 from word_image_transformations import TRANSFORMATION_CUES, TRANSFORMATION_SCENES
@@ -381,6 +382,7 @@ CUE_COMPOSITIONS.update(ACTION_CUES)
 VIGNETTES.update(TRANSFORMATION_SCENES)
 CUE_COMPOSITIONS.update(TRANSFORMATION_CUES)
 CUE_COMPOSITIONS.update(PRIMARY_CUES)
+CUE_COMPOSITIONS.update(PHRASE_CUES)
 
 
 def vignette(left, right, relation):
@@ -388,7 +390,11 @@ def vignette(left, right, relation):
     for x, panel in ((137, left), (343, right)):
         art.rect((x-91,83,x+91,275),WHITE,INK,3,radius=12)
         symbols = panel.split()
-        locations = ((x,180,.98),) if len(symbols)==1 else ((x-32,165,.63),(x+36,205,.58))
+        locations = {
+            1: ((x,180,.98),),
+            2: ((x-32,165,.63),(x+36,205,.58)),
+            3: ((x-34,153,.55),(x+35,154,.55),(x,221,.55)),
+        }[len(symbols)]
         for name, (cx,cy,scale) in zip(symbols,locations,strict=True):
             cue(art,name,cx,cy,scale)
     if relation in {'arrow','dotted','pause','focus-left'}:
@@ -1199,5 +1205,5 @@ def cue(art, name, x, y, scale):
         else:
             box(-49,-20,45,22,WHITE,19)
             box(-43,-18,-2,20,CORAL,15)
-    elif not draw_primary_cue(art, name, x, y, scale):
+    elif not draw_primary_cue(art, name, x, y, scale) and not draw_phrase_cue(art, name, x, y, scale):
         motif(art,name,x,y,scale)

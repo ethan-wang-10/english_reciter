@@ -37,6 +37,7 @@ from word_image_landforms import LAND_SCENES, landform
 from word_image_materials import MATERIAL_SCENES, material
 from word_image_observation import OBSERVATION_SCENES, observation
 from word_image_people_time import PEOPLE_TIME_SCENES, people_time
+from word_image_phrases import PHRASE_SCENES
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
 from word_image_primary import PRIMARY_VIGNETTES
@@ -1069,10 +1070,11 @@ def drawing_catalog():
     register(polygon_examples, '由直线线段围成的三角形、五边形和八边形', '多边形|多边形的')
     for aliases, (description, drawings) in COLLECTIONS.items():
         register(partial(collection, *drawings), description, aliases)
-    for panels, (description, aliases) in PRIMARY_VIGNETTES.items():
-        terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
-        if terms:
-            register(partial(vignette, *panels), description, '|'.join(terms))
+    for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES):
+        for panels, (description, aliases) in scenes_by_panels.items():
+            terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
+            if terms:
+                register(partial(vignette, *panels), description, '|'.join(terms))
     for drawer, family in ((school_detail, DETAILS), (subject, SUBJECTS)):
         for kind, (description, aliases) in family.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
