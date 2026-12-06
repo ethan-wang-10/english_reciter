@@ -55,6 +55,7 @@ from word_image_subjects import SUBJECTS, subject
 from word_image_symbols import draw_symbol, symbol_recipes
 from word_image_vignettes import VIGNETTES, vignette
 from word_image_work import WORK_SCENES, WORK_SENSES, work_scene
+from word_image_word_examples import WORD_EXAMPLES
 
 
 # A row assigns one authored scene to equivalent meanings. Unmatched meanings
@@ -1076,7 +1077,7 @@ def drawing_catalog():
     register(polygon_examples, '由直线线段围成的三角形、五边形和八边形', '多边形|多边形的')
     for aliases, (description, drawings) in COLLECTIONS.items():
         register(partial(collection, *drawings), description, aliases)
-    for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES):
+    for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES, WORD_EXAMPLES):
         for panels, (description, aliases) in scenes_by_panels.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:

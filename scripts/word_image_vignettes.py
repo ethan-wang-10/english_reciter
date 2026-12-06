@@ -11,6 +11,8 @@ from word_image_phrases import PHRASE_CUES, draw_phrase_cue
 from word_image_primary import PRIMARY_CUES, draw_primary_cue
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
 from word_image_transformations import TRANSFORMATION_CUES, TRANSFORMATION_SCENES
+from word_image_word_details import draw_word_detail
+from word_image_word_examples import WORD_CUES
 
 
 VIGNETTES = {
@@ -385,10 +387,15 @@ CUE_COMPOSITIONS.update(TRANSFORMATION_CUES)
 CUE_COMPOSITIONS.update(PRIMARY_CUES)
 CUE_COMPOSITIONS.update(PHRASE_CUES)
 CUE_COMPOSITIONS.update(EXAMPLE_CUES)
+CUE_COMPOSITIONS.update(WORD_CUES)
 
 
 def vignette(left, right, relation):
     art = scenery('#ecf0e7', '#dce6d9', '#c8d8cd')
+    if relation == 'scene':
+        art.rect((55,55,425,300),WHITE,INK,4,radius=12)
+        cue(art,left,240,178,1.83)
+        return art.frame()
     for x, panel in ((137, left), (343, right)):
         art.rect((x-91,83,x+91,275),WHITE,INK,3,radius=12)
         symbols = panel.split()
@@ -445,6 +452,8 @@ def cue(art, name, x, y, scale):
         art.polygon(points(coords),fill,INK,3)
 
     if draw_example_cue(name, box, dot, line, poly):
+        return
+    if draw_word_detail(name, box, dot, line, poly):
         return
 
     if name in {'ordered','scattered','items','items-extra','ordinary','remarkable','samples','one-chosen'}:
