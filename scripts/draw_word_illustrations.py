@@ -42,6 +42,7 @@ from word_image_examples_lm import SCENES_LM
 from word_image_examples_no import SCENES_NO
 from word_image_examples_p import SCENES_P
 from word_image_examples_r import SCENES_R
+from word_image_examples_s1 import EXACT_S1, SCENES_S1
 from word_image_food_more import FOOD_SCENES, extra_food
 from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
@@ -1087,7 +1088,8 @@ def drawing_catalog():
     for aliases, (description, drawings) in COLLECTIONS.items():
         register(partial(collection, *drawings), description, aliases)
     for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES, WORD_EXAMPLES, CHANGE_SCENES,
-                             MORE_SCENES, SCENES_F, SCENES_GH, SCENES_IJK, SCENES_LM, SCENES_NO, SCENES_P, SCENES_R):
+                             MORE_SCENES, SCENES_F, SCENES_GH, SCENES_IJK, SCENES_LM, SCENES_NO, SCENES_P, SCENES_R,
+                             SCENES_S1):
         for panels, (description, aliases) in scenes_by_panels.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
@@ -1200,6 +1202,8 @@ def build(bank, output, previous=None):
         exact[(word, meaning_key(display))] = partial(work_scene, kind), WORK_SCENES[kind][0]
     for word, display, recipe in MORE_EXACT:
         exact[(word, meaning_key(display))] = partial(vignette, *recipe), MORE_SCENES[recipe][0]
+    for word, display, recipe in EXACT_S1:
+        exact[(word, meaning_key(display))] = partial(vignette, *recipe), SCENES_S1[recipe][0]
     for word, display, operation, base in derived_recipes():
         source, description = definitions[meaning_key(base)]
         alternate = f'{OPERATION_ALT[operation]}。相关场景是{description.rstrip("。")}。'
