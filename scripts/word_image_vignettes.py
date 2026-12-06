@@ -5,6 +5,7 @@ from math import cos, pi, sin
 from word_image_actions_catalog import ACTION_CUES, ACTION_SCENES
 from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
+from word_image_examples import EXAMPLE_CUES, draw_example_cue
 from word_image_measures import number_label
 from word_image_phrases import PHRASE_CUES, draw_phrase_cue
 from word_image_primary import PRIMARY_CUES, draw_primary_cue
@@ -383,6 +384,7 @@ VIGNETTES.update(TRANSFORMATION_SCENES)
 CUE_COMPOSITIONS.update(TRANSFORMATION_CUES)
 CUE_COMPOSITIONS.update(PRIMARY_CUES)
 CUE_COMPOSITIONS.update(PHRASE_CUES)
+CUE_COMPOSITIONS.update(EXAMPLE_CUES)
 
 
 def vignette(left, right, relation):
@@ -441,6 +443,9 @@ def cue(art, name, x, y, scale):
 
     def poly(coords,fill):
         art.polygon(points(coords),fill,INK,3)
+
+    if draw_example_cue(name, box, dot, line, poly):
+        return
 
     if name in {'ordered','scattered','items','items-extra','ordinary','remarkable','samples','one-chosen'}:
         coords = ((-40,-29),(0,-29),(40,-29),(-40,19),(0,19),(40,19))
