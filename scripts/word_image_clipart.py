@@ -1,4 +1,4 @@
-"""Compose reviewed public-domain Open Clip Art geometry into study cards."""
+"""Compose reviewed, openly licensed vector parts into study cards."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,10 @@ from xml.etree import ElementTree as ET
 from word_image_symbols import SVG, compose_symbol, render_vector
 
 
-CLIP_DATA = Path(__file__).with_name('word_image_clipart.json')
+CLIP_DATA = tuple(Path(__file__).with_name(name) for name in (
+    'word_image_clipart.json',
+    'word_image_mdi.json',
+))
 VECTOR_TAGS = {
     'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polygon', 'polyline',
     'defs', 'linearGradient', 'radialGradient', 'stop', 'clipPath', 'mask', 'use',
@@ -32,7 +35,11 @@ ET.register_namespace('xlink', XLINK)
 
 
 def clip_recipes():
-    return json.loads(CLIP_DATA.read_text(encoding='utf-8')) if CLIP_DATA.is_file() else []
+    return [
+        recipe
+        for path in CLIP_DATA if path.is_file()
+        for recipe in json.loads(path.read_text(encoding='utf-8'))
+    ]
 
 
 def geometry(markup, *, recolor=True):

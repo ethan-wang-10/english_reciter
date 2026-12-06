@@ -1,0 +1,12 @@
+Material Design Icons
+Copyright Pictogrammers and individual contributors
+Source: https://github.com/Templarian/MaterialDesign
+Distribution: https://registry.npmjs.org/@iconify-json/mdi/-/mdi-1.2.3.tgz
+License: Apache License, Version 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+
+The full Apache 2.0 license text is bundled in word_image_components.LICENSE.txt.
+
+English Reciter recolors the selected paths, adds study-card backgrounds, and
+exports the combined illustrations as WebP. The component IDs and exact sense
+links are recorded in word_image_mdi.json.
