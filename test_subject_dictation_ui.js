@@ -10,13 +10,14 @@ const wordPath = (lesson = 'lesson-01') => `${prefix}/wordlists/${bookId}/${less
 const settle = () => new Promise(setImmediate);
 const clone = (value) => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 
-test('the published grade-four catalog has 27 numbered lessons and a separate garden at the end of each unit', () => {
+test('the grade-four catalog has 27 numbered lessons and a garden followed by a word table in each unit', () => {
     const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/chinese/dictation/books.json'), 'utf8'));
     const book = catalog.books.find((item) => item.grade === 4 && item.term === 1);
     assert.ok(book, 'The first release needs grade four, first term');
     assert.match(book.edition, /2026/);
     const numbered = book.lessons.filter((lesson) => Number.isInteger(lesson.number));
-    assert.equal(book.lessons.length, 35);
+    assert.equal(book.lessons.length, 43);
+    assert.equal(new Set(book.lessons.map((lesson) => lesson.id)).size, 43);
     assert.deepEqual(numbered.map((lesson) => lesson.number), Array.from({ length: 27 }, (_, index) => index + 1));
     assert.deepEqual(numbered.slice(0, 2).map((lesson) => lesson.title), ['观潮', '繁星']);
     assert.equal(numbered[13].title, '女娲补天', 'Use the standard title rather than the source metadata typo');
@@ -25,13 +26,14 @@ test('the published grade-four catalog has 27 numbered lessons and a separate ga
     assert.deepEqual(units.map((unit) => numbered.filter((lesson) => lesson.unit === unit).map((lesson) => lesson.number)), [
         [1, 2, 3], [4, 5, 6, 7], [8, 9, 10], [11, 12, 13, 14], [15, 16], [17, 18, 19], [20, 21, 22, 23], [24, 25, 26, 27],
     ]);
-    const gardens = book.lessons.filter((lesson) => lesson.number == null);
-    assert.equal(new Set(gardens.map((lesson) => lesson.id)).size, 8);
     for (const [index, unit] of units.entries()) {
-        const unitGardens = gardens.filter((lesson) => lesson.unit === unit);
-        assert.equal(unitGardens.length, 1);
-        assert.equal(unitGardens[0], book.lessons.filter((lesson) => lesson.unit === unit).at(-1));
-        assert.equal(unitGardens[0].title, '语文园地' + '一二三四五六七八'[index]);
+        const entries = book.lessons.filter((lesson) => lesson.unit === unit);
+        const supplements = entries.filter((lesson) => lesson.number == null);
+        assert.deepEqual(supplements, entries.slice(-2));
+        assert.deepEqual(supplements.map((lesson) => lesson.title), [
+            '语文园地' + '一二三四五六七八'[index],
+            unit + '词语表',
+        ]);
     }
 });
 
