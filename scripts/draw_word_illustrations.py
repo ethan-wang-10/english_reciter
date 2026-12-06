@@ -30,6 +30,8 @@ from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
+from word_image_derived import OPERATION_ALT, derived_recipes, draw_derived
+from word_image_equipment import EQUIPMENT, equipment
 from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
 from word_image_home import HOME_SCENES, home
@@ -1075,7 +1077,7 @@ def drawing_catalog():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
                 register(partial(vignette, *panels), description, '|'.join(terms))
-    for drawer, family in ((school_detail, DETAILS), (subject, SUBJECTS)):
+    for drawer, family in ((school_detail, DETAILS), (subject, SUBJECTS), (equipment, EQUIPMENT)):
         for kind, (description, aliases) in family.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
@@ -1174,6 +1176,10 @@ def apply_reviewed_links(index, remaining):
 def build(bank, output, previous=None):
     definitions = drawing_catalog()
     exact = dict(SENSE_DRAWINGS)
+    for word, display, operation, base in derived_recipes():
+        source, description = definitions[meaning_key(base)]
+        alternate = f'{OPERATION_ALT[operation]}。相关场景是{description.rstrip("。")}。'
+        exact.setdefault((word, meaning_key(display)), (partial(draw_derived, operation, source), alternate))
     for recipe in symbol_recipes():
         draw = partial(draw_symbol, recipe['svg'], recipe['setting'], recipe['source'])
         for word, display, alt in recipe['senses']:
