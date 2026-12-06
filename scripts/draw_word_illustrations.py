@@ -50,6 +50,8 @@ from word_image_examples_p import SCENES_P
 from word_image_examples_r import SCENES_R
 from word_image_examples_s1 import EXACT_S1, SCENES_S1
 from word_image_examples_s2 import EXACT_S2
+from word_image_examples_tail1 import EXACT_TAIL1
+from word_image_examples_tail2 import EXACT_TAIL2
 from word_image_examples_st import EXACT_ST
 from word_image_examples_t2 import EXACT_T2
 from word_image_examples_u import EXACT_U
@@ -1218,7 +1220,7 @@ def build(bank, output, previous=None):
         exact[(word, meaning_key(display))] = partial(vignette, *recipe), SCENES_S1[recipe][0]
     for recipes in (
         EXACT_A1, EXACT_A2, EXACT_A3, EXACT_B, EXACT_C1, EXACT_C2,
-        EXACT_S2, EXACT_ST, EXACT_T2, EXACT_U, EXACT_V, EXACT_W,
+        EXACT_S2, EXACT_ST, EXACT_T2, EXACT_U, EXACT_V, EXACT_W, EXACT_TAIL1, EXACT_TAIL2,
     ):
         for word, display, recipe, description in recipes:
             exact[(word, meaning_key(display))] = partial(vignette, *recipe), description
