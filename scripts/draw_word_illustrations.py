@@ -45,6 +45,7 @@ from word_image_relations import logic, spatial
 from word_image_roles import ROLE_SCENES, role
 from word_image_science import SCIENTIFIC_SCENES, science
 from word_image_school_details import DETAILS, school_detail
+from word_image_subjects import SUBJECTS, subject
 from word_image_symbols import draw_symbol, symbol_recipes
 from word_image_vignettes import VIGNETTES, vignette
 
@@ -813,9 +814,11 @@ SENSE_DRAWINGS = {
     ('frozen', 'adj. 冷冻的'): (partial(science, 'freeze'), '冷却的水里有几块冰晶'),
     ('cent', 'n. 分'): (partial(school_detail, 'cent'), DETAILS['cent'][0]),
     ('ha', 'interjection 哈'): (partial(school_detail, 'ha'), DETAILS['ha'][0]),
+    ('mass', 'n. 质量'): (partial(subject, 'mass'), SUBJECTS['mass'][0]),
     ('meter', 'n. 仪表'): (partial(school_detail, 'electric-meter'), DETAILS['electric-meter'][0]),
     ('of', 'prep. ...的'): (partial(school_detail, 'of'), DETAILS['of'][0]),
     ('ox', 'n. 公牛'): (partial(school_detail, 'ox'), DETAILS['ox'][0]),
+    ('quality', 'n. 质量'): (partial(subject, 'quality'), SUBJECTS['quality'][0]),
 }
 
 CONCEPTS = {
@@ -1070,10 +1073,11 @@ def drawing_catalog():
         terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
         if terms:
             register(partial(vignette, *panels), description, '|'.join(terms))
-    for kind, (description, aliases) in DETAILS.items():
-        terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
-        if terms:
-            register(partial(school_detail, kind), description, '|'.join(terms))
+    for drawer, family in ((school_detail, DETAILS), (subject, SUBJECTS)):
+        for kind, (description, aliases) in family.items():
+            terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
+            if terms:
+                register(partial(drawer, kind), description, '|'.join(terms))
     return rows
 
 
