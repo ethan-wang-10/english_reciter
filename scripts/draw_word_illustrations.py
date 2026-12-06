@@ -46,6 +46,9 @@ from word_image_examples_s1 import EXACT_S1, SCENES_S1
 from word_image_examples_s2 import EXACT_S2
 from word_image_examples_st import EXACT_ST
 from word_image_examples_t2 import EXACT_T2
+from word_image_examples_u import EXACT_U
+from word_image_examples_v import EXACT_V
+from word_image_examples_w import EXACT_W
 from word_image_food_more import FOOD_SCENES, extra_food
 from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
@@ -1207,8 +1210,9 @@ def build(bank, output, previous=None):
         exact[(word, meaning_key(display))] = partial(vignette, *recipe), MORE_SCENES[recipe][0]
     for word, display, recipe in EXACT_S1:
         exact[(word, meaning_key(display))] = partial(vignette, *recipe), SCENES_S1[recipe][0]
-    for word, display, recipe, description in (*EXACT_S2, *EXACT_ST, *EXACT_T2):
-        exact[(word, meaning_key(display))] = partial(vignette, *recipe), description
+    for recipes in (EXACT_S2, EXACT_ST, EXACT_T2, EXACT_U, EXACT_V, EXACT_W):
+        for word, display, recipe, description in recipes:
+            exact[(word, meaning_key(display))] = partial(vignette, *recipe), description
     for word, display, operation, base in derived_recipes():
         source, description = definitions[meaning_key(base)]
         alternate = f'{OPERATION_ALT[operation]}。相关场景是{description.rstrip("。")}。'

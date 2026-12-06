@@ -4,6 +4,8 @@
 # Coordinates are longitude, latitude in degrees. Viewports include neighboring
 # coastlines or islands so that a position can be recognized from its surroundings.
 _PLACES = (
+    ('uk', 'n. 英国', (-3.4, 54.6), (-15, 46, 12, 62), '大不列颠岛及北爱尔兰所在的英国'),
+    ('welsh', 'adj. 威尔士的', (-3.8, 52.3), (-11, 48, 3, 57), '大不列颠岛西部的威尔士'),
     ('aberdeen', 'n. 阿伯丁（地名）', (-2.10, 57.15), (-12, 49, 8, 62), '苏格兰东岸的阿伯丁'),
     ('aegean', 'adj. 爱琴海的', (25, 38.5), (18, 33, 32.4, 43.5), '希腊和土耳其之间的爱琴海'),
     ('ayia', 'n. 阿依亚', (34.00, 34.99), (28, 31, 41, 39), '塞浦路斯东南海岸的阿依纳帕'),
