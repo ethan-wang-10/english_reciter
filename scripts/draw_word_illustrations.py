@@ -24,6 +24,7 @@ from word_images import meaning_key
 from wordbank_v2 import format_single_sense_chinese, normalize_english_key
 from publish_word_illustrations import atomic_write, check_image, read_index
 from word_image_activity import activity, movement
+from word_image_changes import CHANGE_SCENES
 from word_image_clipart import clip_recipes, draw_clip
 from word_image_collections import COLLECTIONS, collection, polygon_examples
 from word_image_components import component_recipes, draw_component
@@ -1077,7 +1078,7 @@ def drawing_catalog():
     register(polygon_examples, '由直线线段围成的三角形、五边形和八边形', '多边形|多边形的')
     for aliases, (description, drawings) in COLLECTIONS.items():
         register(partial(collection, *drawings), description, aliases)
-    for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES, WORD_EXAMPLES):
+    for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES, WORD_EXAMPLES, CHANGE_SCENES):
         for panels, (description, aliases) in scenes_by_panels.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:

@@ -3,6 +3,8 @@
 from math import cos, pi, sin
 
 from word_image_actions_catalog import ACTION_CUES, ACTION_SCENES
+from word_image_changes import CHANGE_CUES
+from word_image_change_details import draw_change_detail
 from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_examples import EXAMPLE_CUES, draw_example_cue
@@ -388,6 +390,7 @@ CUE_COMPOSITIONS.update(PRIMARY_CUES)
 CUE_COMPOSITIONS.update(PHRASE_CUES)
 CUE_COMPOSITIONS.update(EXAMPLE_CUES)
 CUE_COMPOSITIONS.update(WORD_CUES)
+CUE_COMPOSITIONS.update(CHANGE_CUES)
 
 
 def vignette(left, right, relation):
@@ -454,6 +457,8 @@ def cue(art, name, x, y, scale):
     if draw_example_cue(name, box, dot, line, poly):
         return
     if draw_word_detail(name, box, dot, line, poly):
+        return
+    if draw_change_detail(name, box, dot, line, poly):
         return
 
     if name in {'ordered','scattered','items','items-extra','ordinary','remarkable','samples','one-chosen'}:
