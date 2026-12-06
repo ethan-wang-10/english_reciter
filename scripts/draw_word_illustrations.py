@@ -32,6 +32,7 @@ from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
 from word_image_daily import anatomy, calendar_mark, clothing, profession
 from word_image_derived import OPERATION_ALT, derived_recipes, draw_derived
 from word_image_equipment import EQUIPMENT, equipment
+from word_image_food_more import FOOD_SCENES, extra_food
 from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
 from word_image_home import HOME_SCENES, home
@@ -1077,7 +1078,11 @@ def drawing_catalog():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
                 register(partial(vignette, *panels), description, '|'.join(terms))
-    for drawer, family in ((school_detail, DETAILS), (subject, SUBJECTS), (equipment, EQUIPMENT)):
+    supplemental = (
+        (school_detail, DETAILS), (subject, SUBJECTS),
+        (equipment, EQUIPMENT), (extra_food, FOOD_SCENES),
+    )
+    for drawer, family in supplemental:
         for kind, (description, aliases) in family.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
