@@ -49,6 +49,7 @@ from word_image_records import RECORD_SCENES, record_scene
 from word_image_relations import logic, spatial
 from word_image_roles import ROLE_SCENES, role
 from word_image_science import SCIENTIFIC_SCENES, science
+from word_image_science_examples import ELEMENT_SCENES, SCIENCE_EXAMPLES, element, science_example
 from word_image_school_details import DETAILS, school_detail
 from word_image_subjects import SUBJECTS, subject
 from word_image_symbols import draw_symbol, symbol_recipes
@@ -1083,6 +1084,7 @@ def drawing_catalog():
     supplemental = (
         (school_detail, DETAILS), (subject, SUBJECTS),
         (equipment, EQUIPMENT), (extra_food, FOOD_SCENES), (work_scene, WORK_SCENES),
+        (element, ELEMENT_SCENES), (science_example, SCIENCE_EXAMPLES),
     )
     for drawer, family in supplemental:
         for kind, (description, aliases) in family.items():

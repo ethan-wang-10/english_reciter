@@ -9,21 +9,30 @@ from PIL import Image, ImageDraw
 
 from word_image_clipart import geometry
 from word_image_concepts import motif
-from word_image_scenes import BLUE, CORAL, GOLD, INK, SCALE, TAN, TEAL, WHITE, curve, scenery
+from word_image_locations import LOCATION_RECIPES
+from word_image_scenes import BLUE, CORAL, GOLD, INK, SCALE, TAN, TEAL, WHITE, curve, scenery, star
 from word_image_symbols import render_vector
 
 
 DATA = Path(__file__).with_name('word_image_geography.json')
+CONTEXT_DATA = Path(__file__).with_name('word_image_geography_context.json')
 
 
 @lru_cache(maxsize=1)
 def geography_data():
     if not DATA.is_file():
-        return {'land': [], 'recipes': []}
-    return json.loads(DATA.read_text(encoding='utf-8'))
+        return {'land': [], 'recipes': LOCATION_RECIPES}
+    data = json.loads(DATA.read_text(encoding='utf-8'))
+    data['recipes'].extend(LOCATION_RECIPES)
+    return data
 
 
-def _map(art, bounds, extent, regions, points):
+@lru_cache(maxsize=1)
+def map_context():
+    return json.loads(CONTEXT_DATA.read_text(encoding='utf-8'))
+
+
+def _map(art, bounds, extent, regions, points, lines=(), capital=False, details=False):
     x1, y1, x2, y2 = bounds
     west, south, east, north = extent
     art.rect(bounds,'#b9d8dc',INK,4,radius=10)
@@ -32,6 +41,10 @@ def _map(art, bounds, extent, regions, points):
 
     def locate(longitude, latitude):
         return x1+6+(longitude-west)*dx,y1+6+(north-latitude)*dy
+
+    def visible(path):
+        xs,ys=zip(*path)
+        return max(xs)>=west and min(xs)<=east and max(ys)>=south and min(ys)<=north
 
     mask = Image.new('L',art.img.size,255)
     ImageDraw.Draw(mask).rounded_rectangle(art.box((x1+3,y1+3,x2-3,y2-3)),radius=7*SCALE,fill=0)
@@ -53,14 +66,30 @@ def _map(art, bounds, extent, regions, points):
             xs = [p[0] for p in outline]
             if max(xs) >= west and min(xs) <= east:
                 art.polygon([locate(*p) for p in outline],'#8caa8b','#668c75',2)
+    if details:
+        context = map_context()
+        for island in context['islands']:
+            if visible(island):
+                art.polygon([locate(*p) for p in island],'#8caa8b','#668c75',2)
+        for lake in context['lakes']:
+            if visible(lake):
+                art.polygon([locate(*p) for p in lake],'#b9d8dc','#7daab0',2)
+        for border in context['borders']:
+            if visible(border):
+                art.line([locate(*p) for p in border],'#5d7f71',2)
     for region in regions:
         art.polygon([locate(*p) for p in region],GOLD,TEAL,3)
+    for course in lines:
+        art.line([locate(*p) for p in course],BLUE,4)
     art.img.paste(base, mask=mask)
     for lon,lat,radius in points:
         if west<=lon<=east and south<=lat<=north:
             x,y=locate(lon,lat)
             art.ellipse((x-radius,y-radius,x+radius,y+radius),None,CORAL,5)
-            art.ellipse((x-4,y-4,x+4,y+4),GOLD,INK,2)
+            if capital:
+                star(art,x,y,11,GOLD)
+            else:
+                art.ellipse((x-4,y-4,x+4,y+4),GOLD,INK,2)
 
 
 def _landmark(art, city):
@@ -91,6 +120,48 @@ def _landmark(art, city):
             a=279+j*32
             art.rect((a,y,a+w,232),BLUE if j%2 else TAN,INK,3,radius=3)
         art.line(curve([(272,257),(301,227),(362,287),(415,251)]),TEAL,7)
+    elif city=='dover':
+        art.polygon([(257,161),(293,139),(354,159),(400,151),(421,176),(366,187),(351,248),
+                     (260,259)],WHITE,INK,4)
+        art.polygon([(257,161),(293,139),(354,159),(400,151),(421,176),(367,186),(310,173)],'#95b28a',INK,3)
+        art.line([(346,191),(334,239)],'#9caaa8',4)
+        art.line([(280,187),(268,250)],'#9caaa8',4)
+        art.line(curve([(302,272),(339,260),(382,282),(420,271)]),BLUE,6)
+    elif city=='sydney':
+        for x,y,height in ((323,205,83),(350,199,106),(379,205,72)):
+            shell=curve([(x-28,y+26),(x-33,y-7),(x-19,y-height*.79),(x+2,y-height),
+                         (x+7,y-height*.55),(x+26,y-28),(x+36,y+27)])
+            art.polygon(shell,WHITE,INK,3)
+        art.polygon([(268,231),(415,231),(408,252),(273,252)],TAN,INK,4)
+        art.line([(279,273),(412,273)],BLUE,6)
+    elif city=='moscow':
+        for j,h in enumerate((53,88,120,88,53)):
+            x=278+j*30
+            art.rect((x-12,249-h,x+13,249),TAN,INK,3,radius=2)
+            dome=curve([(x-18,252-h),(x-20,234-h),(x-1,232-h),(x,214-h),
+                        (x+4,231-h),(x+19,239-h),(x+18,252-h)])
+            art.polygon(dome,(TEAL,CORAL,GOLD,CORAL,TEAL)[j],INK,3)
+        art.rect((262,249,412,260),TEAL,INK,3,radius=2)
+    elif city in {'greenwich','trafalgar'}:
+        art.rect((286,239,408,254),TAN,INK,3,radius=2)
+        if city=='greenwich':
+            art.line([(347,76),(347,264)],CORAL,5)
+            art.rect((293,140,400,221),WHITE,INK,3,radius=5)
+            art.ellipse((324,153,371,200),WHITE,INK,3)
+            art.line([(348,159),(348,177),(361,177)],TEAL,3)
+        else:
+            art.rect((339,113,353,237),TAN,INK,3)
+            art.line([(333,111),(360,111)],TEAL,6)
+            art.ellipse((342,83,352,93),BLUE,INK,2)
+            art.line([(348,94),(346,106)],INK,7)
+    elif city in {'chamonix','zermatt'}:
+        peaks = [(263,256),(327,126),(352,158),(377,101),(425,256)] if city=='chamonix' else [
+            (269,256),(334,121),(367,99),(415,256)]
+        art.polygon(peaks,BLUE,INK,4)
+        if city=='zermatt':
+            art.polygon([(313,161),(334,121),(367,99),(384,151),(349,139),(330,165)],WHITE,INK,3)
+        else:
+            art.polygon([(352,158),(377,101),(399,169),(380,155),(366,174)],WHITE,INK,3)
     else:
         art.polygon([(276,255),(310,150),(337,179),(362,116),(420,256)],BLUE,INK,4)
         art.polygon([(345,151),(362,116),(386,173),(364,156)],WHITE,INK,3)
@@ -181,8 +252,9 @@ def draw_geography(code):
             path=[(240+width*cos(i*pi/100),181+offset+23*sin(i*pi/100)) for i in range(101)]
             art.line(path,CORAL,7)
     elif recipe.get('city'):
-        _map(art,(45,87,245,258),recipe['extent'],[],points)
+        _map(art,(45,87,245,258),recipe['extent'],[],points,details=recipe.get('details',False))
         _landmark(art,recipe['city'])
     else:
-        _map(art,(44,73,436,289),recipe.get('extent',[-179,-64,179,84]),recipe.get('regions',[]),points)
+        _map(art,(44,73,436,289),recipe.get('extent',[-179,-64,179,84]),recipe.get('regions',[]),points,
+             recipe.get('lines',()),recipe.get('mark')=='capital',recipe.get('details',False))
     return art.frame()

@@ -26,6 +26,10 @@ World Atlas 2.0.2, https://github.com/topojson/world-atlas
 Natural Earth 1:110m geographic vectors are public domain.
 https://www.naturalearthdata.com/about/terms-of-use/
 
+The additional map context uses World Atlas 1:50m country boundaries and 1:10m
+land outlines, plus the Natural Earth 1:50m Lakes and Admin 1 Boundary Lines
+datasets at https://github.com/nvkelso/natural-earth-vector.
+
 Copyright 2013-2019 Michael Bostock
 
 Permission to use, copy, modify, and/or distribute this software for any purpose
