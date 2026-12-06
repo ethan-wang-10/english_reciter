@@ -40,6 +40,7 @@ from word_image_examples_gh import SCENES_GH
 from word_image_examples_ijk import SCENES_IJK
 from word_image_examples_lm import SCENES_LM
 from word_image_examples_no import SCENES_NO
+from word_image_examples_p import SCENES_P
 from word_image_food_more import FOOD_SCENES, extra_food
 from word_image_geography import draw_geography, geography_data
 from word_image_grammar import GRAMMAR_SCENES, grammar
@@ -1085,7 +1086,7 @@ def drawing_catalog():
     for aliases, (description, drawings) in COLLECTIONS.items():
         register(partial(collection, *drawings), description, aliases)
     for scenes_by_panels in (PRIMARY_VIGNETTES, PHRASE_SCENES, EXAMPLE_SCENES, WORD_EXAMPLES, CHANGE_SCENES,
-                             MORE_SCENES, SCENES_F, SCENES_GH, SCENES_IJK, SCENES_LM, SCENES_NO):
+                             MORE_SCENES, SCENES_F, SCENES_GH, SCENES_IJK, SCENES_LM, SCENES_NO, SCENES_P):
         for panels, (description, aliases) in scenes_by_panels.items():
             terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
             if terms:
