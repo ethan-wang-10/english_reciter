@@ -25,6 +25,7 @@ from wordbank_v2 import format_single_sense_chinese, normalize_english_key
 from publish_word_illustrations import atomic_write, check_image, read_index
 from word_image_activity import activity, movement
 from word_image_clipart import clip_recipes, draw_clip
+from word_image_collections import COLLECTIONS, collection, polygon_examples
 from word_image_components import component_recipes, draw_component
 import word_image_scenes as scenes
 from word_image_concepts import emphasis, frequency, mood, sequence, skill_scene
@@ -38,6 +39,7 @@ from word_image_observation import OBSERVATION_SCENES, observation
 from word_image_people_time import PEOPLE_TIME_SCENES, people_time
 from word_image_measures import MEASURE_SCENES, large_count, measure
 from word_image_places import PLACES, place
+from word_image_primary import PRIMARY_VIGNETTES
 from word_image_records import RECORD_SCENES, record_scene
 from word_image_relations import logic, spatial
 from word_image_roles import ROLE_SCENES, role
@@ -1055,6 +1057,13 @@ def drawing_catalog():
         terms = [meaning for meaning in recipe['meanings'] if meaning_key(meaning) not in rows]
         if terms:
             register(partial(draw_component, recipe), recipe['alt'], '|'.join(terms))
+    register(polygon_examples, '由直线线段围成的三角形、五边形和八边形', '多边形|多边形的')
+    for aliases, (description, drawings) in COLLECTIONS.items():
+        register(partial(collection, *drawings), description, aliases)
+    for panels, (description, aliases) in PRIMARY_VIGNETTES.items():
+        terms = [term for term in aliases.split('|') if meaning_key(term) not in rows]
+        if terms:
+            register(partial(vignette, *panels), description, '|'.join(terms))
     return rows
 
 

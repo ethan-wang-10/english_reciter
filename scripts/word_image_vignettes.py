@@ -6,6 +6,7 @@ from word_image_actions_catalog import ACTION_CUES, ACTION_SCENES
 from word_image_concepts import motif
 from word_image_context_scenes import CONTEXT_CUES, CONTEXT_SCENES
 from word_image_measures import number_label
+from word_image_primary import PRIMARY_CUES, draw_primary_cue
 from word_image_scenes import BLUE, CORAL, GOLD, GREEN, INK, TAN, TEAL, VIOLET, WHITE, arrow, curve, scenery, star
 from word_image_transformations import TRANSFORMATION_CUES, TRANSFORMATION_SCENES
 
@@ -379,6 +380,7 @@ VIGNETTES.update(ACTION_SCENES)
 CUE_COMPOSITIONS.update(ACTION_CUES)
 VIGNETTES.update(TRANSFORMATION_SCENES)
 CUE_COMPOSITIONS.update(TRANSFORMATION_CUES)
+CUE_COMPOSITIONS.update(PRIMARY_CUES)
 
 
 def vignette(left, right, relation):
@@ -1197,5 +1199,5 @@ def cue(art, name, x, y, scale):
         else:
             box(-49,-20,45,22,WHITE,19)
             box(-43,-18,-2,20,CORAL,15)
-    else:
+    elif not draw_primary_cue(art, name, x, y, scale):
         motif(art,name,x,y,scale)
