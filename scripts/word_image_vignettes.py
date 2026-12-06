@@ -22,6 +22,8 @@ from word_image_examples_no import CUES_NO
 from word_image_examples_no_details import draw_detail_no
 from word_image_examples_p import CUES_P
 from word_image_examples_p_details import draw_detail_p
+from word_image_examples_r import CUES_R
+from word_image_examples_r_details import draw_detail_r
 from word_image_measures import number_label
 from word_image_phrases import PHRASE_CUES, draw_phrase_cue
 from word_image_primary import PRIMARY_CUES, draw_primary_cue
@@ -412,6 +414,7 @@ CUE_COMPOSITIONS.update(CUES_IJK)
 CUE_COMPOSITIONS.update(CUES_LM)
 CUE_COMPOSITIONS.update(CUES_NO)
 CUE_COMPOSITIONS.update(CUES_P)
+CUE_COMPOSITIONS.update(CUES_R)
 
 
 def vignette(left, right, relation):
@@ -494,6 +497,8 @@ def cue(art, name, x, y, scale):
     if draw_detail_no(name, box, dot, line, poly):
         return
     if draw_detail_p(name, box, dot, line, poly):
+        return
+    if draw_detail_r(name, box, dot, line, poly):
         return
 
     if name in {'ordered','scattered','items','items-extra','ordinary','remarkable','samples','one-chosen'}:
