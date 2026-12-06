@@ -60,7 +60,6 @@
 .dictation-practice-selection .dictation-note { margin: 0; flex: 1; min-width: 180px; }
 .dictation-word-choice { display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer; }
 .dictation-word-choice > input { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--accent); }
-.dictation-word-choice > span { min-width: 0; overflow-wrap: anywhere; }
 .dictation-word-preview + .dictation-field-label { margin-top: 20px; }
 .dictation-editor-heading > span { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .dictation-field-label { font-size: 13px; }
@@ -75,7 +74,7 @@
 .dictation-spoken-help p { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .dictation-word-preview { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
 .dictation-word-chip { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; padding: 8px 11px; border: 2px solid var(--line); border-radius: 13px; background: white; box-shadow: 0 3px 0 #00000006; font-size: 13px; font-weight: 700; }
-.dictation-word-chip > span { overflow-wrap: anywhere; }
+.dictation-word-choice > span, .dictation-word-chip > span { min-width: 0; overflow-wrap: anywhere; font-size: 1.125rem; line-height: 1.4; }
 .dictation-word-chip > button { flex-shrink: 0; border: 0; background: none; padding: 3px; color: var(--accent-dark); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
 .dictation-word-chip small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; }
 .dictation-resume { display: flex; justify-content: space-between; align-items: center; gap: 17px; flex-wrap: wrap; padding: 18px 20px; margin-bottom: 23px; border: 2px solid var(--accent-line); border-radius: 21px; background: var(--accent-pale); }
