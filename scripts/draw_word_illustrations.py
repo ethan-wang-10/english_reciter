@@ -52,6 +52,7 @@ from word_image_school_details import DETAILS, school_detail
 from word_image_subjects import SUBJECTS, subject
 from word_image_symbols import draw_symbol, symbol_recipes
 from word_image_vignettes import VIGNETTES, vignette
+from word_image_work import WORK_SCENES, WORK_SENSES, work_scene
 
 
 # A row assigns one authored scene to equivalent meanings. Unmatched meanings
@@ -1080,7 +1081,7 @@ def drawing_catalog():
                 register(partial(vignette, *panels), description, '|'.join(terms))
     supplemental = (
         (school_detail, DETAILS), (subject, SUBJECTS),
-        (equipment, EQUIPMENT), (extra_food, FOOD_SCENES),
+        (equipment, EQUIPMENT), (extra_food, FOOD_SCENES), (work_scene, WORK_SCENES),
     )
     for drawer, family in supplemental:
         for kind, (description, aliases) in family.items():
@@ -1181,6 +1182,8 @@ def apply_reviewed_links(index, remaining):
 def build(bank, output, previous=None):
     definitions = drawing_catalog()
     exact = dict(SENSE_DRAWINGS)
+    for word, display, kind in WORK_SENSES:
+        exact[(word, meaning_key(display))] = partial(work_scene, kind), WORK_SCENES[kind][0]
     for word, display, operation, base in derived_recipes():
         source, description = definitions[meaning_key(base)]
         alternate = f'{OPERATION_ALT[operation]}。相关场景是{description.rstrip("。")}。'
