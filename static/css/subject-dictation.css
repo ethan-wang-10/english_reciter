@@ -76,6 +76,31 @@
 .dictation-word-chip { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; padding: 8px 11px; border: 2px solid var(--line); border-radius: 13px; background: white; box-shadow: 0 3px 0 #00000006; font-size: 13px; font-weight: 700; }
 .dictation-word-choice > span, .dictation-word-chip > span { min-width: 0; overflow-wrap: anywhere; font-size: 1.125rem; line-height: 1.4; }
 .dictation-word-chip > button { flex-shrink: 0; border: 0; background: none; padding: 3px; color: var(--accent-dark); font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+.dictation-word-chip > .dictation-card-action {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 7px;
+    color: var(--muted);
+}
+.dictation-card-action::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: var(--dictation-card-icon) center / contain no-repeat;
+    mask: var(--dictation-card-icon) center / contain no-repeat;
+}
+.dictation-card-action-play {
+    --dictation-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'/%3E%3C/svg%3E");
+}
+.dictation-card-action-edit {
+    --dictation-card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3Cpath d='m15 5 4 4'/%3E%3C/svg%3E");
+}
+.dictation-word-chip > .dictation-card-action:is(:hover, :focus-visible):not(:disabled) { color: var(--accent-dark); background: var(--accent-pale); }
+.dictation-card-action:disabled { opacity: .45; cursor: default; }
 .dictation-word-chip small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 500; }
 .dictation-resume { display: flex; justify-content: space-between; align-items: center; gap: 17px; flex-wrap: wrap; padding: 18px 20px; margin-bottom: 23px; border: 2px solid var(--accent-line); border-radius: 21px; background: var(--accent-pale); }
 .dictation-resume p { font-size: 13px; font-weight: 700; }

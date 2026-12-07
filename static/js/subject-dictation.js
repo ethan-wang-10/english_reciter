@@ -281,7 +281,9 @@
         el('dictation-pronunciation-input')?.focus();
     }
     function pronunciationButton(word, kind, source = null) {
-        const button = node('button', '修正读音'); button.type = 'button';
+        const button = node('button', '', 'dictation-card-action dictation-card-action-edit');
+        button.type = 'button';
+        button.setAttribute('title', '修正读音');
         button.setAttribute('aria-label', `修正“${word.text}”的读音`);
         button.setAttribute('data-pronunciation-control', '');
         button.disabled = loading || saving || mistakeDeleting || !!conflict;
@@ -400,8 +402,9 @@
                     if (!active || loading || saving || mistakeDeleting || directAdd.loading || directAdd.saving || conflict || !current(ctx) || !container.contains(chip)) return;
                     practiceSelection(parseWords(raw).words).set(word.text, checkbox.checked); renderPracticeControls();
                 });
-                const play = node('button', '试听');
+                const play = node('button', '', 'dictation-card-action dictation-card-action-play');
                 play.type = 'button';
+                play.setAttribute('title', '试听');
                 play.setAttribute('aria-label', `试听 ${word.text}`);
                 play.addEventListener('click', () => {
                     if (!active || loading || saving || !signedIn()) return;
