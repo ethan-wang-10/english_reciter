@@ -193,8 +193,10 @@
         el('dictation-selection-count').textContent = valid ? `已选 ${count} / ${words.length} 个词语` : '请先修正词表内容';
         el('dictation-select-all').disabled = blocked || !valid || !words.length;
         el('dictation-clear-selection').disabled = blocked || !valid || !count;
-        el('dictation-start-selected').disabled = blocked || !valid || !count;
-        el('dictation-start').disabled = blocked || !valid || !count;
+        const cannotStart = blocked || !valid || !count;
+        el('dictation-start-selected').disabled = cannotStart;
+        el('dictation-start-flashcards').disabled = cannotStart;
+        el('dictation-start').disabled = cannotStart;
         for (const input of el('dictation-word-preview').querySelectorAll('input[data-action="select-word"]')) input.disabled = blocked;
     }
     function removeBackup() {
@@ -232,13 +234,24 @@
     function renderResume() {
         el('dictation-resume-banner').hidden = !run;
         el('dictation-end-run').hidden = !run || run.completed;
+        el('dictation-end-run').textContent = run?.flashcards ? '结束复习' : '结束并对照';
+        if (run?.flashcards) {
+            el('dictation-resume').textContent = run.completed ? '查看上次复习' : '继续闪卡复习';
+            el('dictation-resume-label').textContent = run.completed ? '上一轮闪卡复习已结束。'
+                : `闪卡复习 · 第 ${run.index + 1} 个／共 ${run.words.length} 个`;
+            return;
+        }
         el('dictation-resume').textContent = run?.completed ? '返回上次对照' : '继续这次默写';
         if (run) el('dictation-resume-label').textContent = run.completed ? '上一轮已经结束，可以继续对照、保存错词或重练。'
             : `还有一轮默写未结束：第 ${run.index + 1} 个／共 ${run.words.length} 个。`;
     }
     function showView(name) {
         viewSequence += 1;
-        if (name !== 'player') clearAnswer();
+        if (name !== 'player') {
+            clearAnswer();
+            el('dictation-flashcard-word').hidden = true;
+            el('dictation-flashcard-word').textContent = '';
+        }
         el('dictation-home').hidden = name !== 'home';
         el('dictation-player').hidden = name !== 'player';
         el('dictation-finish').hidden = name !== 'finish';
@@ -991,7 +1004,7 @@
         el('dictation-answer-status').classList.toggle('dictation-status-error', !!run?.answerError);
     }
     function showAnswer() {
-        if (!run || run.completed || run.answerBusy || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
+        if (!run || run.flashcards || run.completed || run.answerBusy || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
         stopSpeech(); run.visited.add(run.index); run.answerViewed.add(run.index);
         run.answerVisible = true; run.status = '已暂停在本词，可对照后选择是否加入错题本';
         renderPlayer();
@@ -1034,22 +1047,41 @@
         if (!/^\d+$/u.test(value) || !Number.isSafeInteger(position) || position < 1 || position > run.words.length) {
             message(`请输入 1～${run.words.length} 之间的词语序号。`, true); return;
         }
-        stopSpeech(); clearAnswer(); run.index = position - 1; run.read = false;
+        stopSpeech(); clearAnswer(); run.index = position - 1; run.read = false; run.flashcardRevealed = false;
         run.status = `已跳到第 ${position} 个，点播放开始`; message(); renderPlayer();
+    }
+    function canContinue() {
+        return run.read || (run.flashcards ? run.flashcardRevealed : run.answerViewed.has(run.index));
     }
     function renderPlayer() {
         if (!run) return;
-        el('dictation-player-title').textContent = run.kind === 'mistakes' ? '错词复习' : run.number ? `第 ${run.number} 课 · 生词默写` : '生词默写';
+        const { flashcards, flashcardRevealed } = run;
+        const player = el('dictation-player');
+        player.dataset.practice = flashcards ? 'flashcards' : 'dictation';
+        el('dictation-player-title').textContent = flashcards ? '闪卡复习'
+            : run.kind === 'mistakes' ? '错词复习' : run.number ? `第 ${run.number} 课 · 生词默写` : '生词默写';
         el('dictation-position').textContent = `第 ${run.index + 1} 个 / 共 ${run.words.length} 个`;
-        el('dictation-progress').max = run.words.length;
-        el('dictation-progress').value = run.heard.size;
-        el('dictation-play-status').textContent = run.status || (run.read ? '写好后，继续下一个' : '准备好后，点播放');
+        const progress = el('dictation-progress');
+        progress.max = run.words.length;
+        progress.value = flashcards ? run.answerViewed.size : run.heard.size;
+        progress.setAttribute('aria-label', flashcards ? '闪卡复习进度' : '已完整听读的词语进度');
+        const word = el('dictation-flashcard-word');
+        word.hidden = !flashcardRevealed || player.hidden || run.completed;
+        word.textContent = word.hidden ? '' : run.words[run.index].text;
+        const status = el('dictation-play-status');
+        status.hidden = flashcardRevealed && run.read;
+        status.textContent = run.status || (run.read ? '写好后，继续下一个' : '准备好后，点播放');
         el('dictation-player-settings').textContent = `正常语速 · 每词 ${run.repetitions} 遍${run.shuffled ? ' · 已打乱顺序' : ''}`;
+        el('dictation-player-instruction').hidden = flashcards;
         el('dictation-player-instruction').textContent = run.answerVisible ? '按空格先收起答案，留在本词；想继续也可以点“下一个”。' : '在纸上写好后，按空格或点“下一个”。';
+        el('dictation-key-hint').hidden = flashcards;
         el('dictation-play').textContent = run.read ? '再听一遍' : '播放本词';
         el('dictation-play').disabled = speaking || run.answerBusy;
-        el('dictation-next').disabled = speaking || run.answerBusy || !(run.read || run.answerViewed.has(run.index));
-        el('dictation-next').textContent = run.index === run.words.length - 1 ? '完成并对照' : '下一个';
+        const nextButton = el('dictation-next'), last = run.index === run.words.length - 1;
+        nextButton.disabled = speaking || run.answerBusy || !canContinue();
+        nextButton.textContent = flashcards ? (last && flashcardRevealed ? '完成复习' : '继续') : (last ? '完成并对照' : '下一个');
+        nextButton.title = flashcards ? (flashcardRevealed ? (last ? '完成复习' : '播放下一词') : '显示当前词语') : '';
+        el('dictation-answer-show').hidden = flashcards;
         el('dictation-answer-show').disabled = !!run.answerBusy;
         el('dictation-jump-index').max = run.words.length;
         if (el('dictation-jump-index').dataset.runIndex !== String(run.index)) {
@@ -1086,7 +1118,11 @@
             repeatTimer = null; watchdog = null; fetchTimer = null;
             if (utterance) { utterance.onend = null; utterance.onerror = null; }
             utterance = null; releaseAudio(); speaking = false; speechMode = ''; speechEpoch += 1;
-            if (mode === 'player') { run.read = true; run.heard.add(run.index); run.status = '读完了，写好后继续'; renderPlayer(); }
+            if (mode === 'player') {
+                run.read = true; run.heard.add(run.index);
+                run.status = run.flashcards ? '朗读完成' : '读完了，写好后继续';
+                renderPlayer();
+            }
             else message('试听完成，确认后就可以开始默写。');
         }
         function readingEnded(repeat) {
@@ -1217,7 +1253,8 @@
                 [snapshot[i], snapshot[j]] = [snapshot[j], snapshot[i]];
             }
         }
-        run = { ...settings, voiceSnapshot: settings.voiceSnapshot || (settings.voiceURI ? voices.find((voice) => (voice.voiceURI || voice.name) === settings.voiceURI) : null),
+        run = { ...settings, flashcards: !!settings.flashcards, flashcardRevealed: false,
+            voiceSnapshot: settings.voiceSnapshot || (settings.voiceURI ? voices.find((voice) => (voice.voiceURI || voice.name) === settings.voiceURI) : null),
             words: snapshot, index: 0, read: false, heard: new Set(), visited: new Set(), answerViewed: new Set(), checked: new Set(),
             answerVisible: false, answerBusy: false, answerStatus: '', answerError: false,
             savedMistakes: new Set(settings.savedMistakes || []), mistakeSaveBusy: false, saveError: false, saveMessage: '',
@@ -1225,8 +1262,12 @@
         el('dictation-jump-index').value = '1'; el('dictation-jump-index').dataset.runIndex = '0';
         prepareAudio(snapshot);
         message(); showView('player'); renderPlayer();
+        if (run.flashcards) {
+            el('dictation-player-title').focus();
+            playCurrent();
+        }
     }
-    async function startPractice(saveFirst) {
+    async function startPractice({ saveFirst = false, flashcards = false } = {}) {
         if (loading || saving || directAdd.loading || directAdd.saving || !wordlist || conflict || !active || !current(capture(true))) return;
         const ctx = capture(true), startingView = viewSequence;
         let words;
@@ -1244,26 +1285,35 @@
         const source = { book_id: bookId, lesson_id: lesson.id, title: lesson.title, number: lesson.number };
         words = cloneWords(words).map((word) => ({ ...word, sources: cloneSources([source]) }));
         if (!words.length) { message('先录入至少一个词语，再开始默写。', true); return; }
-        makeRun(words, { ...playbackSettings(), number: lesson.number, title: lesson.title, kind: 'lesson',
+        makeRun(words, { ...playbackSettings(), flashcards, number: lesson.number, title: lesson.title, kind: 'lesson',
             book_id: source.book_id, lesson_id: source.lesson_id });
     }
-    function start() { return startPractice(true); }
+    function start() { return startPractice({ saveFirst: true }); }
     function playCurrent() {
         if (!run || run.completed || speaking || run.answerBusy || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
+        if (run.flashcards) message();
         clearAnswer(); run.visited.add(run.index);
         speakWords(run.words[run.index], run.repetitions, 'player');
     }
     function next() {
-        if (!run || run.completed || speaking || run.answerBusy || !(run.read || run.answerViewed.has(run.index)) || !active || !current(capture())) return;
+        if (!run || run.completed || speaking || run.answerBusy || !canContinue()
+                || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
+        if (run.flashcards && !run.flashcardRevealed) {
+            run.flashcardRevealed = true;
+            run.answerViewed.add(run.index);
+            renderPlayer();
+            return;
+        }
         if (run.index === run.words.length - 1) { finish(false); return; }
         clearAnswer();
-        run.index += 1; run.read = false; run.status = '正在准备下一词…';
+        run.index += 1; run.read = false; run.flashcardRevealed = false; run.status = '正在准备下一词…';
         renderPlayer(); playCurrent();
     }
     function finish(early) {
         if (!run || run.answerBusy || !current(capture())) return;
         stopSpeech(); run.completed = true; run.early = !!early;
         renderFinish(); message(); showView('finish');
+        if (run.flashcards) el('dictation-finish-title').focus();
     }
     function selectedReviewWords() {
         return run ? run.words.filter((_, index) => run.checked.has(index) && run.heard.has(index)) : [];
@@ -1295,8 +1345,19 @@
     }
     function renderFinish() {
         if (!run) return;
-        el('dictation-finish-label').textContent = `${run.title}${run.kind === 'mistakes' ? ` · ${run.lessonCount} 篇课文` : ''} · 已完整听读 ${run.heard.size} / ${run.words.length} 个词语${run.early ? '，本轮已提前结束' : ''}${run.heard.size < run.words.length ? '；未练或未听完的词仅供对照，不能标错' : ''}。`;
         const list = el('dictation-review-list'); list.replaceChildren();
+        const { flashcards } = run;
+        el('dictation-finish').dataset.practice = flashcards ? 'flashcards' : 'dictation';
+        el('dictation-finish-title').textContent = flashcards ? (run.early ? '闪卡复习已结束' : '闪卡复习完成') : '本轮对照';
+        for (const id of ['finish-eyebrow', 'finish-instruction', 'review-list', 'finish-mistakes', 'retry-selected']) {
+            el(`dictation-${id}`).hidden = flashcards;
+        }
+        if (flashcards) {
+            el('dictation-finish-label').textContent = `${run.title} · 已复习 ${run.answerViewed.size} / ${run.words.length} 个词语`;
+            renderFinishControls();
+            return;
+        }
+        el('dictation-finish-label').textContent = `${run.title}${run.kind === 'mistakes' ? ` · ${run.lessonCount} 篇课文` : ''} · 已完整听读 ${run.heard.size} / ${run.words.length} 个词语${run.early ? '，本轮已提前结束' : ''}${run.heard.size < run.words.length ? '；未练或未听完的词仅供对照，不能标错' : ''}。`;
         for (const [index, word] of run.words.entries()) {
             const label = node('label', '', 'dictation-review-word');
             const checkbox = node('input'); checkbox.type = 'checkbox'; checkbox.value = String(index);
@@ -1350,7 +1411,7 @@
         if (!run?.completed || run.mistakeSaveBusy || !active || !current(capture())) return;
         const words = all ? run.words : selectedReviewWords();
         if (!words.length) return;
-        makeRun(words, { number: run.number, title: run.title, repetitions: run.repetitions, shuffled: run.shuffled, voiceURI: run.voiceURI,
+        makeRun(words, { flashcards: run.flashcards, number: run.number, title: run.title, repetitions: run.repetitions, shuffled: run.shuffled, voiceURI: run.voiceURI,
             voiceSnapshot: run.voiceSnapshot, kind: run.kind, book_id: run.book_id, lesson_id: run.lesson_id, lessonCount: run.lessonCount, savedMistakes: run.savedMistakes });
     }
     function backHome() { stopSpeech(); showView('home'); renderControls(); }
@@ -1443,7 +1504,8 @@
     });
     el('dictation-save').addEventListener('click', save);
     el('dictation-start').addEventListener('click', start);
-    el('dictation-start-selected').addEventListener('click', () => startPractice(false));
+    el('dictation-start-selected').addEventListener('click', () => startPractice());
+    el('dictation-start-flashcards').addEventListener('click', () => startPractice({ flashcards: true }));
     for (const [id, selected] of [['dictation-select-all', true], ['dictation-clear-selection', false]]) {
         el(id).addEventListener('click', () => {
             if (!active || loading || saving || mistakeDeleting || directAdd.loading || directAdd.saving || conflict || !wordlist || !current(capture(true))) return;
@@ -1476,8 +1538,13 @@
     el('dictation-resume').addEventListener('click', () => {
         if (!run || !current(capture())) return;
         message();
-        if (run.completed) { renderFinish(); showView('finish'); }
-        else { showView('player'); renderPlayer(); }
+        if (run.completed) {
+            renderFinish(); showView('finish');
+            if (run.flashcards) el('dictation-finish-title').focus();
+        } else {
+            showView('player'); renderPlayer();
+            if (run.flashcards) el('dictation-player-title').focus();
+        }
     });
     el('dictation-end-run').addEventListener('click', () => finish(true));
     el('dictation-retry-selected').addEventListener('click', () => retry(false));
@@ -1500,7 +1567,7 @@
         if (event.repeat || run.answerBusy) return;
         if (run.answerVisible) { hideAnswer(); return; }
         if (speaking) return;
-        if (run.read) next(); else playCurrent();
+        if (run.read || run.flashcardRevealed) next(); else playCurrent();
     }, true);
     document.addEventListener('keyup', (event) => {
         if (!(event.code === 'Space' || event.key === ' ' || event.key === 'Spacebar') || !suppressSpaceUp) return;

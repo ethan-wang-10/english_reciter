@@ -120,7 +120,11 @@
 .dictation-player-card { padding: 18px 22px; border: 2px solid var(--line); border-radius: 20px; text-align: center; background: linear-gradient(180deg, var(--accent-pale) 0%, white 70%); }
 .dictation-position { color: var(--muted); font-size: 13px; font-weight: 800; }
 .dictation-sound-mark { display: grid; place-items: center; width: 50px; height: 50px; margin: 10px auto 12px; border: 2px solid var(--accent-line); border-radius: 16px; background: white; box-shadow: 0 3px 0 var(--accent-line); color: var(--accent); font-size: 27px; font-weight: 800; }
-.dictation-player-card:has(> .dictation-answer:not([hidden])) > .dictation-sound-mark { display: none; }
+.dictation-player-card:has(> .dictation-answer:not([hidden])) .dictation-sound-mark,
+.dictation-player-face:has(> .dictation-flashcard-word:not([hidden])) > .dictation-sound-mark { display: none; }
+.dictation-player[data-practice="flashcards"] .dictation-player-face { display: grid; align-content: center; min-height: 6.75rem; padding: 8px 0; }
+.dictation-player[data-practice="flashcards"] .dictation-sound-mark { width: 48px; height: 48px; margin: 0 auto 10px; font-size: 24px; }
+.dictation-flashcard-word { min-width: 0; max-width: 44rem; margin: 0 auto; color: var(--ink); font-size: 2rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
 .dictation-player-card h3 { font-size: 18px; font-weight: 800; line-height: 1.5; }
 .dictation-player-card > p:not(.dictation-position) { margin-top: 10px; color: var(--muted); font-size: 13px; }
 .dictation-player-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 16px auto; }
@@ -138,6 +142,7 @@
 .dictation-key-hint kbd { font: inherit; background: white; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 10px; padding: 3px 10px; color: var(--ink); margin-right: 5px; }
 .dictation-finish h2 { font-size: 26px; font-weight: 800; }
 .dictation-finish > p { font-size: 13px; color: var(--muted); margin-top: 11px; line-height: 1.9; }
+.dictation-finish[data-practice="flashcards"] .dictation-finish-actions { margin-top: 20px; }
 .dictation-review-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 27px 0; }
 .dictation-review-word { display: flex; align-items: center; gap: 11px; border: 2px solid var(--line); border-radius: 17px; padding: 15px; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; cursor: pointer; }
 .dictation-review-word:has(input:checked) { background: var(--accent-pale); border-color: var(--accent-line); }

@@ -663,6 +663,52 @@ test('start hides the answers and waits for the first play or Space, which never
     assert.equal(ui.state.spoken[0].voice.lang, 'zh-CN');
 });
 
+test('Chinese flashcards read the selected draft words, then reveal and advance on separate actions', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    const field = (name) => ui.field(`dictation-${name}`);
+    assert.ok(field('lesson-title').parentElement.contains(field('start-flashcards')));
+    await ui.type('dictation-words', '潮水｜潮水的潮\n繁星\n观潮');
+    const deselected = practiceCheckbox(ui, '繁星'); deselected.checked = false; await deselected.fire('change');
+    await ui.type('dictation-repetitions', '1', 'change');
+    await field('start-flashcards').fire('click');
+    assert.equal(field('player-title').textContent, '闪卡复习');
+    assert.equal(field('answer-show').hidden, true);
+    assert.equal(field('next').disabled, true);
+    assert.deepEqual(ui.state.spoken.map((word) => word.text), ['潮水的潮']);
+    await ui.nativeSpace(field('next'));
+    assert.equal(field('flashcard-word').textContent, '');
+    await ui.finishSpeech();
+    assert.equal(field('progress').value, 0);
+    await ui.nativeSpace(field('next'));
+    assert.equal(field('flashcard-word').textContent, '潮水');
+    assert.equal(field('flashcard-word').hidden, false);
+    assert.equal(field('progress').value, 1);
+    await ui.nativeSpace(field('next'), { repeat: true });
+    assert.equal(ui.state.spoken.length, 1);
+    await field('player-exit').fire('click');
+    assert.equal(field('resume').textContent, '继续闪卡复习');
+    assert.equal(field('flashcard-word').textContent, '');
+    await field('resume').fire('click');
+    assert.equal(field('flashcard-word').textContent, '潮水');
+    await field('next').fire('click');
+    assert.equal(field('flashcard-word').textContent, '');
+    assert.deepEqual(ui.state.spoken.map((word) => word.text), ['潮水的潮', '观潮']);
+    await ui.finishSpeech();
+    await field('next').fire('click');
+    assert.equal(field('flashcard-word').textContent, '观潮');
+    assert.equal(field('finish').hidden, true);
+    await ui.nativeSpace(field('next'));
+    assert.equal(field('finish-title').textContent, '闪卡复习完成');
+    assert.match(field('finish-label').textContent, /已复习 2 \/ 2 个词语/);
+    assert.equal(field('finish-mistakes').hidden, true);
+    assert.equal(ui.state.calls.some((call) => call.method === 'PUT' || call.method === 'POST' && call.url === prefix + '/mistakes'), false);
+    await field('finish-back').fire('click');
+    assert.match(field('words').value, /潮水的潮/);
+    await field('start-selected').fire('click');
+    assert.equal(field('answer-show').hidden, false);
+    assert.equal(ui.state.spoken.length, 2, 'Paper dictation still waits for the first play');
+});
+
 test('two repetitions have a pause and wait for manual Next after the second reading', async () => {
     const ui = dictationUI();
     await ui.openLesson(); await ui.start();

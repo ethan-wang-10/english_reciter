@@ -6,9 +6,9 @@
       "url": "/static/assets/brand/logo-mark.39d2e72c73f29bc0.svg"
     },
     "/static/css/english-dictation.css": {
-      "bytes": 37143,
-      "sha256": "8b8ec94a7bc03075875ef7956a6f7c0b8dceb1671d4a75cafdde49d9948f7cf0",
-      "url": "/static/assets/css/english-dictation.8b8ec94a7bc03075.css"
+      "bytes": 38656,
+      "sha256": "379dc2b75c0e8dbe493616cc3c963cf8e1892c050c8ebc18b42a0a0647d7f0cc",
+      "url": "/static/assets/css/english-dictation.379dc2b75c0e8dbe.css"
     },
     "/static/css/exam-preparation.css": {
       "bytes": 12558,
@@ -21,9 +21,9 @@
       "url": "/static/assets/css/style.88c3a77c3dfa7958.css"
     },
     "/static/css/subject-dictation.css": {
-      "bytes": 25276,
-      "sha256": "febfa0564adcda26d8a75c98972ca9da607ba7cdf0fe55adfcab7b97efa0d003",
-      "url": "/static/assets/css/subject-dictation.febfa0564adcda26.css"
+      "bytes": 25923,
+      "sha256": "c61273d8faa305cc1ec9f99ebaf5113c225a0e3a1d86af5d3f16170cca8d827c",
+      "url": "/static/assets/css/subject-dictation.c61273d8faa305cc.css"
     },
     "/static/css/subject-moyu.css": {
       "bytes": 8490,
@@ -71,9 +71,9 @@
       "url": "/static/assets/js/english-dictation-host.10c6b22669f3fff1.js"
     },
     "/static/js/english-dictation.js": {
-      "bytes": 114855,
-      "sha256": "4df2e4d003cec3c53163fa7baafcf5f1f26c09f0f2968a01d9ef254bc06317be",
-      "url": "/static/assets/js/english-dictation.4df2e4d003cec3c5.js"
+      "bytes": 118728,
+      "sha256": "5040d453b8eec751a1487a7b9a8393d5c4171c6bcf2e0f649e5994bed08a70c0",
+      "url": "/static/assets/js/english-dictation.5040d453b8eec751.js"
     },
     "/static/js/exam-preparation.js": {
       "bytes": 56082,
@@ -86,9 +86,9 @@
       "url": "/static/assets/js/performance.cabc7fdc8aff1192.js"
     },
     "/static/js/subject-dictation.js": {
-      "bytes": 105254,
-      "sha256": "0153166bc1da596968e3df678265ab6cc038eb18d5536c596314176569093ccd",
-      "url": "/static/assets/js/subject-dictation.0153166bc1da5969.js"
+      "bytes": 108944,
+      "sha256": "31803e69a45daddfb7a75c2fe3ed316b0d7176c604eea8420d8d0d1852dea13e",
+      "url": "/static/assets/js/subject-dictation.31803e69a45daddf.js"
     },
     "/static/js/subject-moyu.js": {
       "bytes": 19737,

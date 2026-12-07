@@ -122,12 +122,17 @@
 #english-dictation-section .english-dictation-draft-copy { width: 100%; min-height: 120px; margin-top: 10px; }
 #english-dictation-section .english-dictation-player, #english-dictation-section .english-dictation-finish { background: white; border: 2px solid var(--line); border-radius: 26px; padding: 28px; box-shadow: var(--shadow); }
 #english-dictation-section .english-dictation-player-heading h2 { font-size: 23px; font-weight: 800; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-player-heading .english-dictation-eyebrow { display: none; }
 #english-dictation-section .english-dictation-player > progress { width: 100%; height: 15px; accent-color: var(--accent); margin: 25px 0 22px; border-radius: 999px; border: 0; overflow: hidden; background: #eef1f4; }
 #english-dictation-section .english-dictation-player > progress::-webkit-progress-bar { background: #eef1f4; border-radius: 999px; }
 #english-dictation-section .english-dictation-player > progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
 #english-dictation-section .english-dictation-player-card { padding: 34px; border: 2px solid var(--line); border-radius: 24px; text-align: center; background: linear-gradient(180deg, var(--accent-pale) 0%, white 70%); }
 #english-dictation-section .english-dictation-position { color: var(--muted); font-size: 15px; font-weight: 800; }
 #english-dictation-section .english-dictation-sound-mark { display: grid; place-items: center; width: 100px; height: 100px; margin: 25px auto; border: 2px solid var(--accent-line); border-radius: 30px; background: white; box-shadow: 0 6px 0 var(--accent-line); color: var(--accent); font-size: 47px; font-weight: 800; }
+#english-dictation-section .english-dictation-player-face:has(> .english-dictation-flashcard-word:not([hidden])) > .english-dictation-sound-mark { display: none; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-player-face { display: grid; align-content: center; min-height: 7.5rem; padding: 8px 0; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-sound-mark { width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 16px; font-size: 24px; }
+#english-dictation-section .english-dictation-flashcard-word { min-width: 0; max-width: 44rem; margin: 0 auto; color: var(--ink); font-size: 2rem; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
 #english-dictation-section .english-dictation-player-card h3 { font-size: 24px; font-weight: 800; line-height: 1.6; }
 #english-dictation-section .english-dictation-player-card > p:not(.english-dictation-position) { margin-top: 10px; color: var(--muted); font-size: 13px; }
 #english-dictation-section .english-dictation-player-actions { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin: 28px auto 26px; }
@@ -140,6 +145,9 @@
 #english-dictation-section .english-dictation-jump > label { font-size: 12px; font-weight: 800; }
 #english-dictation-section .english-dictation-jump input { width: 84px; padding: 9px 11px; background: white; }
 #english-dictation-section .english-dictation-jump .english-dictation-note { margin: 0; flex: 1; min-width: 190px; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-jump { gap: 8px; margin-top: 12px; padding: 8px 10px; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-jump input { width: 64px; padding: 7px 9px; }
+#english-dictation-section .english-dictation-player[data-practice="flashcards"] .english-dictation-jump .english-dictation-note { display: none; }
 #english-dictation-section .english-dictation-answer { margin: 18px auto 5px; max-width: 680px; padding: 22px; border: 2px solid #f7e6a2; border-radius: 22px; background: #fff8e0; }
 #english-dictation-section .english-dictation-answer h4 { margin: 0 0 12px; color: #987620; font-size: 13px; }
 #english-dictation-section .english-dictation-answer-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 23px; font-weight: 800; line-height: 1.8; color: var(--ink); }
@@ -147,6 +155,7 @@
 #english-dictation-section .english-dictation-answer-actions { display: flex; justify-content: center; gap: 13px; flex-wrap: wrap; margin-top: 17px; }
 #english-dictation-section .english-dictation-finish h2 { font-size: 26px; font-weight: 800; }
 #english-dictation-section .english-dictation-finish > p { font-size: 13px; color: var(--muted); margin-top: 11px; line-height: 1.9; }
+#english-dictation-section .english-dictation-finish[data-practice="flashcards"] .english-dictation-finish-actions { margin-top: 20px; }
 #english-dictation-section .english-dictation-review-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 27px 0; }
 #english-dictation-section .english-dictation-review-word { display: flex; align-items: center; gap: 11px; border: 2px solid var(--line); border-radius: 17px; padding: 15px; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; cursor: pointer; }
 #english-dictation-section .english-dictation-review-word:has(input:checked) { background: var(--accent-pale); border-color: var(--accent-line); }

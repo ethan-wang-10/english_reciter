@@ -1424,6 +1424,62 @@ async function jumpEnglish(ui, index) {
     await ui.field('english-dictation-jump-go').fire('click');
 }
 
+test('English flashcards keep words and sentences hidden until a distinct reveal after reading', async () => {
+    const sentence = 'Where is my schoolbag?';
+    const ui = englishDictationUI({ words: ['apple', 'skip me', sentence] }); await ui.api.open();
+    const field = (name) => ui.field(`english-dictation-${name}`);
+    assert.ok(field('lesson-title').parentElement.contains(field('start-flashcards')));
+    await chooseDictationEntries(ui, ['apple', sentence]);
+    await field('start-flashcards').fire('click');
+    assert.deepEqual(ui.state.audioRequests.at(-1).body, { text: 'apple' });
+    await ui.finishAudio();
+    await ui.space();
+    assert.equal(field('next').disabled, true, 'The word must finish both repetitions first');
+    assert.equal(field('flashcard-word').textContent, '');
+    await ui.tick(700); await ui.finishAudio();
+    await field('next').fire('click');
+    assert.equal(field('flashcard-word').textContent, 'apple');
+    assert.doesNotMatch(ui.visibleText(), /Where is my schoolbag/);
+    await ui.nativeSpace(field('next'));
+    assert.equal(field('flashcard-word').hidden, true);
+    assert.deepEqual(ui.state.audioRequests.at(-1).body, { text: sentence });
+    await ui.finishItem();
+    await ui.space();
+    assert.equal(field('flashcard-word').textContent, sentence);
+    assert.equal(field('flashcard-word').getAttribute('lang'), 'en');
+    assert.equal(field('finish').hidden, true);
+    await field('next').fire('click');
+    assert.match(field('finish-label').textContent, /已复习 2 \/ 2 条/);
+    assert.equal(field('finish-instruction').hidden, true);
+    assert.equal(ui.state.calls.some((call) => call.method === 'PUT' || call.method === 'POST' && call.url === prefix + '/mistakes'), false);
+    await field('retry-all').fire('click');
+    assert.equal(field('player-title').textContent, '英语闪卡复习');
+    assert.equal(field('progress').value, 0);
+    assert.equal(field('flashcard-word').textContent, '');
+    assert.deepEqual(ui.state.audioRequests.at(-1).body, { text: 'apple' });
+});
+
+test('jumping back to a revealed English flashcard requires a fresh play and reveal', async () => {
+    const ui = englishDictationUI(); await ui.api.open();
+    const field = (name) => ui.field(`english-dictation-${name}`);
+    await ui.type('english-dictation-repetitions', '1', 'change');
+    await field('start-flashcards').fire('click');
+    await ui.finishItem(); await ui.space();
+    assert.equal(field('flashcard-word').textContent, 'apple');
+    await jumpEnglish(ui, 1);
+    assert.equal(field('flashcard-word').textContent, '');
+    assert.equal(field('next').disabled, true);
+    await ui.space();
+    assert.deepEqual(ui.state.audioRequests.at(-1).body, { text: 'apple' });
+    await ui.finishItem(); await ui.space();
+    assert.equal(field('flashcard-word').textContent, 'apple');
+    assert.equal(field('progress').value, 1, 'Reviewing the same card does not double-count it');
+    await field('player-exit').fire('click');
+    await field('end-run').fire('click');
+    assert.equal(field('finish-title').textContent, '闪卡复习已结束');
+    assert.match(field('finish-label').textContent, /已复习 1 \/ 2 条/);
+});
+
 test('English current-answer reveal pauses speech, shows only this item and requires an explicit notebook action', async () => {
     const ui = englishDictationUI({ words: ['apple', 'The second secret sentence.'] });
     await ui.api.open(); await ui.start();
