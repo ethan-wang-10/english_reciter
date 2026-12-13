@@ -1274,6 +1274,7 @@ test('direct English dictation freezes only selected draft entries without savin
     await ui.type('english-dictation-repetitions', '1', 'change');
     await ui.field('english-dictation-start-selected').fire('click');
     assert.equal(ui.field('english-dictation-player').hidden, false);
+    assert.equal(ui.state.focused?.id, 'english-dictation-player-title');
     assert.equal(ui.field('english-dictation-position').textContent, '第 1 条 / 共 1 条');
     assert.equal(ui.state.calls.filter((call) => call.method === 'PUT').length, 0);
     assert.deepEqual(ui.state.wordlists.get('default-list').words.map((word) => word.text), ['old word', 'already learned']);
@@ -1437,8 +1438,10 @@ test('English flashcards keep words and sentences hidden until a distinct reveal
     assert.equal(field('next').disabled, true, 'The word must finish both repetitions first');
     assert.equal(field('flashcard-word').textContent, '');
     await ui.tick(700); await ui.finishAudio();
+    assert.equal(field('next').textContent, '显示原文');
     await field('next').fire('click');
     assert.equal(field('flashcard-word').textContent, 'apple');
+    assert.equal(field('next').textContent, '下一张');
     assert.doesNotMatch(ui.visibleText(), /Where is my schoolbag/);
     await ui.nativeSpace(field('next'));
     assert.equal(field('flashcard-word').hidden, true);
@@ -1446,6 +1449,7 @@ test('English flashcards keep words and sentences hidden until a distinct reveal
     await ui.finishItem();
     await ui.space();
     assert.equal(field('flashcard-word').textContent, sentence);
+    assert.equal(field('next').textContent, '完成复习');
     assert.equal(field('flashcard-word').getAttribute('lang'), 'en');
     assert.equal(field('finish').hidden, true);
     await field('next').fire('click');
@@ -1622,6 +1626,7 @@ test('a typed jump target survives audio status updates after focus moves to the
     await ui.finishAudio(); await ui.tick(700); await ui.finishAudio();
     assert.equal(ui.field('english-dictation-jump-index').value, '3');
     await ui.field('english-dictation-jump-go').fire('click');
+    assert.equal(ui.state.focused?.id, 'english-dictation-player-title');
     assert.match(ui.field('english-dictation-position').textContent, /第 3 条/);
     assert.equal(ui.state.audioRequests.length, 1, 'Jumping never autoplays the target');
     await ui.field('english-dictation-player-exit').fire('click'); await ui.start();
