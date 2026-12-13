@@ -178,7 +178,7 @@ def test_course_one_covers_all_source_slides_with_correct_worked_quantities(subj
     state = subject_app
     state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
     with state.app.app_context():
-        metadata, = _catalog()
+        metadata = next(row for row in _catalog() if row['id'] == 'moyu-math-course-1')
         course = _course(metadata)
     assert course['id'] == 'moyu-math-course-1' and course['number'] == 1
     assert course['source']['slide_count'] == 36 and len(course['lessons']) == 8
@@ -212,3 +212,109 @@ def test_course_one_covers_all_source_slides_with_correct_worked_quantities(subj
     response = state.client.get(PREFIX, headers=login(state))
     assert response.status_code == 200
     assert response.get_json()['items'][0]['lesson_count'] == 8
+
+
+@pytest.mark.parametrize('username', ['alice', 'alice_parent'])
+def test_published_courses_are_readable_together_without_creating_learning_data(subject_app, username):
+    state = subject_app
+    state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
+    headers = login(state, username)
+    response = state.client.get(PREFIX, headers=headers)
+    assert response.status_code == 200
+    catalog = response.get_json()
+    published = {item['id']: item for item in catalog['items']}
+    assert catalog['count'] == len(published) == 2
+    assert published['moyu-math-course-1']['number'] == 1
+    assert published['moyu-math-course-1']['source_slide_count'] == 36
+    assert published['moyu-math-course-2']['number'] == 2
+    assert published['moyu-math-course-2']['source_slide_count'] == 19
+    for identifier, metadata in published.items():
+        response = state.client.get(PREFIX + '/' + identifier, headers=headers)
+        assert response.status_code == 200
+        assert 'no-store' in response.headers['Cache-Control']
+        course = response.get_json()['course']
+        original = json.loads((ROOT / 'subject_content/math/moyu/courses' / (identifier + '.json')).read_text())
+        assert course['lessons'] == original['lessons']
+        assert course['source'] == original['source']
+        assert len(course['lessons']) == metadata['lesson_count'] == 8
+    assert not (state.data_dir / 'alice').exists()
+    assert not (state.data_dir / 'alice_parent').exists()
+    assert state.client.get('/api/subjects/math/records', headers=headers).get_json()['items'] == []
+
+
+def test_course_two_enumerates_every_case_and_keeps_only_cases_satisfying_all_conditions(subject_app):
+    state = subject_app
+    state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
+    with state.app.app_context():
+        metadata = next(row for row in _catalog() if row['id'] == 'moyu-math-course-2')
+        course = _course(metadata)
+    assert course['number'] == 2
+    assert course['source']['slide_count'] == 19
+    assert len(course['lessons']) == 8
+    assert {page for lesson in course['lessons'] for page in lesson['source_slides']} == set(range(1, 20))
+    questions = {q['id']: q for lesson in course['lessons'] for q in lesson['questions']}
+    assert len(questions) == 7
+    answers = {identifier: {field['id']: field['answer'] for field in question['fields']}
+               for identifier, question in questions.items()}
+    assert {key: int(value) for key, value in answers['walking-distance'].items()} == {'approach': 10 - 3, 'away': 10 + 3}
+    segment_lengths = {abs(0 - coordinate) for coordinate in range(-3, 12) if abs(8 - coordinate) == 3}
+    assert segment_lengths == {5, 11}
+    assert {int(value) for value in answers['segment-length'].values()} == segment_lengths
+    dividends = {number for number in range(0, 25) if number // 5 == 3}
+    assert dividends == {15, 16, 17, 18, 19}
+    assert {int(value) for value in answers['dividend-remainders'].values()} == dividends
+    for remainder in range(5):
+        assert int(answers['dividend-remainders']['r' + str(remainder)]) == 5 * 3 + remainder
+    strictly_nonzero = {number for number in dividends if number % 5 != 0}
+    assert strictly_nonzero == {16, 17, 18, 19}
+    assert {key: int(value) for key, value in answers['nonzero-remainders'].items()} == {
+        'minimum': min(strictly_nonzero), 'maximum': max(strictly_nonzero), 'count': len(strictly_nonzero)}
+
+    # Enumerate all possible nonnegative whole-match records independently.
+    possible_records = {(wins, draws, losses)
+                        for wins in range(5) for draws in range(5) for losses in range(5)
+                        if wins + draws + losses == 4 and 3 * wins + draws == 6}
+    assert possible_records == {(1, 3, 0), (2, 0, 2)}
+    football = {key: int(value) for key, value in answers['football-wins'].items()}
+    assert {(football['win1'], football['draw1'], football['loss1']),
+            (football['win2'], football['draw2'], football['loss2'])} == possible_records
+    assert football['win1'] < football['win2']
+    crosscheck = {key: int(value) for key, value in answers['football-crosscheck'].items()}
+    assert {(crosscheck['valid_draw0'], 0, 4 - crosscheck['valid_draw0']),
+            (crosscheck['valid_draw3'], 3, 1 - crosscheck['valid_draw3'])} == possible_records
+
+    # Evaluate each person's exact statement under every proposed culprit.
+    truth_counts = {culprit: sum([culprit == '乙', culprit != '乙', culprit != '丙'])
+                    for culprit in ('甲', '乙', '丙')}
+    assert truth_counts == {'甲': 2, '乙': 2, '丙': 1}
+    allowed_culprits = [culprit for culprit, true_count in truth_counts.items() if true_count == 1]
+    assert allowed_culprits == [answers['vase-truth']['culprit']] == ['丙']
+    assert answers['vase-truth']['truth_teller'] == '乙'
+    culprit = allowed_culprits[0]
+    statements = [culprit == '乙', culprit != '乙', culprit != '丙']
+    assert [speaker for speaker, true in zip(('甲', '乙', '丙'), statements) if true] == ['乙']
+
+
+@pytest.mark.parametrize('reveal', [True, False])
+def test_course_classification_table_preserves_explicit_reveal_setting(subject_app, reveal):
+    state = subject_app
+    course = sample_course()
+    course['lessons'][0]['blocks'][4]['reveal'] = reveal
+    install_course(state, course)
+    response = state.client.get(PREFIX + '/course-1', headers=login(state))
+    assert response.status_code == 200
+    block = response.get_json()['course']['lessons'][0]['blocks'][4]
+    assert block['type'] == 'table'
+    assert block['reveal'] is reveal
+    assert block['rows'] == [['184', '185']]
+
+
+@pytest.mark.parametrize('reveal', [1, 'true', None, []])
+def test_course_reveal_setting_requires_an_actual_boolean(subject_app, reveal):
+    state = subject_app
+    course = sample_course()
+    course['lessons'][0]['blocks'][4]['reveal'] = reveal
+    install_course(state, course)
+    response = state.client.get(PREFIX + '/course-1', headers=login(state))
+    assert response.status_code == 503
+    assert set(response.get_json()) == {'error'}

@@ -99,6 +99,10 @@ def _block(raw):
     result = {'type': kind}
     if row.get('title') is not None:
         result['title'] = _text(row['title'], 200)
+    if 'reveal' in row:
+        if type(row['reveal']) is not bool:
+            raise MoyuContentError('Invalid course reveal flag')
+        result['reveal'] = row['reveal']
     if kind in ('text', 'callout', 'equation'):
         result['text'] = _text(row.get('text'))
     elif kind == 'bullets':

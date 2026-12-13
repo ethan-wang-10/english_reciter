@@ -818,23 +818,25 @@ test('math does not expose the Chinese dictation workspace', async () => {
 });
 
 const moyuSource = fs.readFileSync(path.join(__dirname, 'static/js/subject-moyu.js'), 'utf8');
-const moyuLesson = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/moyu/courses/moyu-math-course-1.json'), 'utf8'));
+const moyuCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/moyu/catalog.json'), 'utf8'));
+const moyuCourses = moyuCatalog.courses.map((metadata) => JSON.parse(fs.readFileSync(path.join(__dirname, `subject_content/math/moyu/courses/${metadata.id}.json`), 'utf8')));
+const moyuLesson = moyuCourses.find((item) => item.id === 'moyu-math-course-1');
 const moyuCopy = (value) => JSON.parse(JSON.stringify(value));
 
 function moyuUI({ subject = 'math', parent = false } = {}) {
     const ui = subjectUI({ subject });
     ui.state.account.is_parent = parent;
     ui.state.account.child_username = parent ? 'child' : '';
-    const item = {
-        id: moyuLesson.id, number: moyuLesson.number, title: moyuLesson.title, description: moyuLesson.description,
-        lesson_count: moyuLesson.lessons.length, source_slide_count: moyuLesson.source.slide_count, duration_minutes: 45, tags: ['画图', '找不变量'],
-    };
-    ui.state.routes['/api/subjects/math/moyu/courses'] = () => ui.state.moyuListReply?.() || { data: { items: [item], count: 1 } };
-    ui.state.routes[`/api/subjects/math/moyu/courses/${item.id}`] = () => ui.state.moyuCourseReply?.() || { data: { course: moyuCopy(moyuLesson) } };
+    const items = moyuCatalog.courses.map((metadata) => {
+        const content = moyuCourses.find((item) => item.id === metadata.id);
+        ui.state.routes[`/api/subjects/math/moyu/courses/${metadata.id}`] = () => ui.state.moyuCourseReply?.() || { data: { course: moyuCopy(content) } };
+        return { ...metadata, lesson_count: content.lessons.length, source_slide_count: content.source.slide_count };
+    });
+    ui.state.routes['/api/subjects/math/moyu/courses'] = () => ui.state.moyuListReply?.() || { data: { items, count: items.length } };
     vm.runInContext(moyuSource, ui.context);
     ui.moyu = ui.context.window.subjectMoyu;
     ui.openMoyu = async () => { await ui.field('moyu-tab').fire('click'); await ui.flush(); };
-    ui.openCourse = async () => { await ui.field('moyu-course-list').querySelector('button').fire('click'); await ui.flush(); };
+    ui.openCourse = async (index = 0) => { await ui.field('moyu-course-list').children[index].querySelector('button').fire('click'); await ui.flush(); };
     ui.lesson = async (index) => { await ui.field('moyu-lesson-list').children[index].fire('click'); };
     return ui;
 }
@@ -845,7 +847,7 @@ test('moyu teaching is a mathematics-only tab with a dedicated course list and n
     await ui.openMoyu();
     assert.equal(ui.field('moyu-panel').hidden, false);
     assert.equal(ui.field('papers-panel').hidden, true);
-    assert.equal(ui.field('moyu-course-list').children.length, 1);
+    assert.equal(ui.field('moyu-course-list').children.length, moyuCourses.length);
     assert.match(ui.field('moyu-course-list').textContent, /课程1/);
     assert.match(ui.field('moyu-course-list').textContent, /8 个小节/);
     assert.ok(ui.state.calls.some((call) => call.url === '/api/subjects/math/moyu/courses'));
@@ -921,7 +923,7 @@ test('course load failure can retry, and leaving the tab ignores a late course r
     await ui.openMoyu(); assert.equal(ui.field('moyu-retry').hidden, false);
     assert.match(ui.field('moyu-message').textContent, /暂不可用/);
     ui.state.moyuListReply = null; await ui.field('moyu-retry').fire('click'); await ui.flush();
-    assert.equal(ui.field('moyu-course-list').children.length, 1);
+    assert.equal(ui.field('moyu-course-list').children.length, moyuCourses.length);
     const late = deferred(); ui.state.moyuCourseReply = () => late.promise;
     const request = ui.openCourse(); await settle();
     await ui.field('knowledge-tab').fire('click');
@@ -957,4 +959,105 @@ test('parents may read and try the course without writing student learning data'
     await form.fire('submit');
     assert.match(ui.field('moyu-lesson-content').querySelector('.moyu-answer-feedback').textContent, /都答对/);
     assert.equal(ui.state.calls.some((call) => call.url.includes('/moyu/') && call.method !== 'GET'), false);
+});
+
+
+test('both published Moyu courses render every chapter and keep reference solutions closed until requested', async () => {
+    assert.equal(moyuCourses.length, 2);
+    const ui = moyuUI(); await ui.login(); await ui.openMoyu();
+    assert.match(ui.field('moyu-course-list').textContent, /课程2/);
+    assert.match(ui.field('moyu-course-list').textContent, /19 页课件/);
+    for (let courseIndex = 0; courseIndex < moyuCourses.length; courseIndex += 1) {
+        const content = moyuCourses[courseIndex];
+        await ui.openCourse(courseIndex);
+        assert.equal(ui.field('moyu-course-title').textContent, content.title);
+        assert.match(ui.field('moyu-course-number').textContent, new RegExp(`课程${content.number}`));
+        for (let chapter = 0; chapter < content.lessons.length; chapter += 1) {
+            await ui.lesson(chapter);
+            const lesson = content.lessons[chapter];
+            assert.equal(ui.field('moyu-lesson-title').textContent, lesson.title);
+            assert.match(ui.field('moyu-lesson-source').textContent, new RegExp(lesson.source_slides[0]));
+            assert.ok(ui.field('moyu-lesson-content').textContent.includes(lesson.intro));
+            assert.equal(ui.field('moyu-lesson-content').querySelectorAll('.moyu-question').length, lesson.questions.length);
+            assert.ok(ui.field('moyu-lesson-content').querySelectorAll('details').every((detail) => detail.open === false));
+        }
+        await ui.field('moyu-next').fire('click');
+        assert.equal(ui.field('moyu-home').hidden, false);
+        assert.equal(ui.field('moyu-course-list').children.length, 2);
+    }
+    assert.equal(ui.state.calls.some((call) => call.url.includes('/moyu/') && call.method !== 'GET'), false);
+});
+
+test('course two self checks validate all cases, including zero remainders and both football records', async () => {
+    const ui = moyuUI(); await ui.login(); await ui.openMoyu(); await ui.openCourse(1);
+    const content = moyuCourses[1];
+    assert.equal(content.id, 'moyu-math-course-2');
+    let checked = 0;
+    for (let chapter = 0; chapter < content.lessons.length; chapter += 1) {
+        await ui.lesson(chapter);
+        const questions = ui.field('moyu-lesson-content').querySelectorAll('.moyu-question');
+        for (let index = 0; index < questions.length; index += 1) {
+            const question = content.lessons[chapter].questions[index];
+            const rendered = questions[index], form = rendered.querySelector('form');
+            const inputs = form.querySelectorAll('input');
+            assert.equal(inputs.length, question.fields.length);
+            inputs.forEach((input, field) => { input.value = question.fields[field].answer; });
+            await form.fire('submit');
+            assert.match(rendered.querySelector('.moyu-answer-feedback').textContent, /都答对/);
+            assert.ok(rendered.querySelectorAll('details').every((detail) => detail.open === false));
+            if (question.id === 'dividend-remainders') {
+                inputs[0].value = '0'; await form.fire('submit');
+                assert.equal(inputs[0].getAttribute('aria-invalid'), 'true');
+                assert.match(rendered.querySelector('.moyu-answer-feedback').textContent, /4 \/ 5/);
+            }
+            if (question.id === 'football-wins') {
+                const firstLoss = question.fields.findIndex((field) => field.id === 'loss1');
+                assert.notEqual(firstLoss, -1);
+                inputs[firstLoss].value = '1'; await form.fire('submit');
+                assert.equal(inputs[firstLoss].getAttribute('aria-invalid'), 'true');
+                assert.match(rendered.querySelector('.moyu-answer-feedback').textContent, /5 \/ 6/);
+            }
+            checked += 1;
+        }
+    }
+    assert.equal(checked, 7);
+    assert.equal(ui.state.calls.filter((call) => call.url.includes('/moyu/') && call.method !== 'GET').length, 0);
+});
+
+test('switching between courses retains each course draft without copying it into the other course', async () => {
+    const ui = moyuUI(); await ui.login(); await ui.openMoyu(); await ui.openCourse(0);
+    const firstInput = ui.field('moyu-lesson-content').querySelector('.moyu-question').querySelector('input');
+    firstInput.value = 'course one draft'; await firstInput.fire('input');
+    await ui.field('moyu-back').fire('click'); await ui.openCourse(1);
+    const secondInput = ui.field('moyu-lesson-content').querySelector('.moyu-question').querySelector('input');
+    assert.equal(secondInput.value, '');
+    secondInput.value = 'course two draft'; await secondInput.fire('input');
+    await ui.field('moyu-back').fire('click'); await ui.openCourse(0);
+    assert.equal(ui.field('moyu-lesson-content').querySelector('.moyu-question').querySelector('input').value, 'course one draft');
+    await ui.field('moyu-back').fire('click'); await ui.openCourse(1);
+    assert.equal(ui.field('moyu-lesson-content').querySelector('.moyu-question').querySelector('input').value, 'course two draft');
+    assert.match(ui.field('moyu-course-number').textContent, /课程2/);
+    assert.equal(ui.field('moyu-prev').disabled, true);
+});
+
+test('football and vase classification tables start folded and retain every checked case when opened', async () => {
+    const ui = moyuUI(); await ui.login(); await ui.openMoyu(); await ui.openCourse(1);
+    const content = moyuCourses[1];
+    let foldedTables = 0;
+    for (let chapter = 0; chapter < content.lessons.length; chapter += 1) {
+        const expected = content.lessons[chapter].blocks.filter((block) => block.type === 'table' && block.reveal);
+        if (!expected.length) continue;
+        await ui.lesson(chapter);
+        const tables = ui.field('moyu-lesson-content').querySelectorAll('details').filter((detail) => detail.querySelector('table'));
+        assert.equal(tables.length, expected.length);
+        tables.forEach((detail, index) => {
+            assert.equal(detail.open, false);
+            assert.equal(detail.querySelector('summary').textContent, expected[index].title);
+            detail.open = true;
+            assert.deepEqual(detail.querySelectorAll('th').map((cell) => cell.textContent), expected[index].headers);
+            assert.deepEqual(detail.querySelectorAll('td').map((cell) => cell.textContent), expected[index].rows.flat());
+            foldedTables += 1;
+        });
+    }
+    assert.equal(foldedTables, 2);
 });
