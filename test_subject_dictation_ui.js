@@ -419,6 +419,7 @@ test('Chinese selection precedes editing and the title action practices chosen d
     assert.equal(practiceCheckbox(ui, '薄').checked, true, 'New words are selected without changing existing choices');
     await ui.field('dictation-start-selected').fire('click');
     assert.equal(ui.field('dictation-player').hidden, false);
+    assert.equal(ui.state.focused?.id, 'dictation-player-title');
     assert.match(ui.field('dictation-position').textContent, /共 2 个/);
     assert.equal(ui.state.calls.some((call) => call.method === 'PUT'), false);
     assert.deepEqual(ui.state.wordlists.get('lesson-01').words.map((word) => word.text), ['潮水', '繁星']);
@@ -436,7 +437,10 @@ test('saving then starting keeps every lesson word while practicing only the sel
     assert.deepEqual(saved.body.words.map((word) => word.text), ['潮水', '繁星', '薄雾']);
     assert.deepEqual(ui.state.wordlists.get('lesson-01').words.map((word) => word.text), ['潮水', '繁星', '薄雾']);
     assert.match(ui.field('dictation-position').textContent, /共 2 个/);
-    await ui.type('dictation-jump-index', '2'); await ui.field('dictation-jump-go').fire('click');
+    await ui.type('dictation-jump-index', '2');
+    ui.field('dictation-jump-go').focus();
+    await ui.field('dictation-jump-go').fire('click');
+    assert.equal(ui.state.focused?.id, 'dictation-player-title');
     await ui.field('dictation-answer-show').fire('click');
     assert.equal(ui.field('dictation-answer-text').textContent, '薄雾');
 });
@@ -547,6 +551,20 @@ test('a shared answer retains both frozen lesson sources and requires acknowledg
     await ui.field('dictation-answer-add').fire('click');
     assert.equal(ui.field('dictation-answer-add').disabled, true);
     assert.match(ui.field('dictation-answer-status').textContent, /已有 2 条/);
+});
+
+test('toggling the Chinese answer closed restores the player status and clears the word', async () => {
+    const ui = dictationUI(); await ui.openLesson(); await ui.start();
+    const toggle = ui.field('dictation-answer-show');
+    const initialStatus = ui.field('dictation-play-status').textContent;
+    await toggle.fire('click');
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(ui.field('dictation-answer').hidden, false);
+    await toggle.fire('click');
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(ui.field('dictation-answer').hidden, true);
+    assert.equal(ui.field('dictation-answer-text').textContent, '');
+    assert.equal(ui.field('dictation-play-status').textContent, initialStatus);
 });
 
 test('answer viewing Space stays on the same word and explicit Next skips it without marking it fully heard', async () => {
@@ -679,8 +697,10 @@ test('Chinese flashcards read the selected draft words, then reveal and advance 
     assert.equal(field('flashcard-word').textContent, '');
     await ui.finishSpeech();
     assert.equal(field('progress').value, 0);
+    assert.equal(field('next').textContent, '显示词语');
     await ui.nativeSpace(field('next'));
     assert.equal(field('flashcard-word').textContent, '潮水');
+    assert.equal(field('next').textContent, '下一张');
     assert.equal(field('flashcard-word').hidden, false);
     assert.equal(field('progress').value, 1);
     await ui.nativeSpace(field('next'), { repeat: true });
@@ -696,6 +716,7 @@ test('Chinese flashcards read the selected draft words, then reveal and advance 
     await ui.finishSpeech();
     await field('next').fire('click');
     assert.equal(field('flashcard-word').textContent, '观潮');
+    assert.equal(field('next').textContent, '完成复习');
     assert.equal(field('finish').hidden, true);
     await ui.nativeSpace(field('next'));
     assert.equal(field('finish-title').textContent, '闪卡复习完成');

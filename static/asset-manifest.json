@@ -5,10 +5,15 @@
       "sha256": "39d2e72c73f29bc04330eb29c06e750c4a9778e4aed2491d8a781acf84253f17",
       "url": "/static/assets/brand/logo-mark.39d2e72c73f29bc0.svg"
     },
+    "/static/css/dictation-study.css": {
+      "bytes": 24468,
+      "sha256": "befe28b77df5822604cc293d4985e12d16a16031b2862163fb98d79714eacbb4",
+      "url": "/static/assets/css/dictation-study.befe28b77df58226.css"
+    },
     "/static/css/english-dictation.css": {
-      "bytes": 38656,
-      "sha256": "379dc2b75c0e8dbe493616cc3c963cf8e1892c050c8ebc18b42a0a0647d7f0cc",
-      "url": "/static/assets/css/english-dictation.379dc2b75c0e8dbe.css"
+      "bytes": 26460,
+      "sha256": "d193ed141e730566eb9532b27fccb28738066dda9a5c3c94d9f2023cb4ff76e1",
+      "url": "/static/assets/css/english-dictation.d193ed141e730566.css"
     },
     "/static/css/exam-preparation.css": {
       "bytes": 12558,
@@ -21,9 +26,9 @@
       "url": "/static/assets/css/style.88c3a77c3dfa7958.css"
     },
     "/static/css/subject-dictation.css": {
-      "bytes": 25923,
-      "sha256": "c61273d8faa305cc1ec9f99ebaf5113c225a0e3a1d86af5d3f16170cca8d827c",
-      "url": "/static/assets/css/subject-dictation.c61273d8faa305cc.css"
+      "bytes": 18170,
+      "sha256": "4f1d664c94d05ec5465ae908406c3733ad460f543c13742273480a5d755ed826",
+      "url": "/static/assets/css/subject-dictation.4f1d664c94d05ec5.css"
     },
     "/static/css/subject-moyu.css": {
       "bytes": 8490,
@@ -71,9 +76,9 @@
       "url": "/static/assets/js/english-dictation-host.10c6b22669f3fff1.js"
     },
     "/static/js/english-dictation.js": {
-      "bytes": 118728,
-      "sha256": "5040d453b8eec751a1487a7b9a8393d5c4171c6bcf2e0f649e5994bed08a70c0",
-      "url": "/static/assets/js/english-dictation.5040d453b8eec751.js"
+      "bytes": 120279,
+      "sha256": "2747fa00d903f0e9d72fa4ef0c74503ddeaf4c4b295b4c2e2266311e0d126f0f",
+      "url": "/static/assets/js/english-dictation.2747fa00d903f0e9.js"
     },
     "/static/js/exam-preparation.js": {
       "bytes": 56082,
@@ -86,9 +91,9 @@
       "url": "/static/assets/js/performance.cabc7fdc8aff1192.js"
     },
     "/static/js/subject-dictation.js": {
-      "bytes": 108944,
-      "sha256": "31803e69a45daddfb7a75c2fe3ed316b0d7176c604eea8420d8d0d1852dea13e",
-      "url": "/static/assets/js/subject-dictation.31803e69a45daddf.js"
+      "bytes": 110536,
+      "sha256": "4f9a6b6013f55cb4f270e8e752945ee1ce67c45d3637ba856bbb2077383e1fb7",
+      "url": "/static/assets/js/subject-dictation.4f9a6b6013f55cb4.js"
     },
     "/static/js/subject-moyu.js": {
       "bytes": 19737,
