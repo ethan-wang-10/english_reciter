@@ -3363,14 +3363,18 @@ def verify_admin_credentials(username: str, password: str) -> bool:
     return False
 
 
-def _learning_data_summary(username: str) -> Dict[str, int]:
+def _read_learning_counts(username: str) -> Dict[str, int]:
     user_dir = DATA_DIR / username
     path = user_dir / 'learning_data.json'
     db_path = user_dir / 'learning.sqlite3'
     if not path.exists() and not db_path.exists():
         return {'pending': 0, 'mastered': 0}
+    return LearningSQLiteStore(db_path, path).summary()
+
+
+def _learning_data_summary(username: str) -> Dict[str, int]:
     try:
-        return LearningSQLiteStore(db_path, path).summary()
+        return _read_learning_counts(username)
     except Exception:
         logger.exception("读取用户学习数据统计失败: user=%s", username)
         return {'pending': 0, 'mastered': 0}
@@ -3925,26 +3929,30 @@ def bootstrap(username):
         login = getattr(g, 'login_username', username)
         session_payload = _auth_session_payload(login)
         listening_available = _reliable_listening_available()
-        with user_reciter_session(username) as reciter:
-            mastered_n = len(reciter.mastered_words)
-            if getattr(g, "is_parent", False):
-                review = {'words': [], 'count': 0}
-            else:
-                task_bundle = reciter.get_today_learning_plan(
-                    listening_available=listening_available,
-                    new_words_first=_new_words_first_requested(),
-                )
-                review = _review_words_payload(
-                    reciter,
-                    task_bundle['words'],
-                    task_bundle,
-                    listening_available=listening_available,
-                )
-                reciter.save_learning_data(backup=False)
-            summary = _summary_payload_from_reciter(reciter)
+        summary = review = mastered_n = None
+        if request.args.get('include_learning') != '0':
+            with user_reciter_session(username) as reciter:
+                mastered_n = len(reciter.mastered_words)
+                if getattr(g, "is_parent", False):
+                    review = {'words': [], 'count': 0}
+                else:
+                    task_bundle = reciter.get_today_learning_plan(
+                        listening_available=listening_available,
+                        new_words_first=_new_words_first_requested(),
+                    )
+                    review = _review_words_payload(
+                        reciter,
+                        task_bundle['words'],
+                        task_bundle,
+                        listening_available=listening_available,
+                    )
+                    reciter.save_learning_data(backup=False)
+                summary = _summary_payload_from_reciter(reciter)
 
         gam_payload = None
         if request.args.get('include_gamification', '1') != '0':
+            if mastered_n is None:
+                mastered_n = _read_learning_counts(username)['mastered']
             pkw, pkm = _pk_stats_for_gamification(username)
             gam_payload = gamification_mod.public_profile(
                 DATA_DIR,
@@ -3996,8 +4004,7 @@ def _pk_stats_for_gamification(username: str) -> Tuple[int, int]:
 def get_gamification(username):
     """XP、等级、连续打卡、成就列表"""
     try:
-        with user_reciter_session(username) as reciter:
-            mastered_n = len(reciter.mastered_words)
+        mastered_n = _read_learning_counts(username)['mastered']
         pkw, pkm = _pk_stats_for_gamification(username)
         profile = gamification_mod.public_profile(
             DATA_DIR,

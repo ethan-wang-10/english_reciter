@@ -13,10 +13,21 @@ function review(t, exerciseType = 'spelling', attemptLimit = 3, includeFinalAtte
         style = {};
         hidden = true;
         textContent = '';
+        attributes = {};
+        listeners = new Map();
+        children = [];
         classList = { add() {}, remove() {}, toggle() {}, contains: () => true };
-        setAttribute() {}
-        appendChild() {}
-        querySelectorAll() { return []; }
+        setAttribute(name, value) { this.attributes[name] = String(value); }
+        addEventListener(type, listener) { this.listeners.set(type, listener); }
+        removeEventListener(type, listener) {
+            if (this.listeners.get(type) === listener) this.listeners.delete(type);
+        }
+        set innerHTML(value) { this.children = []; }
+        appendChild(child) { this.children.push(child); }
+        querySelectorAll(selector) {
+            if (selector !== '.underline-char[data-role="letter"]') return [];
+            return this.children.filter((child) => child.dataset.role === 'letter');
+        }
         closest() { return null; }
     }
     const elements = new Map([
@@ -90,6 +101,117 @@ function review(t, exerciseType = 'spelling', attemptLimit = 3, includeFinalAtte
         },
     };
 }
+
+function typingEvent(properties = {}) {
+    return {
+        isTrusted: true,
+        defaultPrevented: false,
+        preventDefault() { this.defaultPrevented = true; },
+        stopPropagation() {},
+        ...properties,
+    };
+}
+
+function editSpellingInput(capture, value, properties) {
+    const event = typingEvent(properties);
+    capture.onbeforeinput(event);
+    if (!event.defaultPrevented) {
+        capture.value = value;
+        capture.oninput(typingEvent(properties));
+    }
+    return event;
+}
+
+test('iPad desktop mode fills the slots and submits a keyboard suggestion', async (t) => {
+    const ui = review(t);
+    ui.context.window.navigator = { userAgent: 'Mozilla/5.0 (Macintosh)', maxTouchPoints: 5 };
+    ui.context.word.english = 'look after';
+    ui.context.initializeUnderlineInput(ui.context.word);
+    const capture = ui.field('mobile-word-capture');
+    assert.equal(capture.attributes.autocorrect, 'on');
+    assert.equal(capture.spellcheck, true);
+
+    editSpellingInput(capture, 'l', { inputType: 'insertText', data: 'l' });
+    const replacement = editSpellingInput(capture, 'Look after ', {
+        inputType: 'insertReplacementText', data: 'Look after ',
+    });
+    assert.equal(replacement.defaultPrevented, false);
+    const letters = ui.field('underline-input').querySelectorAll('.underline-char[data-role="letter"]');
+    assert.equal(letters.map((letter) => letter.textContent).join(''), 'lookafter');
+    ui.state.correct = true;
+    assert.equal(await ui.context.submitAnswer(), true);
+    assert.equal(ui.state.calls[0].answer, 'look after');
+});
+
+test('touch keyboards can compose and confirm without submitting on IME Enter', (t) => {
+    const ui = review(t);
+    ui.context.window.matchMedia = (query) => ({ matches: query === '(pointer: coarse)' });
+    ui.context.initializeUnderlineInput(ui.context.word);
+    const capture = ui.field('mobile-word-capture');
+
+    const composition = editSpellingInput(capture, 'Jo', {
+        inputType: 'insertCompositionText', data: 'Jo', isComposing: true,
+    });
+    assert.equal(composition.defaultPrevented, false);
+    assert.equal(capture.value, 'Jo');
+    assert.equal(ui.context.getCurrentInput(), 'jo');
+    for (const signal of [{ isComposing: true }, { keyCode: 229 }]) {
+        const enter = typingEvent({ key: 'Enter', ...signal });
+        capture.onkeydown(enter);
+        assert.equal(enter.defaultPrevented, false);
+    }
+    assert.equal(ui.state.calls.length, 0);
+
+    capture.value = 'Job ';
+    capture.listeners.get('compositionend')(typingEvent({ currentTarget: capture }));
+    assert.equal(ui.context.getCurrentInput(), 'job');
+    assert.equal(ui.context.isUnderlineInputManualEnough(), true);
+});
+
+test('Android spelling accepts multiple letters and blocks clipboard and drops', (t) => {
+    const ui = review(t);
+    ui.context.window.navigator = { userAgent: 'Mozilla/5.0 (Linux; Android 15)' };
+    ui.context.initializeUnderlineInput(ui.context.word);
+    const capture = ui.field('mobile-word-capture');
+
+    for (const handler of [capture.onpaste, capture.ondrop]) {
+        const event = typingEvent();
+        handler(event);
+        assert.equal(event.defaultPrevented, true);
+    }
+    for (const properties of [
+        { inputType: 'insertFromPaste' },
+        { inputType: 'insertFromDrop' },
+        { inputType: 'insertText', isTrusted: false },
+    ]) {
+        capture.value = 'job';
+        capture.oninput(typingEvent(properties));
+        assert.equal(capture.value, '');
+        assert.equal(ui.context.isUnderlineInputManualEnough(), false);
+    }
+    const copy = typingEvent({ target: { closest: () => ui.field('current-word-english') } });
+    ui.context.blockGuardedReviewCopy(copy);
+    assert.equal(copy.defaultPrevented, true);
+    const suggestion = editSpellingInput(capture, 'job', { inputType: 'insertText', data: 'job' });
+    assert.equal(suggestion.defaultPrevented, false);
+    assert.equal(ui.context.getCurrentInput(), 'job');
+    assert.equal(ui.context.isUnderlineInputManualEnough(), true);
+});
+
+test('desktop spelling accepts manual entry and still blocks replacement input', (t) => {
+    const ui = review(t);
+    const capture = ui.field('mobile-word-capture');
+    assert.equal(capture.attributes.autocorrect, 'off');
+    assert.equal(capture.spellcheck, false);
+
+    editSpellingInput(capture, 'j', { inputType: 'insertText', data: 'j' });
+    assert.equal(ui.context.getCurrentInput(), 'j');
+    for (const inputType of ['insertReplacementText', 'insertText']) {
+        const event = editSpellingInput(capture, 'job', { inputType, data: 'job' });
+        assert.equal(event.defaultPrevented, true);
+        assert.equal(ui.context.getCurrentInput(), '');
+    }
+});
 
 for (const [exerciseType, limit] of [
     ['spelling', 3], ['listening', 3], ['recognition', 2], ['context', 2], ['context', 3],

@@ -58,7 +58,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 }
 .study-heading h2::before, .study-voice summary::before, .study-launch button::before,
 .study-actions button::before, .study-stage > button::before, .study-sound::before,
-.study .dictation-card-action::before, .study-finish[data-practice="flashcards"]::before {
+.study .dictation-card-action::before, .study-flashcard-add::before, .study-finish[data-practice="flashcards"]::before {
     content: ''; display: block; flex: none; width: var(--size, 19px); height: var(--size, 19px);
     background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
@@ -205,6 +205,17 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 .study-word { max-width: min(100%, 42rem); font-size: 48px; line-height: 1.45; font-weight: 800; overflow-wrap: anywhere; white-space: pre-wrap; }
 .study-word:lang(en) { font-size: 40px; }
 .study .study-word.study-long { font-size: 28px; text-align: left; }
+.study .study-flashcard-add {
+    --icon: var(--icon-notebook-pen); --size: 18px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 44px; padding: 8px 16px; border: 1px solid var(--accent-line); border-radius: 10px;
+    background: #fff; color: var(--accent-dark); font: inherit; font-size: 15px; font-weight: 700;
+}
+.study .study-flashcard-add:hover:enabled { border-color: var(--accent); }
+.study .study-flashcard-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.study .study-flashcard-add[data-saved="true"] {
+    --icon: var(--icon-check); background: transparent; border-color: transparent;
+}
 @media (prefers-reduced-motion: no-preference) {
     .study-word { animation: reveal-word .2s ease-out; }
     .study-player[data-speaking="true"] .study-sound::before { animation: sound-pulse .6s ease-in-out infinite alternate; }

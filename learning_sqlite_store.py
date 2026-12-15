@@ -168,20 +168,22 @@ class LearningSQLiteStore:
 
     def _ensure_migrated(self, connection: sqlite3.Connection) -> None:
         if not self._schema_ready:
+            # Existing databases should not reserve a writer just to load or count rows.
+            metadata_exists = connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='metadata'"
+            ).fetchone()
+            if metadata_exists and self._has_migration_marker(connection):
+                self._schema_ready = True
+                return
             self._create_schema(connection)
             self._schema_ready = True
-        migrated = connection.execute(
-            "SELECT value FROM metadata WHERE key='legacy_migrated'"
-        ).fetchone()
-        if migrated:
+        if self._has_migration_marker(connection):
             return
         pending, mastered, state = self._read_legacy()
         connection.execute("BEGIN IMMEDIATE")
         try:
             # A competing first reader may finish migration while we wait.
-            if connection.execute(
-                "SELECT 1 FROM metadata WHERE key='legacy_migrated'"
-            ).fetchone():
+            if self._has_migration_marker(connection):
                 connection.commit()
                 return
             connection.executemany(
@@ -205,6 +207,12 @@ class LearningSQLiteStore:
         except Exception:
             connection.rollback()
             raise
+
+    @staticmethod
+    def _has_migration_marker(connection: sqlite3.Connection) -> bool:
+        return connection.execute(
+            "SELECT 1 FROM metadata WHERE key='legacy_migrated'"
+        ).fetchone() is not None
 
     def load(self) -> Tuple[List[dict], List[dict], Dict[str, Any]]:
         with closing(self._connect()) as connection:

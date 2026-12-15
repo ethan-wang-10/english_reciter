@@ -4011,7 +4011,7 @@ const REVIEW_PHONETIC_STORAGE_KEY = 'english_reciter_review_show_phonetic';
 const REVIEW_TEST_INFLECTION_STORAGE_KEY = 'english_reciter_review_test_inflection';
 const REVIEW_NEW_WORDS_FIRST_STORAGE_KEY = 'english_reciter_review_new_words_first';
 const REVIEW_NUMBER_DIRECT_SUBMIT_STORAGE_KEY = 'english_reciter_review_number_direct_submit';
-const REVIEW_MANUAL_SPELLING_MESSAGE = '请手动逐字输入，不能粘贴或拖入答案。';
+const REVIEW_MANUAL_SPELLING_MESSAGE = '请使用键盘输入，不能复制、粘贴或拖入答案。';
 
 function getReviewTestInflectionEnabled() {
     const cb = document.getElementById('review-test-inflection');
@@ -4079,9 +4079,20 @@ function isBlockedUnderlineInputType(inputType) {
         'insertFromPaste',
         'insertFromPasteAsQuotation',
         'insertFromDrop',
-        'insertReplacementText',
         'insertFromYank',
     ].includes(String(inputType || ''));
+}
+
+function allowsMobileReviewKeyboard() {
+    const { userAgent = '', maxTouchPoints = 0 } = window.navigator || {};
+    return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches)
+        || /Android|iPhone|iPad|iPod/i.test(userAgent)
+        || (maxTouchPoints > 1 && /Macintosh/.test(userAgent));
+}
+
+function syncUnderlineCompositionEnd(event) {
+    const capture = event.currentTarget;
+    if (event.isTrusted && !capture.readOnly) capture.oninput?.(event);
 }
 
 function showManualSpellingInputMessage() {
@@ -4184,6 +4195,7 @@ function initializeUnderlineInputForTarget(word, target) {
     const capture = document.getElementById('mobile-word-capture');
     if (!container || !capture) return;
 
+    const mobileKeyboard = allowsMobileReviewKeyboard();
     container.innerHTML = '';
 
     const chars = [...(target || '')];
@@ -4218,28 +4230,37 @@ function initializeUnderlineInputForTarget(word, target) {
 
     capture.value = '';
     capture.readOnly = false;
+    capture.setAttribute('autocorrect', mobileKeyboard ? 'on' : 'off');
+    capture.spellcheck = mobileKeyboard;
     capture.setAttribute(
         'aria-label',
         word.exercise_type === 'listening' ? '输入听写的英文单词' : '输入英文单词',
     );
     capture.setAttribute('aria-describedby', 'review-exercise-type');
 
+    const shouldRejectInput = (event, grewBy = 0) => {
+        if (isBlockedUnderlineInputType(event.inputType)) return true;
+        // Mobile suggestions can arrive either as a replacement or as several letters at once.
+        if (mobileKeyboard && event.isTrusted) return false;
+        return event.inputType === 'insertReplacementText'
+            || sanitizeUnderlineTypedValue(event.data).length > 1
+            || grewBy > 1;
+    };
+
     const syncFromCapture = (event) => {
         const previous = container.dataset.currentInput || '';
-        const inputType = String(event?.inputType || '');
-        const inserted = sanitizeUnderlineTypedValue(event?.data || '');
-        let v = sanitizeUnderlineTypedValue(capture.value, typeableCount);
+        const v = sanitizeUnderlineTypedValue(capture.value, typeableCount);
         const grewBy = v.length - previous.length;
         if (
-            isBlockedUnderlineInputType(inputType)
-            || inserted.length > 1
-            || grewBy > 1
-            || (event && event.isTrusted === false && v !== previous)
+            shouldRejectInput(event, grewBy)
+            || (!event.isTrusted && v !== previous)
         ) {
             rejectAssistedUnderlineInput(event);
             return;
         }
-        capture.value = v;
+        // Rewriting the native input during composition interrupts the keyboard's candidate selection.
+        const composing = event.isComposing || event.inputType === 'insertCompositionText';
+        if (!(mobileKeyboard && composing) && capture.value !== v) capture.value = v;
         container.dataset.currentInput = v;
         container.dataset.blockedAssist = '0';
         if (grewBy > 0) {
@@ -4252,10 +4273,7 @@ function initializeUnderlineInputForTarget(word, target) {
     };
 
     capture.onbeforeinput = (e) => {
-        const inserted = sanitizeUnderlineTypedValue(e.data || '');
-        if (isBlockedUnderlineInputType(e.inputType) || inserted.length > 1) {
-            rejectAssistedUnderlineInput(e);
-        }
+        if (shouldRejectInput(e)) rejectAssistedUnderlineInput(e);
     };
     capture.onpaste = rejectAssistedUnderlineInput;
     capture.ondrop = rejectAssistedUnderlineInput;
@@ -4263,7 +4281,14 @@ function initializeUnderlineInputForTarget(word, target) {
         e.preventDefault();
     };
     capture.oninput = syncFromCapture;
+    if (mobileKeyboard) {
+        capture.addEventListener('compositionend', syncUnderlineCompositionEnd);
+    } else {
+        capture.removeEventListener('compositionend', syncUnderlineCompositionEnd);
+    }
     capture.onkeydown = (e) => {
+        // An IME can use Enter to confirm a candidate. Safari may only signal it through keyCode.
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Enter') {
             e.preventDefault();
             if (e.repeat) return;
@@ -5377,16 +5402,16 @@ function renderTodayProgressStat(progress) {
     }
 }
 
-function applyBootstrapPayload(boot) {
+function applyBootstrapPayload(boot, { loadReview = true } = {}) {
     if (!boot || typeof boot !== 'object') return;
     if (boot.session) {
         setSessionParentFlags(!!boot.session.is_parent, boot.session.child_username || '');
         maybeShowSystemBroadcast(boot.session.system_broadcast);
     }
-    if (boot.summary) {
+    if (loadReview && boot.summary) {
         applySummaryStats(boot.summary);
     }
-    if (boot.review && Array.isArray(boot.review.words)) {
+    if (loadReview && boot.review && Array.isArray(boot.review.words)) {
         preloadedReviewData = boot.review;
         reviewDataStaleAfterImport = false;
     }
@@ -5420,7 +5445,7 @@ function setReviewLoading(loading) {
 
 async function showMainPage() {
     const accountContext = captureAccountContext();
-    const reviewContext = captureReviewContext();
+    const initialNavigation = sectionNavigationSequence;
     setReviewLoading(true);
     document.getElementById('login-page').classList.remove('active');
     document.getElementById('main-page').classList.add('active');
@@ -5430,16 +5455,14 @@ async function showMainPage() {
     let boot = null;
     if (token) {
         try {
-            const bootstrapEndpoint = reviewQueueEndpoint('/bootstrap');
-            const separator = bootstrapEndpoint.includes('?') ? '&' : '?';
-            boot = await apiRequest(`${bootstrapEndpoint}${separator}include_gamification=0`);
-            if (!isReviewContextCurrent(reviewContext)) return;
-            applyBootstrapPayload(boot);
+            boot = await apiRequest('/bootstrap?include_learning=0&include_gamification=0');
+            if (!isAccountContextCurrent(accountContext)) return;
+            applyBootstrapPayload(boot, { loadReview: initialNavigation === sectionNavigationSequence });
         } catch (bootErr) {
-            if (!isReviewContextCurrent(reviewContext)) return;
+            if (!isAccountContextCurrent(accountContext)) return;
             try {
                 const d = await apiRequest('/auth/session');
-                if (!isReviewContextCurrent(reviewContext)) return;
+                if (!isAccountContextCurrent(accountContext)) return;
                 setSessionParentFlags(!!d.is_parent, d.child_username || '');
                 maybeShowSystemBroadcast(d.system_broadcast);
             } catch (_) {
@@ -5447,7 +5470,7 @@ async function showMainPage() {
             }
         }
     }
-    if (!isReviewContextCurrent(reviewContext)) return;
+    if (!isAccountContextCurrent(accountContext)) return;
     const udisp = document.getElementById('username-display');
     if (udisp) {
         udisp.textContent =
@@ -5464,28 +5487,24 @@ async function showMainPage() {
 
     applyParentNavMode();
 
-    if (!boot || !boot.summary) {
-        loadStats();
-    }
     if (!boot || !('avatar_url' in boot)) {
-        refreshNavUserAvatar(accountContext);
+        void refreshNavUserAvatar(accountContext);
     }
+    if (token && !boot?.gamification) void refreshGamification(accountContext);
     startPkInvitePolling();
     if (!boot || !boot.plan) {
         await loadUserPlan(accountContext);
     } else if (!boot.tts_capabilities) {
         await refreshTtsCapabilities(accountContext);
     }
-    if (!isReviewContextCurrent(reviewContext)) return;
-    if (isParentSession) {
+    if (!isAccountContextCurrent(accountContext)) return;
+    if (initialNavigation === sectionNavigationSequence || (isParentSession && _currentSectionId === 'review')) {
+        if (isParentSession) setReviewLoading(false);
+        showSection(isParentSession ? 'progress' : 'review');
+    } else if (_currentSectionId !== 'review') {
         setReviewLoading(false);
-        showSection('progress');
-    } else {
-        showSection('review');
     }
-    runWhenIdle(async () => {
-        if (!isAccountContextCurrent(accountContext)) return;
-        if (!boot?.gamification) await refreshGamification(accountContext);
+    runWhenIdle(() => {
         if (!isAccountContextCurrent(accountContext)) return;
         void refreshPkInviteIndicator();
         if (typeof window.chatRoomEnsureSse === 'function') window.chatRoomEnsureSse();
@@ -5590,7 +5609,10 @@ function syncReviewSectionChromeClass() {
     document.documentElement.classList.toggle('is-review-section', on);
 }
 
+let sectionNavigationSequence = 0;
+
 function showSection(sectionId) {
+    sectionNavigationSequence++;
     if (isParentSession && sectionId === 'review') sectionId = 'progress';
     if (sectionId !== 'english-dictation') window.englishDictation?.leaveView();
     closeDailySummaryPopover();
@@ -7151,6 +7173,7 @@ async function loadReviewList() {
         preloadedReviewData = null;
         reviewDataStaleAfterImport = false;
         adaptReviewDataToAudioCapability(data);
+        if (data.summary) applySummaryStats(data.summary);
         renderTodayTaskPlan(data.plan || null);
         const restored = partitionRestoredReviewWords(data.words);
         currentReviewList = restored.mainWords;
@@ -7186,7 +7209,7 @@ async function loadReviewList() {
             !isReviewContextCurrent(reviewContext) ||
             requestSequence !== reviewDataRequestSequence
         ) return;
-        showMainBanner('加载复习列表失败，请稍后重试');
+        showMainBanner(error.status === 503 ? error.message : '加载复习列表失败，请稍后重试');
         document.getElementById('review-box').style.display = 'none';
     } finally {
         if (isReviewContextCurrent(reviewContext) && requestSequence === reviewDataRequestSequence) {

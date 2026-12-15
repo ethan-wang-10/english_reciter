@@ -681,6 +681,75 @@ test('start hides the answers and waits for the first play or Space, which never
     assert.equal(ui.state.spoken[0].voice.lang, 'zh-CN');
 });
 
+test('a revealed Chinese flashcard saves just its draft word and reading, then stays on the card', async () => {
+    const ui = dictationUI({ isParent: true });
+    await ui.openLesson();
+    const field = (name) => ui.field(`dictation-${name}`);
+    const posts = () => ui.state.calls.filter((call) => call.method === 'POST' && call.url === prefix + '/mistakes');
+    await ui.type('dictation-words', '薄｜单薄的薄\n繁星');
+    await ui.type('dictation-repetitions', '1', 'change');
+    await field('start-flashcards').fire('click');
+    const add = field('flashcard-add');
+    assert.equal(add.hidden, true);
+    await add.fire('click');
+    await ui.finishSpeech();
+    assert.equal(add.hidden, true);
+    await field('next').fire('click');
+    assert.equal(add.hidden, false);
+    assert.equal(add.disabled, false);
+    assert.equal(field('answer').hidden, true);
+    assert.equal(posts().length, 0);
+    await add.fire('click');
+    assert.deepEqual(posts()[0].body, { preserve_existing: true, items: [{ book_id: bookId, lesson_id: 'lesson-01',
+        words: [{ text: '薄', spoken_text: '单薄的薄' }] }] });
+    assert.equal(posts()[0].student, 'alice');
+    assert.equal(add.textContent, '已加入错题本');
+    assert.equal(add.disabled, true);
+    assert.equal(field('flashcard-word').textContent, '薄');
+    await add.fire('click');
+    await field('play').fire('click'); await ui.finishSpeech();
+    assert.equal(add.disabled, true);
+    await field('player-exit').fire('click');
+    assert.equal(add.hidden, true);
+    await field('resume').fire('click');
+    assert.equal(add.textContent, '已加入错题本');
+    await ui.nativeSpace(field('next'));
+    assert.equal(add.hidden, true);
+    await ui.finishSpeech(); await field('next').fire('click');
+    assert.equal(field('flashcard-word').textContent, '繁星');
+    assert.equal(add.disabled, false);
+    assert.equal(add.textContent, '加入错题本');
+    await field('next').fire('click');
+    assert.equal(add.hidden, true);
+    assert.equal(posts().length, 1);
+    await field('finish-back').fire('click'); await ui.openMistakes();
+    assert.deepEqual(ui.state.mistakeGroups()[0].words.map((word) => word.text), ['薄']);
+});
+
+test('Chinese flashcards keep a failed save on screen for retry and block duplicate submissions', async () => {
+    const ui = dictationUI();
+    const field = (name) => ui.field(`dictation-${name}`);
+    await ui.openLesson(); await ui.type('dictation-repetitions', '1', 'change');
+    await field('start-flashcards').fire('click'); await ui.finishSpeech(); await field('next').fire('click');
+    ui.state.routes[prefix + '/mistakes'] = () => { throw new Error('网络暂时中断'); };
+    await field('flashcard-add').fire('click');
+    assert.match(field('flashcard-error').textContent, /网络暂时中断/);
+    assert.equal(field('flashcard-error').hidden, false);
+    assert.equal(field('flashcard-add').textContent, '重试加入错题本');
+    const gate = deferred();
+    ui.state.routes[prefix + '/mistakes'] = () => gate.promise;
+    const retry = field('flashcard-add').fire('click'); await ui.flush();
+    assert.equal(field('flashcard-error').hidden, true);
+    assert.equal(field('flashcard-add').disabled, true);
+    assert.equal(field('next').disabled, true);
+    await field('flashcard-add').fire('click'); await ui.nativeSpace(field('next'));
+    assert.equal(field('flashcard-word').textContent, '潮水');
+    gate.resolve({ added_count: 1, existing_count: 0 }); await retry;
+    assert.equal(field('flashcard-add').textContent, '已加入错题本');
+    assert.equal(field('next').disabled, false);
+    assert.equal(ui.state.calls.filter((call) => call.method === 'POST' && call.url === prefix + '/mistakes').length, 2);
+});
+
 test('Chinese flashcards read the selected draft words, then reveal and advance on separate actions', async () => {
     const ui = dictationUI(); await ui.openLesson();
     const field = (name) => ui.field(`dictation-${name}`);

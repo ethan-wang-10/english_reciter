@@ -1425,6 +1425,71 @@ async function jumpEnglish(ui, index) {
     await ui.field('english-dictation-jump-go').fire('click');
 }
 
+test('a revealed English flashcard adds the original sentence without overwriting its corrected reading', async () => {
+    const sentence = 'Where is my schoolbag?';
+    const ui = englishDictationUI({ words: ['apple', { text: sentence, spoken_text: 'old reading' }],
+        mistakes: [{ lesson_id: 'default-list', words: [{ text: sentence, spoken_text: 'new reading' }] }] });
+    const field = (name) => ui.field(`english-dictation-${name}`);
+    const posts = () => ui.state.calls.filter((call) => call.method === 'POST' && call.url === prefix + '/mistakes');
+    await ui.api.open();
+    await field('start-flashcards').fire('click');
+    const add = field('flashcard-add');
+    assert.equal(add.hidden, true);
+    await add.fire('click'); await ui.finishItem();
+    assert.equal(add.hidden, true);
+    await ui.space();
+    assert.equal(add.hidden, false);
+    assert.equal(field('answer').hidden, true);
+    await ui.space();
+    assert.equal(add.hidden, true);
+    await ui.finishItem(); await ui.space();
+    assert.equal(posts().length, 0);
+    await add.fire('click');
+    assert.deepEqual(posts()[0].body, { preserve_existing: true, items: [{ book_id: bookId, lesson_id: 'default-list',
+        words: [{ text: sentence, spoken_text: 'old reading' }] }] });
+    assert.equal(ui.state.mistakeGroups()[0].words[0].spoken_text, 'new reading');
+    assert.equal(field('flashcard-word').textContent, sentence);
+    assert.equal(add.textContent, '已加入错题本');
+    assert.equal(add.disabled, true);
+    await add.fire('click');
+    assert.equal(posts().length, 1);
+    assert.equal(field('next').textContent, '完成复习');
+    await field('next').fire('click');
+    assert.equal(add.hidden, true);
+    await field('retry-all').fire('click');
+    assert.equal(add.hidden, true);
+    await ui.finishItem(); await ui.space();
+    assert.equal(add.disabled, false);
+    assert.equal(add.textContent, '加入错题本');
+});
+
+test('English flashcards retry an unconfirmed save and ignore late responses after leaving the player', async () => {
+    const ui = englishDictationUI();
+    const field = (name) => ui.field(`english-dictation-${name}`);
+    await ui.api.open(); await field('start-flashcards').fire('click');
+    await ui.finishItem(); await ui.space();
+    ui.state.routes[prefix + '/mistakes'] = () => ({ added_count: 0, existing_count: 0 });
+    await field('flashcard-add').fire('click');
+    assert.equal(field('flashcard-error').hidden, false);
+    assert.match(field('flashcard-error').textContent, /重试/);
+    assert.equal(field('flashcard-add').textContent, '重试加入错题本');
+    const gate = deferred();
+    ui.state.routes[prefix + '/mistakes'] = () => gate.promise;
+    const saving = field('flashcard-add').fire('click'); await ui.flush();
+    assert.equal(field('flashcard-add').disabled, true);
+    assert.equal(field('flashcard-error').hidden, true);
+    assert.equal(field('next').disabled, true);
+    await ui.space(); await field('flashcard-add').fire('click');
+    assert.equal(field('flashcard-word').textContent, 'apple');
+    ui.api.leaveView(); await ui.api.open(); await field('resume').fire('click');
+    await ui.space(); await ui.finishItem(); await ui.space();
+    gate.resolve({ added_count: 1, existing_count: 0 }); await saving;
+    assert.equal(field('flashcard-word').textContent, 'Where is my schoolbag?');
+    assert.equal(field('flashcard-add').disabled, false);
+    assert.equal(field('flashcard-error').textContent, '');
+    assert.equal(ui.state.calls.filter((call) => call.method === 'POST' && call.url === prefix + '/mistakes').length, 2);
+});
+
 test('English flashcards keep words and sentences hidden until a distinct reveal after reading', async () => {
     const sentence = 'Where is my schoolbag?';
     const ui = englishDictationUI({ words: ['apple', 'skip me', sentence] }); await ui.api.open();

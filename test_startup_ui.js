@@ -103,7 +103,7 @@ test('parent navigation keeps word browsing and the quick form adds a private pe
     assert.equal(submit.disabled, false);
 });
 
-test('startup renders learning before deferred rewards and requests the lightweight bootstrap', async () => {
+function startupUi() {
     const elements = new Map();
     class Element {
         hidden = true;
@@ -114,6 +114,7 @@ test('startup renders learning before deferred rewards and requests the lightwei
             add: (name) => this.classes.add(name),
             remove: (name) => this.classes.delete(name),
             toggle: (name, on) => on ? this.classes.add(name) : this.classes.delete(name),
+            contains: (name) => this.classes.has(name),
         };
         setAttribute() {}
     }
@@ -122,42 +123,74 @@ test('startup renders learning before deferred rewards and requests the lightwei
         return elements.get(id);
     };
     let resolveBootstrap;
-    let resolveRewards;
     let idle;
     const events = [];
     const context = vm.createContext({
         URLSearchParams,
-        window: { location: { search: '' } },
+        window: {
+            location: { search: '' },
+            englishDictation: { open: () => events.push('dictation'), leaveView() {} },
+        },
         localStorage: { getItem: (key) => ({ token: 'alice-token', username: 'alice' }[key] || null) },
-        document: { getElementById: field, querySelector: () => new Element(), addEventListener() {} },
+        document: {
+            getElementById: field,
+            querySelector: () => new Element(),
+            querySelectorAll: (selector) => selector === '.section'
+                ? [field('review-section'), field('english-dictation-section')]
+                : [],
+            documentElement: new Element(),
+            addEventListener() {},
+        },
     });
     vm.runInContext(source, context);
     Object.assign(context, {
         apiRequest: (endpoint) => {
-            assert.match(endpoint, /^\/bootstrap\?.*include_gamification=0/);
+            assert.equal(endpoint, '/bootstrap?include_learning=0&include_gamification=0');
             return new Promise((resolve) => { resolveBootstrap = resolve; });
         },
-        reviewQueueEndpoint: (endpoint) => `${endpoint}?new_words_first=1`,
         applyBootstrapPayload: () => events.push('bootstrap-applied'),
         applyParentNavMode() {}, startPkInvitePolling() {},
-        showSection: (section) => { events.push(section); context.setReviewLoading(false); },
+        closeDailySummaryPopover() {}, closeDesktopMoreMenu() {},
+        syncDesktopMoreActive() {}, closeMobileMoreSheet() {},
+        restoreActiveReviewSession: () => false,
+        loadReviewList: () => { events.push('review'); context.setReviewLoading(false); },
         runWhenIdle: (callback) => { idle = callback; },
         refreshGamification: () => {
             events.push('rewards-started');
-            return new Promise((resolve) => { resolveRewards = resolve; });
+            return new Promise(() => {});
         },
         refreshPkInviteIndicator: () => events.push('pk-started'),
     });
-    const opening = context.showMainPage();
-    assert.equal(field('review-loading-status').hidden, false);
-    assert.equal(field('review-section').classes.has('is-loading'), true);
-    resolveBootstrap({ summary: {}, plan: 'free', avatar_url: null, tts_capabilities: { piper: false }, gamification: null });
+    return {
+        context, events, field,
+        finishBootstrap: () => resolveBootstrap({
+            plan: 'free', avatar_url: null, tts_capabilities: { piper: false }, gamification: null,
+        }),
+        runIdle: () => idle(),
+    };
+}
+
+test('startup loads review and rewards independently after lightweight login metadata', async () => {
+    const ui = startupUi();
+    const opening = ui.context.showMainPage();
+    assert.equal(ui.field('review-loading-status').hidden, false);
+    assert.equal(ui.field('review-section').classes.has('is-loading'), true);
+    ui.finishBootstrap();
     await opening;
-    assert.deepEqual(events, ['bootstrap-applied', 'review']);
-    assert.equal(field('review-loading-status').hidden, true);
-    const background = idle();
-    assert.deepEqual(events, ['bootstrap-applied', 'review', 'rewards-started']);
-    resolveRewards({});
-    await background;
-    assert.equal(events.at(-1), 'pk-started');
+    assert.deepEqual(ui.events, ['bootstrap-applied', 'rewards-started', 'review']);
+    assert.equal(ui.field('review-loading-status').hidden, true);
+    ui.runIdle();
+    assert.equal(ui.events.at(-1), 'pk-started');
+});
+
+test('opening dictation during login keeps it open without requesting the review list', async () => {
+    const ui = startupUi();
+    const opening = ui.context.showMainPage();
+    ui.context.showSection('english-dictation');
+    assert.deepEqual(ui.events, ['dictation']);
+    ui.finishBootstrap();
+    await opening;
+    assert.deepEqual(ui.events, ['dictation', 'bootstrap-applied', 'rewards-started']);
+    assert.equal(ui.field('username-display').textContent, 'alice');
+    assert.equal(ui.field('english-dictation-section').classes.has('active'), true);
 });

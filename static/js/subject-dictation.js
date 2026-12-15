@@ -256,6 +256,9 @@
             clearAnswer();
             el('dictation-flashcard-word').hidden = true;
             el('dictation-flashcard-word').textContent = '';
+            el('dictation-flashcard-add').hidden = true;
+            el('dictation-flashcard-error').hidden = true;
+            el('dictation-flashcard-error').textContent = '';
         }
         el('dictation-home').hidden = name !== 'home';
         el('dictation-player').hidden = name !== 'player';
@@ -1013,8 +1016,17 @@
         el('dictation-answer-show').textContent = shown ? '收起当前答案' : '查看当前答案';
         el('dictation-answer-text').textContent = shown ? run.words[run.index].text : '';
         const saved = currentAnswerSaved();
+        const addLabel = run?.answerBusy ? '正在加入…' : saved ? '已加入错题本' : run?.answerError ? '重试加入错题本' : '加入错题本';
         el('dictation-answer-add').disabled = !shown || run.answerBusy || saved;
-        el('dictation-answer-add').textContent = run?.answerBusy ? '正在加入…' : saved ? '已加入错题本' : run?.answerError ? '重试加入错题本' : '加入错题本';
+        el('dictation-answer-add').textContent = addLabel;
+        const flashcardAdd = el('dictation-flashcard-add');
+        flashcardAdd.hidden = el('dictation-flashcard-word').hidden;
+        flashcardAdd.disabled = flashcardAdd.hidden || run.answerBusy || saved;
+        flashcardAdd.textContent = addLabel;
+        flashcardAdd.dataset.saved = String(saved);
+        const flashcardError = el('dictation-flashcard-error');
+        flashcardError.hidden = flashcardAdd.hidden || !run.answerError;
+        flashcardError.textContent = flashcardError.hidden ? '' : run.answerStatus;
         el('dictation-answer-skip').disabled = !!run?.answerBusy;
         el('dictation-answer-skip').textContent = saved ? '收起答案' : '暂不加入';
         el('dictation-answer-status').textContent = shown ? run.answerStatus || (saved ? '这个词已加入错题本，原有读音会保留。' : '点击“加入错题本”才会保存，查看答案不会自动加入。') : '';
@@ -1032,7 +1044,8 @@
         clearAnswer(); renderPlayer();
     }
     async function addCurrentMistake() {
-        if (!run?.answerVisible || run.completed || run.answerBusy || currentAnswerSaved() || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
+        if (!run || run.completed || run.answerBusy || currentAnswerSaved() || !playbackVisible() || el('dictation-player').hidden || !current(capture())) return;
+        if (!(run.flashcards ? run.flashcardRevealed : run.answerVisible)) return;
         const ctx = capture(), target = run, index = run.index, sequence = ++answerSequence;
         const word = cloneWords([run.words[index]])[0], groups = new Map();
         for (const source of word.sources || []) {
@@ -1560,6 +1573,7 @@
     el('dictation-next').addEventListener('click', next);
     el('dictation-answer-show').addEventListener('click', showAnswer);
     el('dictation-answer-add').addEventListener('click', addCurrentMistake);
+    el('dictation-flashcard-add').addEventListener('click', addCurrentMistake);
     el('dictation-answer-skip').addEventListener('click', hideAnswer);
     el('dictation-jump-go').addEventListener('click', jumpToWord);
     el('dictation-player-exit').addEventListener('click', backHome);

@@ -305,16 +305,16 @@ function renderTodayProgressStat(progress) {
     }
 }
 
-function applyBootstrapPayload(boot) {
+function applyBootstrapPayload(boot, { loadReview = true } = {}) {
     if (!boot || typeof boot !== 'object') return;
     if (boot.session) {
         setSessionParentFlags(!!boot.session.is_parent, boot.session.child_username || '');
         maybeShowSystemBroadcast(boot.session.system_broadcast);
     }
-    if (boot.summary) {
+    if (loadReview && boot.summary) {
         applySummaryStats(boot.summary);
     }
-    if (boot.review && Array.isArray(boot.review.words)) {
+    if (loadReview && boot.review && Array.isArray(boot.review.words)) {
         preloadedReviewData = boot.review;
         reviewDataStaleAfterImport = false;
     }
@@ -348,7 +348,7 @@ function setReviewLoading(loading) {
 
 async function showMainPage() {
     const accountContext = captureAccountContext();
-    const reviewContext = captureReviewContext();
+    const initialNavigation = sectionNavigationSequence;
     setReviewLoading(true);
     document.getElementById('login-page').classList.remove('active');
     document.getElementById('main-page').classList.add('active');
@@ -358,16 +358,14 @@ async function showMainPage() {
     let boot = null;
     if (token) {
         try {
-            const bootstrapEndpoint = reviewQueueEndpoint('/bootstrap');
-            const separator = bootstrapEndpoint.includes('?') ? '&' : '?';
-            boot = await apiRequest(`${bootstrapEndpoint}${separator}include_gamification=0`);
-            if (!isReviewContextCurrent(reviewContext)) return;
-            applyBootstrapPayload(boot);
+            boot = await apiRequest('/bootstrap?include_learning=0&include_gamification=0');
+            if (!isAccountContextCurrent(accountContext)) return;
+            applyBootstrapPayload(boot, { loadReview: initialNavigation === sectionNavigationSequence });
         } catch (bootErr) {
-            if (!isReviewContextCurrent(reviewContext)) return;
+            if (!isAccountContextCurrent(accountContext)) return;
             try {
                 const d = await apiRequest('/auth/session');
-                if (!isReviewContextCurrent(reviewContext)) return;
+                if (!isAccountContextCurrent(accountContext)) return;
                 setSessionParentFlags(!!d.is_parent, d.child_username || '');
                 maybeShowSystemBroadcast(d.system_broadcast);
             } catch (_) {
@@ -375,7 +373,7 @@ async function showMainPage() {
             }
         }
     }
-    if (!isReviewContextCurrent(reviewContext)) return;
+    if (!isAccountContextCurrent(accountContext)) return;
     const udisp = document.getElementById('username-display');
     if (udisp) {
         udisp.textContent =
@@ -392,28 +390,24 @@ async function showMainPage() {
 
     applyParentNavMode();
 
-    if (!boot || !boot.summary) {
-        loadStats();
-    }
     if (!boot || !('avatar_url' in boot)) {
-        refreshNavUserAvatar(accountContext);
+        void refreshNavUserAvatar(accountContext);
     }
+    if (token && !boot?.gamification) void refreshGamification(accountContext);
     startPkInvitePolling();
     if (!boot || !boot.plan) {
         await loadUserPlan(accountContext);
     } else if (!boot.tts_capabilities) {
         await refreshTtsCapabilities(accountContext);
     }
-    if (!isReviewContextCurrent(reviewContext)) return;
-    if (isParentSession) {
+    if (!isAccountContextCurrent(accountContext)) return;
+    if (initialNavigation === sectionNavigationSequence || (isParentSession && _currentSectionId === 'review')) {
+        if (isParentSession) setReviewLoading(false);
+        showSection(isParentSession ? 'progress' : 'review');
+    } else if (_currentSectionId !== 'review') {
         setReviewLoading(false);
-        showSection('progress');
-    } else {
-        showSection('review');
     }
-    runWhenIdle(async () => {
-        if (!isAccountContextCurrent(accountContext)) return;
-        if (!boot?.gamification) await refreshGamification(accountContext);
+    runWhenIdle(() => {
         if (!isAccountContextCurrent(accountContext)) return;
         void refreshPkInviteIndicator();
         if (typeof window.chatRoomEnsureSse === 'function') window.chatRoomEnsureSse();
@@ -518,7 +512,10 @@ function syncReviewSectionChromeClass() {
     document.documentElement.classList.toggle('is-review-section', on);
 }
 
+let sectionNavigationSequence = 0;
+
 function showSection(sectionId) {
+    sectionNavigationSequence++;
     if (isParentSession && sectionId === 'review') sectionId = 'progress';
     if (sectionId !== 'english-dictation') window.englishDictation?.leaveView();
     closeDailySummaryPopover();

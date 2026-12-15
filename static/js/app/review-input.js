@@ -184,7 +184,7 @@ const REVIEW_PHONETIC_STORAGE_KEY = 'english_reciter_review_show_phonetic';
 const REVIEW_TEST_INFLECTION_STORAGE_KEY = 'english_reciter_review_test_inflection';
 const REVIEW_NEW_WORDS_FIRST_STORAGE_KEY = 'english_reciter_review_new_words_first';
 const REVIEW_NUMBER_DIRECT_SUBMIT_STORAGE_KEY = 'english_reciter_review_number_direct_submit';
-const REVIEW_MANUAL_SPELLING_MESSAGE = '请手动逐字输入，不能粘贴或拖入答案。';
+const REVIEW_MANUAL_SPELLING_MESSAGE = '请使用键盘输入，不能复制、粘贴或拖入答案。';
 
 function getReviewTestInflectionEnabled() {
     const cb = document.getElementById('review-test-inflection');
@@ -252,9 +252,20 @@ function isBlockedUnderlineInputType(inputType) {
         'insertFromPaste',
         'insertFromPasteAsQuotation',
         'insertFromDrop',
-        'insertReplacementText',
         'insertFromYank',
     ].includes(String(inputType || ''));
+}
+
+function allowsMobileReviewKeyboard() {
+    const { userAgent = '', maxTouchPoints = 0 } = window.navigator || {};
+    return Boolean(window.matchMedia?.('(pointer: coarse)')?.matches)
+        || /Android|iPhone|iPad|iPod/i.test(userAgent)
+        || (maxTouchPoints > 1 && /Macintosh/.test(userAgent));
+}
+
+function syncUnderlineCompositionEnd(event) {
+    const capture = event.currentTarget;
+    if (event.isTrusted && !capture.readOnly) capture.oninput?.(event);
 }
 
 function showManualSpellingInputMessage() {
@@ -357,6 +368,7 @@ function initializeUnderlineInputForTarget(word, target) {
     const capture = document.getElementById('mobile-word-capture');
     if (!container || !capture) return;
 
+    const mobileKeyboard = allowsMobileReviewKeyboard();
     container.innerHTML = '';
 
     const chars = [...(target || '')];
@@ -391,28 +403,37 @@ function initializeUnderlineInputForTarget(word, target) {
 
     capture.value = '';
     capture.readOnly = false;
+    capture.setAttribute('autocorrect', mobileKeyboard ? 'on' : 'off');
+    capture.spellcheck = mobileKeyboard;
     capture.setAttribute(
         'aria-label',
         word.exercise_type === 'listening' ? '输入听写的英文单词' : '输入英文单词',
     );
     capture.setAttribute('aria-describedby', 'review-exercise-type');
 
+    const shouldRejectInput = (event, grewBy = 0) => {
+        if (isBlockedUnderlineInputType(event.inputType)) return true;
+        // Mobile suggestions can arrive either as a replacement or as several letters at once.
+        if (mobileKeyboard && event.isTrusted) return false;
+        return event.inputType === 'insertReplacementText'
+            || sanitizeUnderlineTypedValue(event.data).length > 1
+            || grewBy > 1;
+    };
+
     const syncFromCapture = (event) => {
         const previous = container.dataset.currentInput || '';
-        const inputType = String(event?.inputType || '');
-        const inserted = sanitizeUnderlineTypedValue(event?.data || '');
-        let v = sanitizeUnderlineTypedValue(capture.value, typeableCount);
+        const v = sanitizeUnderlineTypedValue(capture.value, typeableCount);
         const grewBy = v.length - previous.length;
         if (
-            isBlockedUnderlineInputType(inputType)
-            || inserted.length > 1
-            || grewBy > 1
-            || (event && event.isTrusted === false && v !== previous)
+            shouldRejectInput(event, grewBy)
+            || (!event.isTrusted && v !== previous)
         ) {
             rejectAssistedUnderlineInput(event);
             return;
         }
-        capture.value = v;
+        // Rewriting the native input during composition interrupts the keyboard's candidate selection.
+        const composing = event.isComposing || event.inputType === 'insertCompositionText';
+        if (!(mobileKeyboard && composing) && capture.value !== v) capture.value = v;
         container.dataset.currentInput = v;
         container.dataset.blockedAssist = '0';
         if (grewBy > 0) {
@@ -425,10 +446,7 @@ function initializeUnderlineInputForTarget(word, target) {
     };
 
     capture.onbeforeinput = (e) => {
-        const inserted = sanitizeUnderlineTypedValue(e.data || '');
-        if (isBlockedUnderlineInputType(e.inputType) || inserted.length > 1) {
-            rejectAssistedUnderlineInput(e);
-        }
+        if (shouldRejectInput(e)) rejectAssistedUnderlineInput(e);
     };
     capture.onpaste = rejectAssistedUnderlineInput;
     capture.ondrop = rejectAssistedUnderlineInput;
@@ -436,7 +454,14 @@ function initializeUnderlineInputForTarget(word, target) {
         e.preventDefault();
     };
     capture.oninput = syncFromCapture;
+    if (mobileKeyboard) {
+        capture.addEventListener('compositionend', syncUnderlineCompositionEnd);
+    } else {
+        capture.removeEventListener('compositionend', syncUnderlineCompositionEnd);
+    }
     capture.onkeydown = (e) => {
+        // An IME can use Enter to confirm a candidate. Safari may only signal it through keyCode.
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'Enter') {
             e.preventDefault();
             if (e.repeat) return;

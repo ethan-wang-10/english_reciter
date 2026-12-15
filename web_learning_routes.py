@@ -71,7 +71,12 @@ def register_routes(app, services):
                 task_bundle = reciter.get_today_learning_plan(listening_available=listening_available, new_words_first=services._new_words_first_requested())
                 payload = services._review_words_payload(reciter, task_bundle['words'], task_bundle, listening_available=listening_available)
                 reciter.save_learning_data(backup=False)
+                payload['summary'] = services._summary_payload_from_reciter(reciter)
                 return (services.jsonify(payload), 200)
+        except services.LearningDataLoadError as e:
+            services._invalidate_user_reciter_cache(username)
+            services.logger.error('读取复习学习数据失败: user=%s error=%s', username, e)
+            return (services.jsonify({'error': '学习数据暂时无法读取，原有进度未被修改，请稍后重试'}), 503)
         except Exception as e:
             services.logger.error(f'获取复习列表失败: {e}')
             return (services.jsonify({'error': '服务器内部错误'}), 500)

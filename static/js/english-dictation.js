@@ -342,6 +342,9 @@
         if (name !== 'player') {
             el('english-dictation-flashcard-word').hidden = true;
             el('english-dictation-flashcard-word').textContent = '';
+            el('english-dictation-flashcard-add').hidden = true;
+            el('english-dictation-flashcard-error').hidden = true;
+            el('english-dictation-flashcard-error').textContent = '';
         }
         el('english-dictation-home').hidden = name !== 'home';
         el('english-dictation-player').hidden = name !== 'player';
@@ -1210,8 +1213,17 @@
         status.classList.toggle('english-dictation-status-error', !!run?.answerError);
         const word = run?.words[run.index], sources = word?.sources || [];
         const saved = !!sources.length && sources.every((source) => run.savedMistakes.has(sourceKey(source, word)));
+        const addLabel = run?.answerBusy ? '正在加入…' : saved ? '已加入错题本' : run?.answerError ? '重试加入错题本' : '加入错题本';
         el('english-dictation-answer-add').disabled = !shown || !!run.answerBusy || saved;
-        el('english-dictation-answer-add').textContent = run?.answerBusy ? '正在加入…' : saved ? '已加入错题本' : run?.answerError ? '重试加入错题本' : '加入错题本';
+        el('english-dictation-answer-add').textContent = addLabel;
+        const flashcardAdd = el('english-dictation-flashcard-add');
+        flashcardAdd.hidden = el('english-dictation-flashcard-word').hidden;
+        flashcardAdd.disabled = flashcardAdd.hidden || run.answerBusy || saved;
+        flashcardAdd.textContent = addLabel;
+        flashcardAdd.dataset.saved = String(saved);
+        const flashcardError = el('english-dictation-flashcard-error');
+        flashcardError.hidden = flashcardAdd.hidden || !run.answerError;
+        flashcardError.textContent = flashcardError.hidden ? '' : run.answerMessage;
         el('english-dictation-answer-skip').disabled = !shown || !!run.answerBusy;
         el('english-dictation-answer-skip').textContent = saved ? '收起答案' : '暂不加入';
     }
@@ -1223,7 +1235,8 @@
         renderPlayer();
     }
     async function addCurrentAnswer() {
-        if (!run || run.completed || run.answerBusy || !run.answerVisible || !visible() || !current(capture())) return;
+        if (!run || run.completed || run.answerBusy || !visible() || el('english-dictation-player').hidden || !current(capture())) return;
+        if (!(run.flashcards ? run.flashcardRevealed : run.answerVisible)) return;
         const target = run, index = run.index, ctx = capture(), view = viewSequence, action = answerSequence;
         const word = run.words[index], groups = new Map();
         for (const source of word.sources || []) {
@@ -1665,6 +1678,7 @@
     el('english-dictation-next').addEventListener('click', next);
     el('english-dictation-answer-show').addEventListener('click', showCurrentAnswer);
     el('english-dictation-answer-add').addEventListener('click', addCurrentAnswer);
+    el('english-dictation-flashcard-add').addEventListener('click', addCurrentAnswer);
     el('english-dictation-answer-skip').addEventListener('click', () => { if (!run?.answerBusy) { clearCurrentAnswer(); renderPlayer(); } });
     el('english-dictation-jump-go').addEventListener('click', jumpToItem);
     el('english-dictation-player-exit').addEventListener('click', backHome);

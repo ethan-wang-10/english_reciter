@@ -1499,6 +1499,7 @@ async function loadReviewList() {
         preloadedReviewData = null;
         reviewDataStaleAfterImport = false;
         adaptReviewDataToAudioCapability(data);
+        if (data.summary) applySummaryStats(data.summary);
         renderTodayTaskPlan(data.plan || null);
         const restored = partitionRestoredReviewWords(data.words);
         currentReviewList = restored.mainWords;
@@ -1534,7 +1535,7 @@ async function loadReviewList() {
             !isReviewContextCurrent(reviewContext) ||
             requestSequence !== reviewDataRequestSequence
         ) return;
-        showMainBanner('加载复习列表失败，请稍后重试');
+        showMainBanner(error.status === 503 ? error.message : '加载复习列表失败，请稍后重试');
         document.getElementById('review-box').style.display = 'none';
     } finally {
         if (isReviewContextCurrent(reviewContext) && requestSequence === reviewDataRequestSequence) {

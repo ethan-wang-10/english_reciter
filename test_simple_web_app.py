@@ -440,6 +440,53 @@ def test_bootstrap_can_return_learning_without_waiting_for_rewards(client, monke
     assert saved == [True]
 
 
+def test_login_bootstrap_does_not_load_learning_or_rewards(client, monkeypatch):
+    _mock_student_session(monkeypatch, None)
+
+    def unexpected(*args, **kwargs):
+        pytest.fail('Login metadata must not load learning data or award XP')
+
+    monkeypatch.setattr(web, 'user_reciter_session', unexpected)
+    monkeypatch.setattr(web, '_read_learning_counts', unexpected)
+    monkeypatch.setattr(web.gamification_mod, 'public_profile', unexpected)
+    monkeypatch.setattr(web, '_auth_session_payload', lambda login: {'login_username': login})
+    monkeypatch.setattr(web, 'user_avatar_disk_path', lambda username: True)
+    monkeypatch.setattr(web, 'get_user_plan', lambda username: 'paid')
+
+    response = client.get(
+        '/api/bootstrap?include_learning=0&include_gamification=0',
+        headers={'Authorization': 'Bearer student-token'},
+    )
+
+    assert response.status_code == 200
+    payload = response.get_json()
+    assert payload['session']['login_username'] == 'alice'
+    assert payload['avatar_url'] == '/api/user/avatar/alice'
+    assert payload['plan'] == 'paid'
+    assert payload['summary'] is payload['review'] is payload['gamification'] is None
+    assert 'learning_load;' not in response.headers['Server-Timing']
+
+
+def test_gamification_reads_counts_from_existing_sqlite_without_loading_history(client, monkeypatch, tmp_path):
+    _mock_student_session(monkeypatch, None)
+    monkeypatch.setattr(web, 'DATA_DIR', tmp_path)
+    store = web.LearningSQLiteStore(tmp_path / 'alice' / 'learning.sqlite3', tmp_path / 'alice' / 'learning_data.json')
+    store.save([], [{'english': 'apple'}], {'review_states': {'apple': {'history': [{}]}}})
+
+    def unexpected(*args, **kwargs):
+        pytest.fail('The profile should count mastered rows without decoding learning history')
+
+    monkeypatch.setattr(web, 'user_reciter_session', unexpected)
+    monkeypatch.setattr(web.LearningSQLiteStore, 'load', unexpected)
+    monkeypatch.setattr(web, '_pk_stats_for_gamification', lambda username: (0, 0))
+    monkeypatch.setattr(web.gamification_mod, 'public_profile', lambda *args, **kwargs: kwargs)
+
+    response = client.get('/api/gamification', headers={'Authorization': 'Bearer student-token'})
+
+    assert response.status_code == 200
+    assert response.get_json()['mastered_words'] == 1
+
+
 def test_rapidocr_image_to_string_joins_nonempty_lines(monkeypatch) -> None:
     class FakeRapidOCREngine:
         def __call__(self, image):
@@ -684,7 +731,7 @@ def test_semantic_choices_expose_keyboard_shortcuts(client) -> None:
     assert "fd.append('english_only', englishOnly ? '1' : '0')" in javascript
     assert "function reviewWordHasNoLearningAttempt(word)" in javascript
     assert "function reviewQueueEndpoint(path)" in javascript
-    assert "reviewQueueEndpoint('/bootstrap')" in javascript
+    assert "/bootstrap?include_learning=0&include_gamification=0" in javascript
     assert "reviewQueueEndpoint('/words/review')" in javascript
     assert "word?.mastery?.by_type" in javascript
     assert "Number(word?.review_count)" in javascript
@@ -724,6 +771,8 @@ def test_review_endpoint_forwards_new_words_first_preference(client, monkeypatch
 
     reciter = ReviewPlanReciter()
     _mock_student_session(monkeypatch, reciter)
+    summary = {'due_count': 17, 'stats': {'mastered_words': 5}}
+    monkeypatch.setattr(web, '_summary_payload_from_reciter', lambda reciter: summary)
 
     response = client.get(
         '/api/words/review?new_words_first=1',
@@ -732,6 +781,7 @@ def test_review_endpoint_forwards_new_words_first_preference(client, monkeypatch
 
     assert response.status_code == 200
     assert reciter.received_new_words_first is True
+    assert response.get_json()['summary'] == summary
 
 
 def test_leaderboard_podium_exposes_avatar_reward_dialog(client) -> None:

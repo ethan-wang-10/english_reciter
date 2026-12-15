@@ -198,6 +198,27 @@ def test_connections_close_after_reads_writes_backups_and_errors(tmp_path, monke
             connection.execute('SELECT 1')
 
 
+def test_fresh_store_reads_migrated_counts_while_writer_is_open(tmp_path, monkeypatch):
+    legacy = tmp_path / 'learning_data.json'
+    writer = LearningSQLiteStore(tmp_path / 'learning.sqlite3', legacy)
+    writer.save([_word('apple', 'fruit')], [_word('pear', 'fruit')], {})
+    reader = LearningSQLiteStore(writer.db_path, legacy)
+    connect = reader._connect
+
+    def connect_without_wait():
+        connection = connect()
+        connection.execute('PRAGMA busy_timeout=0')
+        return connection
+
+    monkeypatch.setattr(reader, '_connect', connect_without_wait)
+    with closing(writer._connect()) as connection:
+        connection.execute('BEGIN IMMEDIATE')
+        connection.execute("DELETE FROM words WHERE bucket='mastered'")
+        assert reader.summary() == {'pending': 1, 'mastered': 1}
+        connection.commit()
+    assert reader.summary() == {'pending': 1, 'mastered': 0}
+
+
 def test_first_migration_is_safe_when_two_readers_arrive_together(tmp_path, monkeypatch):
     legacy = tmp_path / 'learning_data.json'
     legacy.write_text(json.dumps({'all_words': [_word('apple', 'fruit')]}), encoding='utf-8')
