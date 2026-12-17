@@ -20,6 +20,11 @@
       "sha256": "1b272a86e5061beaf6f8308d1b2e1b772c36bfa09909350299a474560040192c",
       "url": "/static/assets/css/exam-preparation.1b272a86e5061bea.css"
     },
+    "/static/css/math-journey.css": {
+      "bytes": 16955,
+      "sha256": "a61dd3b3f0496481960e9745ddb33ec210c077fc706e9413285d7334f4971110",
+      "url": "/static/assets/css/math-journey.a61dd3b3f0496481.css"
+    },
     "/static/css/style.css": {
       "bytes": 219308,
       "sha256": "88c3a77c3dfa7958acbcf1176411114cc4481a424a7bd89823228da1557041bc",
@@ -85,6 +90,21 @@
       "sha256": "4489aae2c8a8182d750ed242a854abe4f9fcbe3ffe25fa53587c58044e7a99d8",
       "url": "/static/assets/js/exam-preparation.4489aae2c8a8182d.js"
     },
+    "/static/js/math-journey-boards.js": {
+      "bytes": 20697,
+      "sha256": "223b50b9bb162470df009a56266181f3768c107e19cd0a6ee75048de60580677",
+      "url": "/static/assets/js/math-journey-boards.223b50b9bb162470.js"
+    },
+    "/static/js/math-journey-levels.js": {
+      "bytes": 26998,
+      "sha256": "62fdfb5318bafd521696ecef751f59c62074ac9b4c5f4e3ff8191590fc164b36",
+      "url": "/static/assets/js/math-journey-levels.62fdfb5318bafd52.js"
+    },
+    "/static/js/math-journey.js": {
+      "bytes": 21837,
+      "sha256": "ea2141d00c4abe95a228c8374e21795828d23dc17bca099b1ef2126cdd922680",
+      "url": "/static/assets/js/math-journey.ea2141d00c4abe95.js"
+    },
     "/static/js/performance.js": {
       "bytes": 17312,
       "sha256": "cabc7fdc8aff1192044338e4b49dd5731ea9f42dba029a18269c41bfad4916ca",
@@ -101,9 +121,9 @@
       "url": "/static/assets/js/subject-moyu.a713d841011e4ff4.js"
     },
     "/static/js/subject-portal.js": {
-      "bytes": 41948,
-      "sha256": "982ef3f16e84c558bc9d0e25792ca8f616e21cf45e6ae93871349a10dc1ef610",
-      "url": "/static/assets/js/subject-portal.982ef3f16e84c558.js"
+      "bytes": 42590,
+      "sha256": "0221e39eb11461f6603d33a13d16d0f71ae887cde874c44d61a0291741589d0a",
+      "url": "/static/assets/js/subject-portal.0221e39eb11461f6.js"
     },
     "/static/js/subject-practice.js": {
       "bytes": 22024,
@@ -124,6 +144,11 @@
       "bytes": 49241,
       "sha256": "0528bf065ba0644ec7322f7b526d757adafcde8fac362641b5f7c108a32031a0",
       "url": "/static/assets/js/textbook.0528bf065ba0644e.js"
+    },
+    "/static/subject-content/math/journey-islands.svg": {
+      "bytes": 9940,
+      "sha256": "d98052b9c41411f525fd5bcc67ab7799c7b20fcc546754cbcee3c5f561ab6c9c",
+      "url": "/static/assets/subject-content/math/journey-islands.d98052b9c41411f5.svg"
     }
   }
 }

@@ -12,7 +12,13 @@
     <link rel="stylesheet" href="/static/assets/css/subject-dictation.4f1d664c94d05ec5.css">
     <link rel="stylesheet" href="/static/assets/css/dictation-study.11578d82043adf1f.css">
     <script id="subject-site-config" type="application/json">{{ site_config|tojson }}</script>
-    <script src="/static/assets/js/subject-portal.982ef3f16e84c558.js" defer></script>
+    {% if site_config.id == 'math' %}
+    <link rel="stylesheet" href="/static/assets/css/math-journey.a61dd3b3f0496481.css">
+    <script src="/static/assets/js/math-journey-levels.62fdfb5318bafd52.js" defer></script>
+    <script src="/static/assets/js/math-journey-boards.223b50b9bb162470.js" defer></script>
+    <script src="/static/assets/js/math-journey.ea2141d00c4abe95.js" defer></script>
+    {% endif %}
+    <script src="/static/assets/js/subject-portal.0221e39eb11461f6.js" defer></script>
     <script src="/static/assets/js/subject-sso.5564dee98f722338.js" defer></script>
     <link rel="stylesheet" href="/static/assets/css/subject-practice.f0ee91842dda5926.css">
     <script src="/static/assets/js/subject-practice.abdc0fa32d4b5ac2.js" defer></script>
@@ -22,6 +28,10 @@
     <script src="/static/assets/js/subject-moyu.a713d841011e4ff4.js" defer></script>
 </head>
 <body data-view="auth">
+    {% if site_config.id == 'math' %}
+    <img id="journey-art" src="/static/assets/subject-content/math/journey-islands.d98052b9c41411f5.svg" alt="" hidden>
+    <dialog id="math-journey" aria-labelledby="journey-title"></dialog>
+    {% endif %}
     <a class="skip-link" href="#portal-main">跳到主要内容</a>
     <div class="site-shell">
         <header class="site-header">

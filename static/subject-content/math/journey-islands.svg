@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1980" height="150" viewBox="0 0 1980 150" stroke="#23536a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="island">
+      <ellipse cx="90" cy="119" rx="82" ry="21" fill="#4cc5c6" stroke="none"/>
+      <g fill="none" stroke="#efffff" stroke-width="3.5">
+        <path d="M3 119q10 12 33 14M144 133q25-4 32-15M69 144q29 4 53-2"/>
+      </g>
+      <path d="M16 103Q13 130 72 134Q138 140 164 116V100Z" fill="#da894a"/>
+      <ellipse cx="90" cy="103" rx="74" ry="25" fill="#ffdc83"/>
+      <path d="M26 102q1-16 27-20t64-3q26-1 36 15t-27 14q-22-1-35 6T54 113q-9-5-17-4t-11-7" fill="#8acc47" stroke="#427963" stroke-width="2"/>
+      <path d="M34 100q16 5 27 0m49 5 22-6" stroke="#bee964" stroke-width="4"/>
+      <path d="M58 118h7m4 3h3m54-4h11" stroke="#db9945" stroke-width="3"/>
+    </g>
+    <g id="palm">
+      <path d="M-8 0Q8-29-8-56L0-60Q19-32 3 1Z" fill="#c98448"/>
+      <path d="M0-15l7 2M1-29l8 2M0-43l8-3" stroke-width="2"/>
+      <g fill="#1fa36a">
+        <path d="M-4-56Q-9-91-33-79Q-19-72-19-66Q-47-77-45-44Q-32-64-4-56Z"/>
+        <path d="M-4-56Q5-90 30-79L16-68Q40-66 38-42Q16-58-4-56Z"/>
+      </g>
+      <path d="M-4-56Q-34-58-26-32L-20-41L-15-39Q-17-48-4-56Q19-51 15-31Q26-49 14-58Z" fill="#78d646"/>
+      <circle cx="-2" cy="-55" r="5" fill="#ffb63f"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0Q-18 1-15-15Q-7-15-4-7Q-8-23 3-25Q9-16 4-7Q15-20 17-13Q20-2 0 0" fill="#28ae6e" stroke-width="2"/>
+    </g>
+    <g id="flag">
+      <path d="M0 0V-31"/>
+      <path d="M0-31q8-4 16 0t15-1l-4 8 4 7q-7 4-15 0T0-17Z" fill="#ff6358"/>
+    </g>
+    <g id="tower">
+      <path d="M-22 0L-13-67H13L22 0Z" fill="#fff8dd"/>
+      <path d="M-20-17L18-36L16-51L-18-35Z" fill="#fa6455" stroke-width="2"/>
+      <path d="M-6 0V-9q6-9 12 0v9Z" fill="#485981"/>
+      <rect x="-19" y="-91" width="38" height="25" rx="4" fill="#ffd13e"/>
+      <path d="M-9-89v20M9-89v20M-22-66h44M0-104v-8" fill="none"/>
+      <path d="M-24-90L0-108L24-90Z" fill="#fe6b4d"/>
+      <rect x="-23" y="-69" width="46" height="7" rx="3" fill="#3785a7"/>
+      <path d="M-5-78l7-6" stroke="white"/>
+    </g>
+    <g id="boat">
+      <path d="M-54-19L54-20Q41 2 29 3H-29Q-42 3-54-19Z" fill="#ed6549"/>
+      <path d="M-48-11h94" stroke="#ffdf83" stroke-width="5"/>
+      <path d="M-59 3q10 6 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#ecffff" stroke-width="5"/>
+    </g>
+    <g id="crate">
+      <rect width="34" height="30" rx="3" fill="#d49046"/>
+      <path d="M5 5h24v20H5ZM5 5l24 20M5 25L29 5" fill="none" stroke="#ffd582" stroke-width="4"/>
+    </g>
+    <g id="glint" fill="#ffda39" stroke="#aa680f" stroke-width="1.5">
+      <path d="M0-11L3-3L10 0L3 3L0 11L-3 3L-10 0L-3-3Z"/>
+    </g>
+  </defs>
+
+  <!-- Lamp workshop -->
+  <g>
+    <use xlink:href="#island"/>
+    <use xlink:href="#palm" transform="translate(134 93) scale(.78)"/>
+    <use xlink:href="#crate" transform="translate(41 70)"/>
+    <use xlink:href="#crate" transform="translate(75 70)"/>
+    <path d="M76 69C76 55 60 54 60 36a28 28 0 1 1 56 0c0 18-16 19-16 33Z" fill="#ffd340"/>
+    <path d="M70 35q0-13 12-16" stroke="#fff9ad" stroke-width="6" fill="none"/>
+    <path d="M84 68l-5-27 9 8 9-8-5 27" fill="none" stroke="#db7741"/>
+    <rect x="74" y="65" width="28" height="18" rx="6" fill="#7f9db7"/>
+    <path d="M77 74h22M42 37h8m-1-21 6 5m71 15h9m-12-16 6-6" stroke-width="4"/>
+    <use xlink:href="#leaf" transform="translate(127 105)"/>
+  </g>
+
+  <!-- Navigation -->
+  <g transform="translate(180)">
+    <use xlink:href="#island"/>
+    <use xlink:href="#palm" transform="translate(41 93) scale(.63)"/>
+    <path d="M89 96V21" stroke-width="5"/>
+    <use xlink:href="#flag" transform="translate(89 38)"/>
+    <path d="M85 28Q53 50 49 77H85Z" fill="#fff8d3"/>
+    <path d="M96 35Q126 48 139 77H96Z" fill="#ff8056"/>
+    <path d="M99 54q15 3 23 12H99Z" fill="#ffde65" stroke="none"/>
+    <use xlink:href="#boat" transform="translate(92 101)"/>
+    <use xlink:href="#glint" transform="translate(143 30)"/>
+  </g>
+
+  <!-- Ferry -->
+  <g transform="translate(360)">
+    <use xlink:href="#island"/>
+    <path d="M48 92V49h78l10 43Z" fill="#fff7d7"/>
+    <path d="M75 49V26h39v23" fill="#ffe697"/>
+    <rect x="68" y="22" width="53" height="8" rx="3" fill="#ff6154"/>
+    <path d="M93 21V9M61 50l-6-19H43l3 19" fill="#4ea5c8"/>
+    <rect x="38" y="47" width="96" height="9" rx="3" fill="#ffb33e"/>
+    <path d="M62 66h59v13H62ZM77 66v13M92 66v13M107 66v13" fill="#68d2e8"/>
+    <use xlink:href="#boat" transform="translate(90 107) scale(1.11)"/>
+    <circle cx="57" cy="85" r="12" fill="#fff"/>
+    <circle cx="57" cy="85" r="5" fill="#d75040"/>
+  </g>
+
+  <!-- Gauge -->
+  <g transform="translate(540)">
+    <use xlink:href="#island"/>
+    <use xlink:href="#palm" transform="translate(136 94) scale(.76)"/>
+    <path d="M80 97L82 53H96L101 97Z" fill="#a86533"/>
+    <rect x="62" y="87" width="54" height="15" rx="5" fill="#ffc760"/>
+    <circle cx="88" cy="48" r="37" fill="#ea6854"/>
+    <circle cx="88" cy="48" r="30" fill="#fff5ce"/>
+    <path d="M88 24v7M64 48h6m36 0h6M70 30l5 5m27 0 5-5M88 48L74 59M88 48l14-9"/>
+    <circle cx="88" cy="48" r="5" fill="#5ac3ea"/>
+    <use xlink:href="#leaf" transform="translate(46 98)"/>
+  </g>
+
+  <!-- Relay bridge -->
+  <g transform="translate(720)">
+    <use xlink:href="#island"/>
+    <path d="M82 91L62 122Q94 130 116 121L99 91" fill="#5ad3ef" stroke="none"/>
+    <path d="M35 98Q90 61 145 98L145 80Q90 43 35 80Z" fill="#ff9a57"/>
+    <path d="M42 74Q91 37 139 74M41 73V40M138 73V40M65 62V47M114 62V47M90 56V41" fill="none" stroke-width="5"/>
+    <path d="M41 43Q90 22 138 43" fill="none"/>
+    <use xlink:href="#flag" transform="translate(41 40) scale(.8)"/>
+    <use xlink:href="#flag" transform="translate(138 40) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(44 105) scale(.8)"/>
+    <use xlink:href="#leaf" transform="translate(134 105) scale(.8)"/>
+  </g>
+
+  <!-- Harbor -->
+  <g transform="translate(900)">
+    <use xlink:href="#island"/>
+    <use xlink:href="#palm" transform="translate(48 96) scale(.84)"/>
+    <use xlink:href="#tower" transform="translate(97 105) scale(.89)"/>
+    <use xlink:href="#crate" transform="translate(114 76)"/>
+    <use xlink:href="#glint" transform="translate(135 33)"/>
+    <use xlink:href="#leaf" transform="translate(63 109)"/>
+  </g>
+
+  <!-- Spring -->
+  <g transform="translate(1080)">
+    <use xlink:href="#island"/>
+    <path d="M32 99L38 63L56 57L68 27L107 19L124 58L142 65L148 102Z" fill="#6b9694"/>
+    <path d="M52 58L67 23L108 17L119 41L98 33L69 46Z" fill="#90d543" stroke="#427763"/>
+    <path d="M75 37Q92 26 104 31L111 95L128 109Q89 127 51 109L75 93Z" fill="#4fcef3"/>
+    <path d="M84 46L82 87M95 53L99 87M64 104Q72 95 80 102Q89 95 96 102Q107 96 113 103" stroke="#d6fffe" fill="none" stroke-width="5"/>
+    <use xlink:href="#palm" transform="translate(140 88) scale(.72)"/>
+    <use xlink:href="#leaf" transform="translate(43 103)"/>
+  </g>
+
+  <!-- Patchwork sail -->
+  <g transform="translate(1260)">
+    <use xlink:href="#island"/>
+    <use xlink:href="#palm" transform="translate(132 93) scale(.83)"/>
+    <path d="M55 97V27M117 92V29" stroke-width="6"/>
+    <path d="M39 33Q76 22 130 33M39 88Q76 77 130 88"/>
+    <path d="M48 30Q79 24 126 32Q98 63 122 86Q78 79 48 86Q21 58 48 30Z" fill="#fffbe3"/>
+    <path d="M48 30L66 28Q44 61 65 83L48 86Q21 58 48 30Z" fill="#388cd3"/>
+    <path d="M66 28L86 28Q65 59 83 82L65 83Q44 61 66 28Z" fill="#37c7df"/>
+    <path d="M86 28L107 29Q85 57 102 83L83 82Q65 59 86 28Z" fill="#ffbc38"/>
+    <use xlink:href="#flag" transform="translate(55 29) scale(.75)"/>
+    <use xlink:href="#leaf" transform="translate(115 105)"/>
+  </g>
+
+  <!-- Searchlight -->
+  <g transform="translate(1440)">
+    <use xlink:href="#island"/>
+    <path d="M83 47L156 4L163 56L90 67Z" fill="#ffe979" stroke="#e6ae37"/>
+    <path d="M65 94V54H84V94Z" fill="#577693"/>
+    <rect x="49" y="85" width="51" height="17" rx="5" fill="#fc8b4d"/>
+    <g transform="translate(71 57) rotate(-21)">
+      <rect x="-34" y="-20" width="54" height="41" rx="15" fill="#ff754d"/>
+      <path d="M-21-11v22M-11-11v22"/>
+      <rect x="7" y="-25" width="24" height="52" rx="6" fill="#528db8"/>
+      <ellipse cx="31" cy="1" rx="10" ry="26" fill="#fff6b4"/>
+    </g>
+    <use xlink:href="#leaf" transform="translate(125 101)"/>
+    <use xlink:href="#glint" transform="translate(135 32) scale(.7)"/>
+  </g>
+
+  <!-- Market -->
+  <g transform="translate(1620)">
+    <use xlink:href="#island"/>
+    <path d="M45 94V46H134V94" fill="#ffd9a1"/>
+    <rect x="37" y="71" width="103" height="30" rx="4" fill="#de9154"/>
+    <path d="M45 78h87M45 87h87M45 95h87" stroke="#ffcb76" stroke-width="4"/>
+    <path d="M34 41L51 17H125L144 41V47Q134 67 122 47Q111 67 100 47Q89 67 78 47Q67 67 56 47Q45 67 34 47Z" fill="#f35f5a"/>
+    <path d="M56 47V41L67 17H82L78 41V47Q67 67 56 47ZM100 47V41L96 17H111L122 41V47Q111 67 100 47Z" fill="#fff7e2"/>
+    <path d="M34 41H144"/>
+    <circle cx="90" cy="75" r="18" fill="#ffbc1c"/>
+    <circle cx="90" cy="75" r="12" stroke="#ffe882" fill="none" stroke-width="4"/>
+    <use xlink:href="#glint" transform="translate(145 18)"/>
+    <use xlink:href="#leaf" transform="translate(44 106) scale(.8)"/>
+  </g>
+
+  <!-- Lighthouse -->
+  <g transform="translate(1800)">
+    <use xlink:href="#island"/>
+    <path d="M90 30L10 8V53ZM90 30L170 8V53Z" fill="#fff2a7" stroke="#efb537" stroke-width="2"/>
+    <use xlink:href="#palm" transform="translate(132 103) scale(.8)"/>
+    <use xlink:href="#tower" transform="translate(88 114) scale(.98)"/>
+    <use xlink:href="#glint" transform="translate(46 30) scale(.85)"/>
+    <use xlink:href="#glint" transform="translate(144 25) scale(.7)"/>
+    <use xlink:href="#leaf" transform="translate(45 105)"/>
+    <use xlink:href="#leaf" transform="translate(132 112) scale(.74)"/>
+  </g>
+</svg>

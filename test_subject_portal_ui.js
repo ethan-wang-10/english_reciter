@@ -33,13 +33,15 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
             this.children = [];
             this.listeners = {};
             this.dataset = {};
-            this.style = {};
+            this.style = { setProperty(key, value) { this[key] = value; } };
             this.ownText = '';
             for (const [name, value] of Object.entries(attributes)) {
                 if (name.startsWith('data-')) this.dataset[name.slice(5)] = value;
             }
             this._classes = new Set((attributes.class || '').split(/\s+/).filter(Boolean));
             this.classList = {
+                add: (name) => this.classList.toggle(name, true),
+                remove: (name) => this.classList.toggle(name, false),
                 toggle: (name, value) => {
                     const enabled = value === undefined ? !this._classes.has(name) : value;
                     if (enabled) this._classes.add(name); else this._classes.delete(name);
@@ -56,6 +58,12 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
         get textContent() { return this.ownText + this.children.map((child) => child.textContent).join(''); }
         set innerHTML(_value) { throw new Error('Untrusted resource content must use safe DOM nodes'); }
         get innerHTML() { throw new Error('Tests should inspect the DOM nodes'); }
+        get isConnected() { return root.contains(this); }
+        append(...children) { children.forEach(child => this.appendChild(child)); }
+        prepend(child) { this.children.unshift(child); child.parentElement = this; }
+        showModal() { this.open = true; }
+        close() { this.open = false; }
+        scrollIntoView() {}
         appendChild(child) { this.children.push(child); child.parentElement = this; return child; }
         replaceChildren(...children) { this.children = []; this.ownText = ''; children.forEach((child) => this.appendChild(child)); }
         setAttribute(name, value) { this.attributes[name] = String(value); if (name === 'id') this.id = value; if (name === 'class') this.className = value; }
@@ -65,6 +73,7 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
         querySelectorAll(selector) {
             const tests = selector.split(',').map((value) => value.trim());
             const matches = (node) => tests.some((query) => {
+                if (query.startsWith('#')) return node.id === query.slice(1);
                 if (query.startsWith('.')) return (node.attributes.class || '').split(/\s+/).includes(query.slice(1));
                 if (query.startsWith('[')) {
                     const attribute = query.match(/^\[([^=\]]+)(?:="([^"]*)")?\]$/);
@@ -143,6 +152,8 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
             body: state.body, title: '',
             getElementById: (id) => elements.get(id),
             createElement: (tagName) => new Element(tagName),
+            createElementNS: (_ns, tagName) => new Element(tagName),
+            createTextNode(value) { const node = new Element('#text'); node.textContent = value; return node; },
             querySelectorAll: (selector) => root.querySelectorAll(selector),
             querySelector: (selector) => selector === 'meta[name="theme-color"]' ? state.themeColor : root.querySelector(selector),
         },
@@ -172,6 +183,11 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
             return { status, ok: status >= 200 && status < 300, json: async () => response.data || {} };
         },
     });
+    if (subject === 'math') {
+        for (const part of ['math-journey-levels', 'math-journey-boards', 'math-journey']) {
+            vm.runInContext(fs.readFileSync(path.join(__dirname, 'static/js', part + '.js'), 'utf8'), context);
+        }
+    }
     vm.runInContext(source, context);
     return {
         state, context, storage, api: window.subjectPortal, config,
@@ -184,6 +200,221 @@ function subjectUI({ subject = 'chinese', storage = new Map(), href } = {}) {
         },
     };
 }
+
+const mathPoints = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/catalog.json'))).knowledge;
+async function journeyUI({ storage = new Map(), parent = false } = {}) {
+    const ui = subjectUI({ subject: 'math', storage });
+    ui.state.account.is_parent = parent;
+    ui.state.resources.knowledge = [...mathPoints, { ...mathPoints[0], id: 'unrelated' }];
+    await ui.login(parent ? 'alice_parent' : 'alice');
+    await ui.field('knowledge-tab').fire('click');
+    const list = ui.field('knowledge-list');
+    const dialog = ui.field('math-journey');
+    const query = selector => dialog.querySelector(selector);
+    const click = selector => query(selector).fire('click');
+    const enter = i => list.querySelectorAll('.mj-entry')[i].fire('click');
+    const submit = () => query('form').fire('submit');
+    return { ...ui, dialog, list, enter, query, click, submit };
+}
+
+test('math journey sits beside reading, keeps the list, shares checkpoints only within the signed-in user', async () => {
+    const { state, context, storage, list, dialog, enter, click, query, submit, field, api } = await journeyUI();
+    assert.equal(list.querySelectorAll('.mj-entry').length, 2);
+    const first = list.children[0];
+    const read = first.querySelector('.resource-read');
+    const play = first.querySelector('.mj-entry');
+    const actions = read.parentElement.children;
+    assert.equal(actions[actions.indexOf(read) + 1], play);
+    assert.match(play.textContent, /知识点学习/);
+    first.querySelector('details').open = true;
+    context.window.scrollY = 347;
+    const count = state.calls.length;
+    await enter(0);
+    assert.equal(dialog.open, true);
+    assert.equal(dialog.querySelectorAll('.mj-stop').length, 6);
+    await click('.mj-stop');
+    await submit();
+    assert.match(query('.mj-again').textContent, /还差/);
+    await submit();
+    assert.equal(query('.mj-example').hidden, false);
+    assert.equal(storage.has('earthturtle:math:grade4:term1:journey-v1:alice:split'), false);
+    const slider = query('input');
+    slider.value = '10';
+    await slider.fire('input');
+    await submit();
+    assert.match(query('.mj-good').textContent, /4×10/);
+    await dialog.fire('cancel');
+    assert.equal(dialog.open, false);
+    assert.equal(state.focused, play);
+    assert.equal(context.window.scrollY, 347);
+    assert.equal(first.querySelector('details').open, true);
+    await enter(1);
+    assert.equal(dialog.querySelectorAll('.mj-stop').length, 10);
+    await click('.mj-stop');
+    assert.match(query('.mj-phase').textContent, /2 \/ 3/);
+    const review = query('.mj-revisit');
+    review.open = true;
+    await review.fire('toggle');
+    const experiment = review.querySelector('input');
+    assert.equal(Number(experiment.value), 10);
+    experiment.value = '7';
+    await experiment.fire('input');
+    await submit();
+    assert.match(query('.mj-again').textContent, /先选/);
+    assert.equal(query('.mj-tally').textContent.trim(), '0 / 10');
+    assert.equal(state.calls.length, count);
+    await api.acceptSession({ username: 'next', access_token: 'next-token' });
+    assert.equal(dialog.open, false);
+    assert.equal(dialog.textContent, '');
+    await field('subject-logout').fire('click');
+    const parent = await journeyUI({ storage, parent: true });
+    await parent.enter(0);
+    await parent.click('.mj-stop');
+    assert.match(parent.query('.mj-phase').textContent, /1 \/ 3/);
+    await parent.field('subject-logout').fire('click');
+    const resumed = await journeyUI({ storage });
+    await resumed.enter(0);
+    await resumed.click('.mj-stop');
+    assert.match(resumed.query('.mj-phase').textContent, /2 \/ 3/);
+    resumed.api.showSection('papers');
+    assert.equal(resumed.dialog.open, false);
+});
+
+test('a corrupt or blocked browser store does not prevent play or grant progress', async () => {
+    const key = 'earthturtle:math:grade4:term1:journey-v1:alice:split';
+    const ui = await journeyUI({ storage: new Map([[key, '{"part":8,"wins":-3}']]) });
+    await ui.enter(0);
+    assert.equal(ui.query('.mj-stop').dataset.state, 'new');
+    ui.context.localStorage.setItem = () => { throw new Error('QuotaExceededError'); };
+    await ui.click('.mj-stop');
+    ui.query('input').value = 10;
+    await ui.query('input').fire('input');
+    await ui.submit();
+    await ui.click('.mj-header-action');
+    assert.match(ui.query('.mj-launch').textContent, /本次/);
+    await ui.click('.mj-stop');
+    assert.match(ui.query('.mj-phase').textContent, /2 \/ 3/);
+});
+
+test('unrelated subjects do not get a math game even if knowledge ids match', async () => {
+    const ui = subjectUI({ subject: 'chinese' });
+    ui.state.resources.knowledge = [{ ...mathPoints[0], pdf_url: '/static/subject-content/chinese/points.pdf' }];
+    await ui.login();
+    await ui.field('knowledge-tab').fire('click');
+    assert.ok(ui.field('knowledge-list').querySelector('.resource-read'));
+    assert.equal(ui.field('knowledge-list').querySelector('.mj-entry'), null);
+});
+
+test('both routes, every construction and every transfer problem work across three voyages', async () => {
+    const { dialog, enter, click, query, submit, state } = await journeyUI();
+    const callsBefore = state.calls.length;
+    const directions = ['北','东北','东','东南','南','西南','西','西北'];
+    const valid = async () => {
+        await submit();
+        assert.ok(query('.mj-good'), query('#mj-prompt').textContent + ' ' + query('.mj-feedback').textContent);
+    };
+    const solutions = v => {
+        const amount = [360508, 476050, 585000][v];
+        const group = [4,5,6][v];
+        const beds = [250,300,350][v] * 6;
+        return {
+            split: [10, '右边还有', (24 + 12 * v) * 100],
+            sail: [['东北 东','西北 西','东南 北'][v], ['西南方','东南方','西北方'][v], ['东','北','南'][v]],
+            pack: [5, '不用，岸上', [5 + v, 3]],
+            round: [[495000,995000,395000][v], '≈ ' + [50,100,40][v] + ' 万', [amount, Math.round(amount / 10000)]],
+            teams: [group, '减少 1 人', group],
+            harbor: [10, Math.ceil(13 * group / 10), [30,40,50][v], '西南'],
+            water: [[2350,2600,2150][v], '8 杯', [965,920,795][v]],
+            flags: [2 + v, '布条还是', [5 - v, (5 - v) * 2, 20]],
+            angle: [115 - 10 * v, '一样大', 90 - (28 + 11 * v)],
+            market: [6 + v, '不能，', 5 + v],
+            beacon: [3 + v, beds, 115 - 10 * v],
+        };
+    };
+    for (let v = 0; v < 3; v++) {
+        for (const [key, answers] of Object.entries(solutions(v))) {
+            const mid = ['split', 'sail', 'pack', 'round', 'teams', 'harbor'].includes(key);
+            await enter(mid ? 0 : 1);
+            const stop = dialog.querySelectorAll('.mj-stop').find(button => button.dataset.stop === key);
+            await stop.fire('click');
+            for (const [idx, solution] of answers.entries()) {
+                const board = query('fieldset');
+                const kind = board.className.split(' ').at(-1);
+                await submit();
+                assert.ok(query('.mj-again'), key + ' cannot pass untouched');
+                switch (kind) {
+                    case 'mj-split': case 'mj-angle': case 'mj-round':
+                        query('input').value = solution;
+                        await query('input').fire('input');
+                        break;
+                    case 'mj-sail':
+                        for (const name of solution.split(' ')) {
+                            const btn = board.querySelectorAll('button').find(b => Number(b.dataset.direction) === directions.indexOf(name));
+                            assert.equal(btn.disabled, false);
+                            await btn.fire('click');
+                        }
+                        break;
+                    case 'mj-pack': case 'mj-teams':
+                        for (let k = kind === 'mj-pack' ? 2 : 0; k < solution; k++) {
+                            await query('.mj-controls').children.at(-1).fire('click');
+                            if (kind === 'mj-teams' && k + 2 === solution) {
+                                await submit();
+                                assert.match(query('.mj-again').textContent, /相等/);
+                            }
+                        }
+                        break;
+                    case 'mj-water': {
+                        let water = solution;
+                        for (const [i, ml] of [1000, 250, 50].entries()) {
+                            while (water >= ml) {
+                                await query('.mj-cups').children[i].children[2].fire('click');
+                                water -= ml;
+                            }
+                        }
+                        break;
+                    }
+                    case 'mj-flags': case 'mj-market':
+                        for (let i = 0; i < solution; i++) await board.querySelector('[aria-pressed="false"]').fire('click');
+                        break;
+                    case 'mj-choose': {
+                        const options = board.querySelectorAll('.mj-choice');
+                        const correct = options.filter(item => item.textContent.includes(solution));
+                        assert.equal(correct.length, 1, key + ' ' + solution);
+                        for (const option of options.filter(item => item !== correct[0])) {
+                            await option.fire('click');
+                            await submit();
+                            assert.ok(query('.mj-again'), key + ' ' + option.textContent);
+                        }
+                        await correct[0].fire('click');
+                        break;
+                    }
+                    case 'mj-solve': {
+                        const inputs = board.querySelectorAll('input');
+                        assert.equal(inputs.length, [solution].flat().length);
+                        inputs.forEach((item, i) => { item.value = String([solution].flat()[i]); });
+                        if (key === 'flags') {
+                            inputs[2].value = '0';
+                            await submit();
+                            assert.match(query('.mj-again').textContent, /分母/);
+                            inputs[2].value = '２０';
+                        }
+                        break;
+                    }
+                    default: assert.fail(kind);
+                }
+                await valid();
+                if (idx < answers.length - 1) await click('.mj-primary');
+            }
+            await click('.mj-header-action');
+            assert.equal(dialog.querySelectorAll('.mj-stop').find(b => b.dataset.stop === key).dataset.state, 'won');
+            await dialog.fire('cancel');
+        }
+        await enter(1);
+        assert.match(query('.mj-tally').textContent, /10 \/ 10/);
+        await dialog.fire('cancel');
+    }
+    assert.equal(state.calls.length, callsBefore, 'Journey must not post to practice or records');
+});
 
 function descendant(node, tagName) { return node.querySelectorAll(tagName); }
 

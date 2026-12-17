@@ -59,6 +59,7 @@
     }
 
     function showAuth(view = 'login', clearMessages = true) {
+        window.mathJourney?.close(false);
         closeResourceReader(false);
         document.body.dataset.view = 'auth';
         el('auth-view').hidden = false;
@@ -82,6 +83,7 @@
     }
 
     function clearSession(message = '', persist = true) {
+        window.mathJourney?.reset();
         window.subjectMoyu?.reset();
         window.subjectDictation?.reset();
         window.subjectPractice?.reset();
@@ -280,6 +282,7 @@
 
     async function switchSubject(target) {
         if (!target || target.id === config.id) return;
+        window.mathJourney?.close(false);
         closeResourceReader(false);
         if (window.subjectSSO && typeof window.subjectSSO.navigate === 'function' && token) {
             const ctx = context();
@@ -404,6 +407,12 @@
                 read.textContent = name === 'papers' ? '查看考卷' : '打开阅读';
                 read.addEventListener('click', () => openResourceReader(name, item, read));
                 actions.appendChild(read);
+                if (name === 'knowledge' && config.id === 'math' && window.mathJourney?.supports(item.id)) {
+                    const play = window.mathJourney.entry(() => {
+                        if (activeSection === 'knowledge' && account && token) window.mathJourney.open(item.id, play);
+                    });
+                    actions.appendChild(play);
+                }
                 const downloadUrl = materialDownload(name, item);
                 if (downloadUrl) {
                     const download = document.createElement('a');
@@ -489,6 +498,7 @@
 
     function showSection(name, focus = false) {
         if (!sections.includes(name) || !token || !account) return;
+        window.mathJourney?.close(false);
         closeResourceReader(false);
         window.subjectPractice?.leaveView();
         if (name !== 'writing') window.subjectWriting?.leaveView();
@@ -582,6 +592,7 @@
     }
 
     async function acceptSession(data) {
+        window.mathJourney?.reset();
         window.subjectMoyu?.reset();
         if (!data || typeof data.access_token !== 'string' || !data.access_token) throw new Error('登录返回无效，请重试。');
         closeResourceReader(false);
@@ -771,7 +782,10 @@
         }
     });
     window.addEventListener('keydown', readerKeyboard);
-    window.addEventListener('pagehide', () => closeResourceReader(false));
+    window.addEventListener('pagehide', () => {
+        window.mathJourney?.close(false);
+        closeResourceReader(false);
+    });
 
     window.subjectPortal = {
         apiRequest, acceptSession, switchSubject, showSection, refreshSection, refreshRecords,
