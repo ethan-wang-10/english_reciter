@@ -189,8 +189,12 @@ def validate_coaching(value, configuration=None):
     return deepcopy(value)
 
 
-def _validate_paragraph_plan(value, configuration):
-    _object(value, ('theme', 'structure', 'selected'))
+def _validate_paragraph_plan(value, configuration, *, allow_title=False):
+    fields = ('theme', 'structure', 'selected')
+    if allow_title and isinstance(value, dict) and 'title' in value:
+        _string(value['title'], 80)
+        fields += ('title',)
+    _object(value, fields)
     for field in ('theme', 'structure'):
         allowed = {option['id'] for option in configuration[field + 's']}
         if not isinstance(value[field], str) or value[field] not in {'', *allowed}:
@@ -218,7 +222,7 @@ def validate_data(value, lesson=None):
     if 'paragraph_plan' in value:
         if not plan or 'guidance' in lesson:
             raise WritingError('这份练习没有分段提纲，请另开一次练习。')
-        _validate_paragraph_plan(value['paragraph_plan'], plan)
+        _validate_paragraph_plan(value['paragraph_plan'], plan, allow_title='assignment' in plan)
     if type(value['stage']) is not int or not 0 <= value['stage'] <= 5:
         raise WritingError('练习步骤无效。')
     if value['mode'] not in ('material', 'personal') or value['review_round'] not in ('structure', 'language'):
@@ -438,7 +442,10 @@ def _teaching_configuration(value):
 
 
 def _paragraph_plan_configuration(value):
-    _object(value, ('themes', 'structures', 'paragraphs', 'recommended', 'sample'))
+    fields = ('themes', 'structures', 'paragraphs', 'recommended', 'sample')
+    if isinstance(value, dict) and 'assignment' in value:
+        fields += ('assignment',)
+    _object(value, fields)
 
     def teaching_text(value, *, optional=False):
         _string(value, 400)
@@ -474,6 +481,22 @@ def _paragraph_plan_configuration(value):
         teaching_text(part['title'])
         teaching_text(part['prompt'])
         option_list(part['options'], ('text',))
+    if 'assignment' in value:
+        assignment = _object(value['assignment'], ('minimum_han', 'sample_note', 'heartbeat'))
+        if type(assignment['minimum_han']) is not int or assignment['minimum_han'] < 1:
+            raise ValueError('Invalid writing length target')
+        teaching_text(assignment['sample_note'])
+        if sum(part['focus'] for part in paragraphs) != 1:
+            raise ValueError('Choose one default focus paragraph')
+        points = assignment['heartbeat']
+        if not isinstance(points, list) or len(points) != len(paragraphs):
+            raise ValueError('Each paragraph needs a heartbeat point')
+        for point in points:
+            _object(point, ('event', 'mood', 'level'))
+            teaching_text(point['event'])
+            teaching_text(point['mood'])
+            if type(point['level']) is not int or not 1 <= point['level'] <= 4:
+                raise ValueError('Invalid heartbeat level')
     recommended = value['recommended']
     _validate_paragraph_plan(recommended, value)
     if not recommended['theme'] or not recommended['structure'] or not all(recommended['selected'].values()):

@@ -78,6 +78,7 @@
             && (value.guidance === undefined || validGuidance(value.guidance))
             && (value.coaching === undefined || validCoaching(value.coaching))
             && (value.paragraph_plan === undefined || (strings(value.paragraph_plan, ['theme', 'structure'])
+                && (value.paragraph_plan.title === undefined || typeof value.paragraph_plan.title === 'string')
                 && object(value.paragraph_plan.selected)
                 && value.outline.every(({ id }) => Array.isArray(value.paragraph_plan.selected[id])
                     && value.paragraph_plan.selected[id].every((choice) => typeof choice === 'string'))));
@@ -934,7 +935,9 @@
         const config = lesson.paragraph_plan;
         const theme = config.themes.find(({ id }) => id === state.paragraph_plan.theme);
         const structure = config.structures.find(({ id }) => id === state.paragraph_plan.structure);
-        return [theme && `中心　${theme.text}`, structure && `顺序　${structure.text}`,
+        const focus = config.assignment && state.outline.find((card) => card.focus);
+        return [state.paragraph_plan.title && `题目　${state.paragraph_plan.title}`,
+            theme && `中心　${theme.text}`, structure && `顺序　${structure.text}`, focus && `详写　${focus.purpose}`,
             ...config.paragraphs.map((part) => `${part.title}　${selectedPlanPoints(part, state).join('、') || '待选'}`)].filter(Boolean);
     }
     function openParagraphPlanStage(target) {
@@ -959,9 +962,51 @@
         group.appendChild(choices);
         parent.appendChild(group);
     }
+    function renderHeartbeat(parent, points) {
+        const section = node('section', '', 'writing-heartbeat');
+        section.appendChild(node('h4', '心跳曲线 · 哪一刻我的心跳得最厉害？'));
+        const chart = node('div', '', 'writing-heartbeat-chart');
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', `0 0 ${points.length * 100} 100`);
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        const curve = document.createElementNS(svg.namespaceURI, 'path');
+        chart.appendChild(svg);
+        let path = '', previous;
+        points.forEach(({ event, mood, level }, index) => {
+            const card = data.outline[index];
+            const x = 100 * index + 50;
+            const y = card.focus ? 15 : 95 - level * 15;
+            path += index ? ` C ${x - 50} ${previous} ${x - 50} ${y} ${x} ${y}` : `M ${x} ${y}`;
+            previous = y;
+            const point = node('button', '', 'writing-heartbeat-point');
+            point.id = 'writing-heartbeat-' + card.id;
+            point.type = 'button';
+            point.disabled = !editable() || navigationBusy || transitionBusy || abandonBusy;
+            point.setAttribute('aria-pressed', String(card.focus));
+            point.setAttribute('aria-label', `${event}，${mood}，选为详写段`);
+            const mark = node('span', card.focus ? '♥' : '●', 'writing-heartbeat-mark');
+            mark.setAttribute('style', `top: ${y}px`);
+            mark.setAttribute('aria-hidden', 'true');
+            point.append(mark, node('strong', event), node('span', mood));
+            point.addEventListener('click', () => {
+                if (!editable() || point.disabled || card.focus) return;
+                data.outline.forEach((item) => { item.focus = item.id === card.id; });
+                changed();
+                renderStage();
+                el(point.id)?.focus({ preventScroll: true });
+            });
+            chart.appendChild(point);
+        });
+        curve.setAttribute('d', path);
+        svg.appendChild(curve);
+        section.appendChild(chart);
+        parent.appendChild(section);
+    }
     function renderPlanBuilder(parent) {
         const config = lesson.paragraph_plan;
         const plan = data.paragraph_plan;
+        if (config.assignment) renderHeartbeat(parent, config.assignment.heartbeat);
         if (editable() && !planReady()) {
             const recommend = button('用参考提纲补齐', () => {
                 if (!editable()) return;
@@ -982,43 +1027,86 @@
         const groups = node('div', '', 'writing-plan-groups');
         renderPlanOptions(groups, 'theme', '想表达的中心', config.themes, [plan.theme], (id) => { plan.theme = id; });
         renderPlanOptions(groups, 'structure', '写作顺序', config.structures, [plan.structure], (id) => { plan.structure = id; });
-        for (const part of config.paragraphs) {
-            renderPlanOptions(groups, part.id, part.title, part.options, plan.selected[part.id], (id) => {
+        for (const [index, part] of config.paragraphs.entries()) {
+            const title = config.assignment && data.outline[index].focus ? part.title + '（详写）' : part.title;
+            renderPlanOptions(groups, part.id, title, part.options, plan.selected[part.id], (id) => {
                 const choices = plan.selected[part.id];
                 plan.selected[part.id] = choices.includes(id) ? choices.filter((choice) => choice !== id) : [...choices, id];
             });
         }
         parent.appendChild(groups);
     }
+    function hanCount(text) {
+        return text.match(/\p{Script=Han}/gu)?.length || 0;
+    }
+    function renderPlanReview(parent) {
+        const review = node('section', '', 'writing-review-checks writing-plan-review');
+        const stage = lesson.stages[4];
+        review.appendChild(node('h4', stage.title));
+        for (const { id, label } of stage.checklist) {
+            check(review, label, data.checks.structure.includes(id), (checked) => {
+                const items = data.checks.structure;
+                data.checks.structure = checked ? [...items, id] : items.filter((key) => key !== id);
+            }, 'writing-review-' + id);
+        }
+        parent.appendChild(review);
+    }
     function renderParagraphEditor(parent) {
         const config = lesson.paragraph_plan;
+        const assignment = config.assignment;
         const plan = data.paragraph_plan;
         const theme = config.themes.find(({ id }) => id === plan.theme);
         const structure = config.structures.find(({ id }) => id === plan.structure);
         if (theme) note('我的中心　' + theme.text, parent, 'writing-plan-theme');
         const sample = config.sample;
         const sampleDetails = node('details', '', 'writing-plan-sample');
-        const characters = sample.paragraphs.join('').match(/\p{Script=Han}/gu)?.length || 0;
+        const characters = hanCount(sample.paragraphs.join(''));
         sampleDetails.appendChild(node('summary', `查看范文（${characters} 字）`));
         sampleDetails.appendChild(node('h4', sample.title));
-        note('结果前置的写法示例。按自己记得的细节写。', sampleDetails);
+        note(assignment?.sample_note || '结果前置的写法示例。按自己记得的细节写。', sampleDetails);
         for (const text of sample.paragraphs) sampleDetails.appendChild(node('p', text, 'writing-plan-sample-paragraph'));
         parent.appendChild(sampleDetails);
+        let fullText, count;
+        function refreshArticle() {
+            const body = orderedText(data, data.paragraphs);
+            fullText.textContent = body ? [plan.title?.trim(), body].filter(Boolean).join('\n\n') : '写下自己的段落后，全文会在这里连起来。';
+            if (count) {
+                const total = hanCount(body);
+                const left = assignment.minimum_han - total;
+                count.textContent = `正文 ${total} 字 · ${left > 0 ? '还差 ' + left + ' 字' : '已达到字数要求'}（只计汉字）`;
+            }
+        }
+        if (assignment) {
+            field(parent, '我的题目', plan.title, (value) => {
+                plan.title = value;
+                refreshArticle();
+            }, { single: true, id: 'writing-plan-title', maxLength: 80, placeholder: lesson.title });
+        }
         const grid = node('div', '', 'writing-plan-rows');
         const headings = node('div', '', 'writing-plan-row writing-plan-column-headings');
         headings.append(node('h4', '提纲与提示'), node('h4', '分段正文'));
         grid.appendChild(headings);
-        let fullText;
         for (const [index, part] of config.paragraphs.entries()) {
+            const focus = data.outline[index].focus;
             const row = node('section', '', 'writing-plan-row');
             const guide = node('div', '', 'writing-plan-prompt');
             guide.id = `writing-plan-prompt-${part.id}`;
             guide.appendChild(node('h4', part.title));
+            if (assignment && focus) {
+                guide.classList.add('writing-plan-peak');
+                guide.appendChild(node('strong', '详写 · ' + lesson.stages[2].question));
+            }
             if (index === 0 && structure) note(structure.hint, guide);
             const list = node('ul');
             for (const point of selectedPlanPoints(part)) list.appendChild(node('li', point));
             guide.appendChild(list);
             note(part.prompt, guide);
+            if (assignment && focus) {
+                const hints = node('details');
+                hints.appendChild(node('summary', '怎样写出心跳的感觉？'));
+                for (const hint of lesson.stages[2].hints) note(hint.title + '　' + hint.text, hints);
+                guide.appendChild(hints);
+            }
             if (index === 0 && structure?.example) {
                 const example = node('details');
                 example.appendChild(node('summary', '看看课件给的开头'));
@@ -1028,14 +1116,22 @@
             const editor = node('div', '', 'writing-plan-input');
             field(editor, `第 ${index + 1} 段 · ${part.title}`, data.paragraphs[part.id], (value) => {
                 data.paragraphs[part.id] = value;
-                fullText.textContent = orderedText(data, data.paragraphs) || '写下自己的段落后，全文会在这里连起来。';
+                refreshArticle();
             }, { id: `writing-paragraph-${part.id}`, describedBy: guide.id,
-                rows: part.focus ? 5 : 3, maxLength: 6000 });
+                rows: focus ? 5 : 3, maxLength: 6000 });
             row.append(guide, editor);
             grid.appendChild(row);
         }
         parent.appendChild(grid);
+        if (assignment) {
+            count = node('p', '', 'writing-plan-count');
+            parent.appendChild(count);
+        }
         fullText = articlePreview(parent, data.paragraphs, '通读全文');
+        if (assignment) {
+            refreshArticle();
+            renderPlanReview(parent);
+        }
     }
     function renderParagraphPlanStage() {
         const writing = viewStage !== 0;
@@ -1058,6 +1154,12 @@
         el('writing-stage-number').textContent = '';
         el('writing-stage-title').textContent = writing ? (done ? '我的作文' : '对照提纲写正文') : '选好这篇文章的提纲';
         el('writing-stage-goal').textContent = writing ? '' : '选一个中心和顺序，每段至少选一项要写的内容。';
+        const assignment = lesson.paragraph_plan.assignment;
+        if (assignment) {
+            el('writing-stage-goal').textContent = writing
+                ? `给文章起个合适的题目，写清心情变化。全文不少于 ${assignment.minimum_han} 字，写完自读修改。`
+                : '选出心跳最快、最想详写的一刻。再选一个中心和顺序，每段至少选一项。';
+        }
         el('writing-hints').parentElement.hidden = true;
         const main = el('writing-stage-content');
         main.replaceChildren();

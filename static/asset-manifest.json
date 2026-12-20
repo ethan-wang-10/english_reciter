@@ -56,9 +56,9 @@
       "url": "/static/assets/css/subject-switch.4a8cdd20b9fb56be.css"
     },
     "/static/css/subject-writing.css": {
-      "bytes": 29153,
-      "sha256": "078577dfba8f58c8f7ded00872ec45df439ba217bb73eeeacb55f3e7c4a5f73b",
-      "url": "/static/assets/css/subject-writing.078577dfba8f58c8.css"
+      "bytes": 31445,
+      "sha256": "2aafbc2a7085513b24e13d0e9a6b3b8a282d36ec87e0cf1804c748b5383b1909",
+      "url": "/static/assets/css/subject-writing.2aafbc2a7085513b.css"
     },
     "/static/js/admin.js": {
       "bytes": 46469,
@@ -136,9 +136,9 @@
       "url": "/static/assets/js/subject-sso.5564dee98f722338.js"
     },
     "/static/js/subject-writing.js": {
-      "bytes": 125968,
-      "sha256": "26c8ce674cb2b1053b2d80c59f41eee330d5c0bc535852bde15acf11ba402040",
-      "url": "/static/assets/js/subject-writing.26c8ce674cb2b105.js"
+      "bytes": 131466,
+      "sha256": "48d22d3410fba0888c3c5bc327f680687bd7c1d31a50ce7a85b2c0b358f16cc3",
+      "url": "/static/assets/js/subject-writing.48d22d3410fba088.js"
     },
     "/static/js/textbook.js": {
       "bytes": 49241,

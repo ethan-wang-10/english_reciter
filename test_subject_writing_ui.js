@@ -252,7 +252,9 @@ function writingUI({ storage = new Map(), isParent = false, seed = [], lesson: r
         },
     };
     const context = vm.createContext({
-        window, document: { getElementById: field, createElement: (tag) => new Element(tag), querySelectorAll: (query) => root.querySelectorAll(query), querySelector: (query) => root.querySelector(query), addEventListener(name, callback) { if (name === 'DOMContentLoaded') callback(); }, activeElement: null },
+        window, document: { getElementById: field, createElement: (tag) => new Element(tag),
+            createElementNS: (namespaceURI, tag) => Object.assign(new Element(tag), { namespaceURI }),
+            querySelectorAll: (query) => root.querySelectorAll(query), querySelector: (query) => root.querySelector(query), addEventListener(name, callback) { if (name === 'DOMContentLoaded') callback(); }, activeElement: null },
         localStorage: { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)), removeItem: (key) => storage.delete(key) },
         navigator: { clipboard: { writeText: async (text) => { state.clipboard = text; } } },
         crypto: webcrypto, URL, Blob, TextEncoder, structuredClone, Date, console,
@@ -1743,4 +1745,46 @@ test('the new mother exercise goes from choices to paired paragraph editors and 
     await ui.flush();
     assert.equal(attempt.status, 'completed');
     assert.equal(ui.field('writing-paragraph-p_choice').disabled, true);
+});
+
+test('basketball exercise keeps the chosen heartbeat, own title and review across steps, and counts only the body', async () => {
+    const lesson = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/chinese/writing/lesson-03-heartbeat.json'), 'utf8'));
+    const ui = writingUI({ lesson });
+    await ui.api.open();
+    await ui.field('writing-lessons').querySelector('button').fire('click');
+    const attempt = [...ui.state.attempts.values()][0];
+    const content = ui.field('writing-stage-content');
+    assert.equal(content.querySelectorAll('.writing-heartbeat-point').length, 5);
+    assert.equal(ui.field('writing-heartbeat-p_rally').getAttribute('aria-pressed'), 'true');
+    await ui.field('writing-heartbeat-p_gap').fire('click');
+    assert.equal(ui.field('writing-heartbeat-p_gap').getAttribute('aria-pressed'), 'true');
+    assert.equal(ui.field('writing-heartbeat-p_rally').getAttribute('aria-pressed'), 'false');
+    await ui.field('writing-plan-recommended').fire('click');
+    await ui.field('writing-next').fire('click');
+    await ui.flush();
+    assert.equal(content.querySelectorAll('textarea').length, 5);
+    assert.equal(content.querySelector('.writing-plan-peak').id, 'writing-plan-prompt-p_gap');
+    assert.doesNotMatch(content.textContent, /结果前置|妈妈笑了/);
+    assert.equal(content.querySelector('.writing-plan-sample').open, false);
+    assert.ok(lesson.paragraph_plan.sample.paragraphs.join('').match(/\p{Script=Han}/gu).length >= 350);
+    assert.match(content.querySelector('.writing-plan-count').textContent, /还差 350 字/);
+    await ui.type('writing-plan-title', '又一次举手');
+    await ui.type('writing-paragraph-p_gap', '我好紧张！ 123');
+    assert.match(content.querySelector('.writing-plan-count').textContent, /还差 346 字/);
+    assert.match(content.querySelector('.writing-article-preview').textContent, /又一次举手\n\n我好紧张/);
+    const review = ui.field('writing-review-change');
+    review.checked = true;
+    await review.fire('change');
+    await ui.field('writing-prev').fire('click');
+    await ui.flush();
+    assert.equal(attempt.data.paragraph_plan.title, '又一次举手');
+    assert.ok(attempt.data.checks.structure.includes('change'));
+    assert.equal(attempt.data.outline.find((card) => card.focus).id, 'p_gap');
+    await ui.field('writing-heartbeat-p_timeout').fire('click');
+    await ui.field('writing-next').fire('click');
+    await ui.flush();
+    assert.equal(ui.field('writing-review-change').checked, true);
+    assert.equal(ui.field('writing-paragraph-p_gap').value, '我好紧张！ 123');
+    await ui.type('writing-paragraph-p_timeout', '我'.repeat(346));
+    assert.match(content.querySelector('.writing-plan-count').textContent, /已达到字数要求/);
 });

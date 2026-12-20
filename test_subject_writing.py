@@ -1406,3 +1406,73 @@ def test_mom_smiled_reference_essay_is_between_300_and_400_characters():
     body = ''.join(sample)
     assert 300 <= sum('\u4e00' <= char <= '\u9fff' for char in body) <= 400
     assert len(''.join(body.split())) <= 400
+
+
+@pytest.fixture
+def heartbeat_lesson():
+    path = Path(__file__).resolve().parent / 'subject_content/chinese/writing/lesson-03-heartbeat.json'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+@pytest.mark.parametrize('title', [None, '追上去的那一刻'])
+def test_heartbeat_saves_focus_and_optional_title_without_a_length_gate(browser, heartbeat_lesson, title):
+    browser.lesson_path.write_text(json.dumps(heartbeat_lesson, ensure_ascii=False))
+    headers = {**browser.headers, 'X-Writing-Flow': 'guided-v3'}
+    item, = browser.client.get(PREFIX + '/lessons', headers=headers).json['items']
+    assert (item['id'], item['title'], item['flow_version']) == ('grade4-heartbeat', '我的心儿怦怦跳', 3)
+    response = browser.client.post(PREFIX + '/attempts', headers=headers, json={'lesson_id': item['id'], 'flow_version': 3})
+    attempt = response.json['attempt']
+    path = PREFIX + '/attempts/' + attempt['id']
+    plan = attempt['lesson_snapshot']['paragraph_plan']
+    assert plan['assignment']['minimum_han'] == 350
+    assert len(plan['assignment']['heartbeat']) == len(plan['paragraphs']) == 5
+    draft = attempt['data']
+    assert not draft['paragraphs'] and not draft['paragraph_plan'].get('title')
+    draft.update(stage=3, paragraph_plan=deepcopy(plan['recommended']))
+    if title is not None:
+        draft['paragraph_plan']['title'] = title
+    focus = next(card for card in draft['outline'] if not card['focus'])
+    for card in draft['outline']:
+        card['focus'] = card is focus
+    draft['paragraphs'][focus['id']] = '球传到我手里，我的心怦怦直跳。'
+    saved = browser.client.patch(path, headers=headers, json={'base_revision': 1, 'data': draft})
+    assert saved.status_code == 200
+    assert browser.client.get(path, headers=headers).json['attempt']['data'] == draft
+    for card in draft['outline']:
+        draft['paragraphs'].setdefault(card['id'], '我和队友一起追分。')
+    done = browser.client.post(path + '/complete', headers=headers, json={'base_revision': 2, 'data': draft})
+    assert done.status_code == 200 and done.json['attempt']['data'] == draft
+
+
+def test_assignment_title_is_bounded_and_only_supported_for_assignment_plans(heartbeat_lesson):
+    data = initial_data(heartbeat_lesson)
+    data['paragraph_plan']['title'] = '球' * 80
+    assert validate_data(data, heartbeat_lesson) == data
+    for invalid in ('球' * 81, None, 42):
+        data['paragraph_plan']['title'] = invalid
+        with pytest.raises(WritingError):
+            validate_data(data, heartbeat_lesson)
+    legacy = mom_smiled_lesson(with_plan=True)
+    legacy.pop('guidance')
+    legacy.pop('coaching')
+    data = initial_data(legacy)
+    data['paragraph_plan']['title'] = '我的标题'
+    with pytest.raises(WritingError):
+        validate_data(data, legacy)
+
+
+@pytest.mark.parametrize('change', [
+    lambda a: a.update(extra=True),
+    lambda a: a.update(minimum_han=True),
+    lambda a: a.update(sample_note='  '),
+    lambda a: a['heartbeat'].pop(),
+    lambda a: a['heartbeat'][0].pop('mood'),
+    lambda a: a['heartbeat'][0].update(level=0),
+    lambda a: a['heartbeat'][0].update(level=5),
+    lambda a: a['heartbeat'][0].update(level=True),
+])
+def test_heartbeat_rejects_malformed_assignment_configuration(heartbeat_lesson, change):
+    change(heartbeat_lesson['paragraph_plan']['assignment'])
+    with pytest.raises(WritingError) as error:
+        validate_lesson(heartbeat_lesson)
+    assert error.value.status == 503
