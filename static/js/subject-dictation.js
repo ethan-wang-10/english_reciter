@@ -141,9 +141,24 @@
         return `itorange-dictation-draft:${student}:${book}:${id}`;
     }
     function normalized(text) { return String(text).normalize('NFC').trim().replace(/\s+/gu, ' '); }
+    function splitDictationLine(line) {
+        const items = [];
+        let start = 0;
+        // Keep punctuation and closing quotes with each sentence. Only plain lists use word separators.
+        for (const end of line.matchAll(/(?:[。！？!?]+|[.．…](?=\s|$))[”’」』）】》"')\]]*/gu)) {
+            const next = end.index + end[0].length;
+            items.push(line.slice(start, next).trim());
+            start = next;
+        }
+        return items.concat(line.slice(start).split(/[\s,，、;；]+/u).filter(Boolean));
+    }
     function formatWords(words) {
-        return words.map((word) => word.spoken_text && word.spoken_text !== word.text || /[\s,，、;；]/u.test(word.text)
-            ? `${word.text}｜${word.spoken_text || word.text}` : word.text).join('\n');
+        return words.map(({ text, spoken_text }) => {
+            if (spoken_text && spoken_text !== text) return `${text}｜${spoken_text}`;
+            // Keep previously saved phrases that would otherwise be split on reload.
+            const items = splitDictationLine(text);
+            return items.length === 1 && items[0] === text ? text : `${text}｜`;
+        }).join('\n');
     }
     function parseWords(value) {
         if (value.length > 25000) throw new Error('词表内容过长，请控制在 25000 个字符以内。');
@@ -154,7 +169,7 @@
             text = normalized(text);
             spoken = normalized(spoken || '');
             if (!text && !explicit) return;
-            if (!text || Array.from(text).length > 40) throw new Error('每个词语须为 1～40 个字符，请检查输入。');
+            if (!text || Array.from(text).length > 40) throw new Error('每条默写内容须为 1～40 个字符，请检查输入。');
             if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(text + spoken)) throw new Error('词语中不能包含控制字符或不可见字符。');
             if (!/[\p{L}\p{N}]/u.test(text)) throw new Error('词语中至少需要一个汉字、字母或数字。');
             if (Array.from(spoken).length > 100) throw new Error('每个朗读提示最多 100 个字符，请缩短提示。');
@@ -165,9 +180,9 @@
         for (const line of value.split(/\r?\n|\r/u)) {
             const separator = line.search(/[|｜]/u);
             if (separator >= 0) add(line.slice(0, separator), line.slice(separator + 1), true);
-            else for (const item of line.split(/[\s,，、;；]+/u)) add(item);
+            else for (const item of splitDictationLine(line)) add(item);
         }
-        if (entries.length > 200) throw new Error('每篇课文最多保存 200 个不同词语，请分课整理。');
+        if (entries.length > 200) throw new Error('每课最多保存 200 条默写内容，请分课整理。');
         return { words: entries, duplicates };
     }
     function unchanged(words) {
@@ -190,7 +205,7 @@
         let words = [], valid = true;
         try { words = wordlist ? parseWords(raw).words : []; } catch (_) { valid = false; }
         const count = valid && wordlist ? selectedPracticeWords(words).length : 0;
-        el('dictation-selection-count').textContent = valid ? `已选 ${count} / ${words.length} 个词语` : '请先修正词表内容';
+        el('dictation-selection-count').textContent = valid ? `已选 ${count} / ${words.length} 条` : '请先修正词表内容';
         el('dictation-select-all').disabled = blocked || !valid || !words.length;
         el('dictation-clear-selection').disabled = blocked || !valid || !count;
         const cannotStart = blocked || !valid || !count;
@@ -407,7 +422,7 @@
             const result = parseWords(raw);
             const choices = wordlist ? practiceSelection(result.words) : new Map();
             if (pronunciationEdit?.kind === 'wordlist' && (!editCurrent(pronunciationEdit) || !result.words.some((word) => word.text === pronunciationEdit.text))) pronunciationEdit = null;
-            el('dictation-word-count').textContent = `${result.words.length} 个不同词语${result.duplicates ? `，已合并 ${result.duplicates} 个重复项` : ''} · 每课最多 200 个`;
+            el('dictation-word-count').textContent = `共 ${result.words.length} 条${result.duplicates ? `，已合并 ${result.duplicates} 个重复项` : ''} · 每课最多 200 条`;
             for (const word of result.words) {
                 const ctx = capture(true);
                 const chip = node('div', '', 'dictation-word-chip');

@@ -37,6 +37,77 @@ test('the grade-four catalog has 27 numbered lessons and a garden followed by a 
     }
 });
 
+const vegetables = '韭菜 芹菜 辣椒 红薯 莲藕 芋头 打头阵 挑大梁 占上风 破天荒 栽跟头 敲边鼓 开绿灯 碰钉子';
+const proverbs = ['尺有所短，寸有所长。', '仁者见仁，智者见智。', '机不可失，时不再来。', '差之毫厘，谬以千里。', '一言既出，驷马难追。', '知无不言，言无不尽。'];
+const previewTexts = (ui) => ui.field('dictation-word-preview').querySelectorAll('input').map((box) => box.dataset.word);
+
+test('a mixed word list keeps each punctuated line together, including speech, punctuation and reload', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    const expected = [...vegetables.split(' '), ...proverbs];
+    await ui.type('dictation-words', [vegetables, ...proverbs].join('\n'));
+    assert.deepEqual(previewTexts(ui), expected);
+    assert.match(ui.field('dictation-word-count').textContent, /20 条/);
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.wordlists.get('lesson-01').words, expected.map((text) => ({ text, spoken_text: text })));
+    await ui.chooseLesson(2); await ui.chooseLesson(1);
+    assert.equal(ui.field('dictation-words').value, expected.join('\n'));
+    assert.deepEqual(previewTexts(ui), expected);
+});
+
+test('a pasted paragraph gives one complete sentence per turn, including after draft restore', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    await ui.type('dictation-words', proverbs.join(''));
+    assert.deepEqual(previewTexts(ui), proverbs);
+    const fresh = dictationUI({ storage: ui.storage }); await fresh.openLesson();
+    assert.deepEqual(previewTexts(fresh), proverbs);
+    fresh.field('dictation-repetitions').value = '1';
+    await fresh.field('dictation-start-selected').fire('click');
+    await fresh.field('dictation-play').fire('click');
+    for (const sentence of proverbs) {
+        assert.equal(fresh.state.currentUtterance.text, sentence);
+        await fresh.finishItem();
+        await fresh.space();
+    }
+    assert.equal(fresh.field('dictation-review-list').querySelectorAll('label').length, 6);
+    await fresh.markReviewWords([proverbs[1]]);
+    await fresh.field('dictation-save-mistakes').fire('click');
+    assert.deepEqual(fresh.state.mistakeGroups()[0].words.map((word) => word.text), [proverbs[1]]);
+});
+
+test('sentence boundaries retain internal punctuation, closing quotes, aliases and plain lists', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    const sentence = '他说：“小明，你来吗？”';
+    const expected = ['潮水', '薄雾', '笼罩', '海面', '浪潮', '繁星', sentence, '快来，快来！', '有风、有雨；还有雪。', '重庆，真美！'];
+    await ui.type('dictation-words', ['潮水,薄雾，笼罩、海面;浪潮；繁星', sentence + ' 快来，快来！  ', '有风、有雨；还有雪。', '重庆，真美！｜崇庆，真美！', sentence].join('\r\n'));
+    assert.deepEqual(previewTexts(ui), expected);
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.wordlists.get('lesson-01').words.at(-1), { text: '重庆，真美！', spoken_text: '崇庆，真美！' });
+    assert.deepEqual(previewTexts(ui), expected);
+    assert.equal(ui.field('dictation-words').value.split('\n').at(-1), '重庆，真美！｜崇庆，真美！');
+});
+
+test('flashcards reveal each sentence as spoken, then advance on the next press', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    await ui.type('dictation-words', proverbs.join('\n'));
+    await ui.type('dictation-repetitions', '1', 'change');
+    await ui.field('dictation-start-flashcards').fire('click');
+    assert.equal((await ui.finishSpeech()).text, proverbs[0]);
+    await ui.space();
+    assert.equal(ui.field('dictation-flashcard-word').textContent, proverbs[0]);
+    await ui.space();
+    assert.equal(ui.state.currentUtterance.text, proverbs[1]);
+    assert.equal(ui.field('dictation-flashcard-word').textContent, '');
+});
+
+test('saved unsplit phrases and custom readings remain single entries on edit', async () => {
+    const items = ['风，雨', '你好吗？我很好。', '江 河'];
+    const ui = dictationUI({ words: items }); await ui.openLesson();
+    assert.deepEqual(previewTexts(ui), items);
+    await ui.type('dictation-words', ui.field('dictation-words').value + '\n观潮');
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(previewTexts(ui), [...items, '观潮']);
+});
+
 function deferred() {
     let resolve, reject;
     const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
