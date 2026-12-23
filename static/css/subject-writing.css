@@ -62,6 +62,8 @@
 .writing-plan-sample > summary { cursor: pointer; font-size: 18px; font-weight: 700; color: var(--accent-dark); }
 .writing-plan-sample h4 { margin: 12px 0 0; font-size: 21px; }
 .writing-plan-sample-paragraph { margin-top: 10px; max-width: 36em; font-size: 21px; line-height: 1.8; }
+.writing-field .writing-count { color: var(--ink); font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.writing-plan-input .writing-count { font-size: 16px; }
 .writing-heartbeat { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .writing-heartbeat h4 { font-size: 18px; margin-bottom: 10px; }
 .writing-heartbeat-chart { position: relative; display: flex; }

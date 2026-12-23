@@ -1723,18 +1723,23 @@ test('the new mother exercise goes from choices to paired paragraph editors and 
     assert.equal(editors.length, 4);
     assert.match(ui.field('writing-plan-prompt-p_opening').textContent, /从放学时/);
     assert.match(ui.field('writing-plan-prompt-p_choice').textContent, /朋友家玩/);
-    assert.equal(ui.field('writing-paragraph-p_choice').getAttribute('aria-describedby'), 'writing-plan-prompt-p_choice');
+    assert.equal(ui.field('writing-paragraph-p_choice').getAttribute('aria-describedby'), 'writing-plan-prompt-p_choice writing-paragraph-p_choice-count');
     const sample = content.querySelector('.writing-plan-sample');
     assert.equal(sample.open, false);
     assert.match(sample.textContent, /查看范文（349 字）/);
     assert.ok(editors.every((editor) => editor.value === ''));
+    assert.equal(content.querySelectorAll('.writing-count').length, 4);
+    assert.ok(editors.every(({ id }) => ui.field(`${id}-count`).textContent === '0 字'));
     await ui.type('writing-paragraph-p_choice', '妈妈后来才知道我没去朋友家玩。');
+    assert.equal(ui.field('writing-paragraph-p_choice-count').textContent, '14 字');
+    assert.equal(ui.field('writing-paragraph-p_opening-count').textContent, '0 字');
     await ui.field('writing-prev').fire('click');
     await ui.flush();
     await ui.field('writing-guided-plan-p_choice-friend').fire('click');
     await ui.field('writing-next').fire('click');
     await ui.flush();
     assert.equal(ui.field('writing-paragraph-p_choice').value, '妈妈后来才知道我没去朋友家玩。');
+    assert.equal(ui.field('writing-paragraph-p_choice-count').textContent, '14 字');
     assert.match(ui.field('writing-plan-prompt-p_choice').textContent, /跟朋友说清/);
     await ui.field('writing-complete').fire('click');
     assert.equal(attempt.status, 'in_progress');
@@ -1770,6 +1775,7 @@ test('basketball exercise keeps the chosen heartbeat, own title and review acros
     assert.match(content.querySelector('.writing-plan-count').textContent, /还差 350 字/);
     await ui.type('writing-plan-title', '又一次举手');
     await ui.type('writing-paragraph-p_gap', '我好紧张！ 123');
+    assert.equal(ui.field('writing-paragraph-p_gap-count').textContent, '4 字');
     assert.match(content.querySelector('.writing-plan-count').textContent, /还差 346 字/);
     assert.match(content.querySelector('.writing-article-preview').textContent, /又一次举手\n\n我好紧张/);
     const review = ui.field('writing-review-change');
@@ -1787,4 +1793,46 @@ test('basketball exercise keeps the chosen heartbeat, own title and review acros
     assert.equal(ui.field('writing-paragraph-p_gap').value, '我好紧张！ 123');
     await ui.type('writing-paragraph-p_timeout', '我'.repeat(346));
     assert.match(content.querySelector('.writing-plan-count').textContent, /已达到字数要求/);
+});
+
+test('an offline paragraph is cached on input and its character count is rebuilt after reopening', async () => {
+    const first = writingUI({ lesson: PARAGRAPH_PLAN_LESSON });
+    const saved = first.freshData();
+    saved.stage = 3;
+    saved.paragraph_plan = clone(PARAGRAPH_PLAN_LESSON.paragraph_plan.recommended);
+    const attempt = first.makeAttempt(saved);
+    await first.api.openAttempt(attempt.id);
+    first.state.routes[prefix + '/attempts/' + attempt.id] = () => { throw new Error('断网'); };
+    const text = '妈妈， 笑了！\nABC 12。';
+    const id = 'writing-paragraph-p_opening';
+    await first.type(id, text);
+    const backup = JSON.parse([...first.storage.values()][0]);
+    assert.equal(backup.data.paragraphs.p_opening, text);
+    assert.match(first.field('writing-save-state').textContent, /已暂存本机/);
+    await first.timers();
+    assert.equal(first.field('writing-save-state').textContent, '本机待同步');
+
+    const second = writingUI({ lesson: PARAGRAPH_PLAN_LESSON, storage: first.storage, seed: [saved] });
+    await second.api.openAttempt(attempt.id);
+    assert.equal(second.field('writing-local-recovery').hidden, false);
+    await second.field('writing-recover-local').fire('click');
+    assert.equal(second.field(id).value, text);
+    assert.equal(second.field(`${id}-count`).textContent, '9 字');
+    await second.type(id, '，\n ');
+    assert.equal(second.field(`${id}-count`).textContent, '0 字');
+});
+
+test('the writing editor reports an unsaved draft when browser storage and the network both fail', async () => {
+    const storage = new Map();
+    storage.set = () => { throw new Error('浏览器存储已禁用'); };
+    const ui = writingUI({ storage, seed: [emptyData()] });
+    const attempt = [...ui.state.attempts.values()][0];
+    await ui.api.openAttempt(attempt.id);
+    ui.state.routes[prefix + '/attempts/' + attempt.id] = () => { throw new Error('断网'); };
+    await ui.type('writing-plan-situation', '课间玩游戏。');
+    assert.equal(ui.field('writing-save-state').textContent, '本机暂存失败');
+    await ui.timers();
+    assert.equal(ui.field('writing-save-state').textContent, '尚未保存');
+    assert.match(ui.field('writing-message').textContent, /请保留当前页面/);
+    assert.equal(ui.field('writing-plan-situation').value, '课间玩游戏。');
 });

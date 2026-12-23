@@ -48,6 +48,7 @@
     const editable = () => writeAllowed() && !localRecovery;
     const backupKey = (ctx = capture()) => `itorange-writing-draft:${ctx.student}:${ctx.attemptId}`;
     const orderedText = (state, paragraphs) => state.outline.map((card) => paragraphs?.[card.id] || '').filter((text) => text.trim()).join('\n\n');
+    const writingLength = (text) => text.match(/[\p{L}\p{N}]/gu)?.length ?? 0;
     function validGuidance(value) {
         const object = (item) => !!item && typeof item === 'object' && !Array.isArray(item);
         const steps = (items) => Array.isArray(items) && items.every((item) => Number.isInteger(item) && item >= 0 && item <= 8);
@@ -123,11 +124,12 @@
     function note(text, parent, className = 'writing-note') { parent.appendChild(node('p', text, className)); }
 
     function writeBackup(ctx = capture()) {
-        if (!editable() || !ctx.student || !ctx.attemptId || !current(ctx)) return;
+        if (!editable() || !ctx.student || !ctx.attemptId || !current(ctx)) return false;
         try {
             localStorage.setItem(backupKey(ctx), JSON.stringify({ student: ctx.student, attempt_id: attempt.id,
                 base_revision: attempt.revision, data: copy(data), saved_at: Date.now() }));
-        } catch (_) { saveState('正在保存到云端'); }
+            return true;
+        } catch (_) { return false; }
     }
     function removeBackup(ctx = capture()) {
         try { localStorage.removeItem(backupKey(ctx)); } catch (_) { /* Storage is optional. */ }
@@ -145,8 +147,9 @@
     function changed() {
         if (!editable()) return;
         sequence += 1;
-        writeBackup();
-        saveState(conflict ? '本机内容已保留，等待对照' : '有修改，准备保存…');
+        const cached = writeBackup();
+        if (!cached) saveState('本机暂存失败');
+        else saveState(conflict ? '本机内容已保留，等待对照' : '已暂存本机，等待同步…');
         clearTimeout(timer);
         if (!conflict) timer = setTimeout(() => { void flush().catch(() => {}); }, 1000);
     }
@@ -179,21 +182,21 @@
                     removeBackup(ctx);
                     saveState(complete ? '作品已保存' : '已保存');
                 } else {
-                    writeBackup(ctx);
-                    saveState('还有修改，准备保存…');
+                    saveState(writeBackup(ctx) ? '已暂存本机，等待同步…' : '本机暂存失败');
                 }
                 return true;
             } catch (error) {
                 if (!current(ctx)) return false;
-                writeBackup(ctx);
+                const cached = writeBackup(ctx);
                 if (error.status === 409) {
                     conflict = true;
                     el('writing-conflict').hidden = false;
-                    saveState('本机内容已保留');
-                    message('另一页面已有更新。你输入的内容已留在本机，请先复制并对照最新稿。', true);
+                    saveState(cached ? '本机内容已保留' : '本机暂存失败');
+                    message('另一页面已有更新，请先复制当前内容，再对照最新稿。', true);
                 } else {
-                    saveState('本机待同步');
-                    message(error.message || '暂时没能保存到云端，本机内容已保留。请重试保存。', true);
+                    saveState(cached ? '本机待同步' : '尚未保存');
+                    message(cached ? (error.message || '暂时没能保存到云端，本机内容已保留。请重试保存。')
+                        : '本机暂存和云端保存都未成功。请保留当前页面，稍后重试保存。', true);
                 }
                 throw error;
             }
@@ -204,7 +207,8 @@
     function field(parent, label, value, update, options = {}) {
         const wrapper = node('label', '', 'writing-field');
         if (options.id) wrapper.setAttribute('for', options.id);
-        wrapper.appendChild(node('span', label));
+        const labelText = node('span', label);
+        wrapper.appendChild(labelText);
         const input = node(options.single ? 'input' : 'textarea');
         if (options.id) input.id = options.id;
         if (options.single) input.type = 'text';
@@ -215,11 +219,26 @@
         input.autocomplete = 'off';
         if (options.placeholder) input.placeholder = options.placeholder;
         if (options.list) input.setAttribute('list', options.list);
-        if (options.describedBy) input.setAttribute('aria-describedby', options.describedBy);
-        input.addEventListener('input', () => { if (!editable() || completing || guidanceConfirming || transitionBusy || abandonBusy) return; update(input.value); changed(); });
+        const help = options.help ? node('small', options.help) : null;
+        const countText = options.countText || writingLength;
+        const count = node('small', `${countText(input.value)} 字`, 'writing-count');
+        if (options.id) {
+            labelText.id = `${options.id}-label`;
+            count.id = `${options.id}-count`;
+            if (help) help.id = `${options.id}-help`;
+            input.setAttribute('aria-labelledby', labelText.id);
+            input.setAttribute('aria-describedby', [options.describedBy, help?.id, count.id].filter(Boolean).join(' '));
+        }
+        input.addEventListener('input', () => {
+            if (!editable() || completing || guidanceConfirming || transitionBusy || abandonBusy) return;
+            update(input.value);
+            count.textContent = `${countText(input.value)} 字`;
+            changed();
+        });
         input.addEventListener('blur', () => { if (editable() && !conflict) void flush().catch(() => {}); });
         wrapper.appendChild(input);
-        if (options.help) wrapper.appendChild(node('small', options.help));
+        if (help) wrapper.appendChild(help);
+        wrapper.appendChild(count);
         parent.appendChild(wrapper);
         return input;
     }
@@ -397,16 +416,15 @@
             if (card.focus && !wholeRevision) heading.appendChild(node('span', '重点展开', 'writing-focus-badge'));
             section.appendChild(heading);
             if (!wholeRevision) note(`提纲：${card.content || '还没有关键词'}${card.purpose ? '\n作用：' + card.purpose : ''}`, section, 'writing-outline-note');
-            const count = node('p', `${(data[key][card.id] || '').length} 字`, 'writing-count');
             const label = wholeRevision
                 ? key === 'structure_paragraphs' ? '通读全文，调整内容和顺序' : '通读全文，检查表达和字词'
                 : focusOnly ? '把这一刻写给读者看' : '用自己的话写这一段';
             field(section, label, data[key][card.id], (value) => {
-                data[key][card.id] = value; count.textContent = `${value.length} 字`; updateCoachingEvidence();
+                data[key][card.id] = value; updateCoachingEvidence();
             }, { id: 'writing-paragraph-' + card.id, rows: wholeRevision ? 9 : focusOnly ? 6 : 5, maxLength: 6000,
                 help: wholeRevision ? '这里是整篇文章。一次改一两处，已经清楚的地方可以保留。'
                     : card.focus ? '选有用的动作、对话、观察或想法，不必每种都写。' : '简要交代也可以，不用每段写得一样长。' });
-            section.appendChild(count); parent.appendChild(section);
+            parent.appendChild(section);
         }
         renderOrphans(parent);
         articlePreview(parent, data[key]);
@@ -1118,7 +1136,7 @@
                 data.paragraphs[part.id] = value;
                 refreshArticle();
             }, { id: `writing-paragraph-${part.id}`, describedBy: guide.id,
-                rows: focus ? 5 : 3, maxLength: 6000 });
+                countText: assignment ? hanCount : writingLength, rows: focus ? 5 : 3, maxLength: 6000 });
             row.append(guide, editor);
             grid.appendChild(row);
         }
