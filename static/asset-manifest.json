@@ -25,6 +25,11 @@
       "sha256": "a61dd3b3f0496481960e9745ddb33ec210c077fc706e9413285d7334f4971110",
       "url": "/static/assets/css/math-journey.a61dd3b3f0496481.css"
     },
+    "/static/css/math-science.css": {
+      "bytes": 13957,
+      "sha256": "d335ef74531d5098df0ce8daefd29a7207595c3286987194342b6ceec65f8de2",
+      "url": "/static/assets/css/math-science.d335ef74531d5098.css"
+    },
     "/static/css/style.css": {
       "bytes": 219308,
       "sha256": "88c3a77c3dfa7958acbcf1176411114cc4481a424a7bd89823228da1557041bc",
@@ -105,6 +110,21 @@
       "sha256": "ea2141d00c4abe95a228c8374e21795828d23dc17bca099b1ef2126cdd922680",
       "url": "/static/assets/js/math-journey.ea2141d00c4abe95.js"
     },
+    "/static/js/math-market-view.js": {
+      "bytes": 17838,
+      "sha256": "443b9df66c0c900b1598228f7258825962d0a3d0bbd39d54fc972a8ab24be6e5",
+      "url": "/static/assets/js/math-market-view.443b9df66c0c900b.js"
+    },
+    "/static/js/math-market.js": {
+      "bytes": 2798,
+      "sha256": "e8a56337da8b02e616de6983a770d9fa11aaa123ba9bc13d42ff3423de8f12e9",
+      "url": "/static/assets/js/math-market.e8a56337da8b02e6.js"
+    },
+    "/static/js/math-science.js": {
+      "bytes": 43092,
+      "sha256": "3e186f47520224ea4b56137f599a9924f6fdb921a7c655a7e12cd6b28ed67243",
+      "url": "/static/assets/js/math-science.3e186f47520224ea.js"
+    },
     "/static/js/performance.js": {
       "bytes": 17312,
       "sha256": "cabc7fdc8aff1192044338e4b49dd5731ea9f42dba029a18269c41bfad4916ca",
@@ -126,9 +146,9 @@
       "url": "/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js"
     },
     "/static/js/subject-portal.js": {
-      "bytes": 42590,
-      "sha256": "0221e39eb11461f6603d33a13d16d0f71ae887cde874c44d61a0291741589d0a",
-      "url": "/static/assets/js/subject-portal.0221e39eb11461f6.js"
+      "bytes": 44710,
+      "sha256": "843976830ef8899a609f8e627eebf94b7046714a6f810658d5569e1f7dc9e6f6",
+      "url": "/static/assets/js/subject-portal.843976830ef8899a.js"
     },
     "/static/js/subject-practice.js": {
       "bytes": 22024,

@@ -16,7 +16,7 @@
     }
     if (!config || !['chinese', 'math'].includes(config.id)) return;
     if (config.id === 'chinese') sections.splice(2, 0, 'writing', 'dictation');
-    if (config.id === 'math') sections.splice(2, 0, 'moyu');
+    if (config.id === 'math') sections.splice(2, 0, 'moyu', 'science');
 
     function readStorage(key) {
         try { return localStorage.getItem(key) || ''; } catch (_) { return ''; }
@@ -38,7 +38,10 @@
     let authenticationRequest = 0;
     let authBusy = false;
     let logoutBusy = false;
-    let activeSection = 'papers';
+    const entrySection = config.id === 'math' && new URL(location.href).hash === '#science' ? 'science' : 'papers';
+    let activeSection = entrySection;
+    let science;
+    let scienceLoading = false;
     let resetToken = '';
     let resources = { papers: [], knowledge: [], records: [] };
     let resourceReader = null;
@@ -60,6 +63,7 @@
 
     function showAuth(view = 'login', clearMessages = true) {
         window.mathJourney?.close(false);
+        science?.pause();
         closeResourceReader(false);
         document.body.dataset.view = 'auth';
         el('auth-view').hidden = false;
@@ -84,6 +88,7 @@
 
     function clearSession(message = '', persist = true) {
         window.mathJourney?.reset();
+        science?.reset();
         window.subjectMoyu?.reset();
         window.subjectDictation?.reset();
         window.subjectPractice?.reset();
@@ -282,6 +287,7 @@
 
     async function switchSubject(target) {
         if (!target || target.id === config.id) return;
+        science?.pause();
         window.mathJourney?.close(false);
         closeResourceReader(false);
         if (window.subjectSSO && typeof window.subjectSSO.navigate === 'function' && token) {
@@ -496,6 +502,41 @@
         }
     }
 
+    async function openScience() {
+        if (config.id !== 'math' || activeSection !== 'science' || !account || !token || scienceLoading) return;
+        if (science) return science.open(username);
+
+        // Keep the fingerprinted assets inert until the first visit to this tab.
+        const assets = el('science-assets').content;
+        const style = assets.querySelector('link').cloneNode();
+        const status = el('science-loading');
+        status.textContent = '正在准备实验…';
+        el('science-retry').hidden = true;
+        scienceLoading = true;
+        try {
+            const ready = new Promise((resolve, reject) => {
+                style.onload = resolve;
+                style.onerror = reject;
+                document.head.appendChild(style);
+            });
+            const [lesson, market, view] = await Promise.all([
+                ...Array.from(assets.querySelectorAll('script'), script => import(script.getAttribute('src'))),
+                ready,
+            ]);
+            science = lesson.createLesson(el('science-lesson'), market, view);
+            status.hidden = true;
+            if (activeSection === 'science' && account && token) science.open(username);
+        } catch (error) {
+            style.remove();
+            status.hidden = false;
+            status.textContent = '实验加载失败，请检查网络后重试。';
+            el('science-retry').hidden = false;
+            console.error('Science lesson failed to load', error);
+        } finally {
+            scienceLoading = false;
+        }
+    }
+
     function showSection(name, focus = false) {
         if (!sections.includes(name) || !token || !account) return;
         window.mathJourney?.close(false);
@@ -504,6 +545,7 @@
         if (name !== 'writing') window.subjectWriting?.leaveView();
         if (name !== 'dictation') window.subjectDictation?.leaveView();
         if (name !== 'moyu') window.subjectMoyu?.leaveView();
+        if (name !== 'science') science?.pause();
         activeSection = name;
         sections.forEach((section) => {
             const selected = section === name;
@@ -516,13 +558,14 @@
         if (name === 'writing') void window.subjectWriting?.open();
         if (name === 'dictation') void window.subjectDictation?.open();
         if (name === 'moyu') void window.subjectMoyu?.open();
+        if (name === 'science') void openScience();
     }
 
     async function refreshSection(name) {
         showSection(name);
         const requestId = ++sectionRequest;
         feedback('portal-status');
-        if (name === 'account' || name === 'writing' || name === 'dictation' || name === 'moyu' || !token || !account) return;
+        if (!['papers', 'knowledge', 'records'].includes(name) || !token || !account) return;
         const ctx = context();
         feedback('portal-error');
         feedback('portal-status', '正在加载…');
@@ -593,6 +636,7 @@
 
     async function acceptSession(data) {
         window.mathJourney?.reset();
+        science?.reset();
         window.subjectMoyu?.reset();
         if (!data || typeof data.access_token !== 'string' || !data.access_token) throw new Error('登录返回无效，请重试。');
         closeResourceReader(false);
@@ -601,7 +645,7 @@
         username = typeof data.username === 'string' ? data.username : '';
         account = null;
         resources = { papers: [], knowledge: [], records: [] };
-        activeSection = 'papers';
+        activeSection = entrySection;
         writeStorage(TOKEN_KEY, token);
         writeStorage(USERNAME_KEY, username);
         el('login-password').value = '';
@@ -657,6 +701,10 @@
         el('writing-tab').hidden = config.id !== 'chinese';
         el('dictation-tab').hidden = config.id !== 'chinese';
         el('moyu-tab').hidden = config.id !== 'math';
+        if (config.id === 'math') {
+            el('science-tab').hidden = false;
+            el('science-retry').addEventListener('click', openScience);
+        }
         document.title = config.title || `${config.name}学习空间`;
         const character = config.id === 'math' ? '数' : '语';
         el('header-subject-name').textContent = config.name;
@@ -784,6 +832,7 @@
     window.addEventListener('keydown', readerKeyboard);
     window.addEventListener('pagehide', () => {
         window.mathJourney?.close(false);
+        science?.pause();
         closeResourceReader(false);
     });
 
