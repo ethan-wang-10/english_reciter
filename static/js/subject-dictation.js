@@ -42,7 +42,7 @@
     }
     function cancelBackgroundRequests() { for (const controller of backgroundRequests) controller.abort(); backgroundRequests.clear(); }
     function prepareAudio(words) {
-        const texts = Array.from(new Set(words.map((word) => word.spoken_text || word.text).filter((text) => typeof text === 'string' && text.trim()))).slice(0, 200);
+        const texts = Array.from(new Set(words.map(playbackText).filter((text) => typeof text === 'string' && text.trim()))).slice(0, 200);
         prepareSnapshot = texts;
         if (!active || !current(capture()) || !texts.length) return;
         void checkAudioCapabilities();
@@ -141,6 +141,60 @@
         return `itorange-dictation-draft:${student}:${book}:${id}`;
     }
     function normalized(text) { return String(text).normalize('NFC').trim().replace(/\s+/gu, ' '); }
+    // Keep the annotated input in spoken_text for editing. Only synthesize the proxy characters.
+    let pinyinReadings;
+    const pinyinBases = new Set();
+    function annotatedReading(value, strict = false) {
+        if (!/[（(]/u.test(value)) return { text: value, audio: value, notes: [] };
+        const notes = [];
+        let text = '', audio = '', start = 0;
+        const annotation = /(\p{Script=Han})(?:\(([\p{Script=Latin}:0-9０-９]+)\)|（([\p{Script=Latin}:0-9０-９]+)）)/gu;
+        for (const match of value.matchAll(annotation)) {
+            const char = match[1], tag = (match[2] || match[3]).normalize('NFKC').toLowerCase();
+            if (!/^[a-zü:]+[0-9]+$/u.test(tag) && !/^[a-zü]*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ][a-zü]*$/u.test(tag)) continue;
+            if (!window.subjectPinyinData) {
+                if (!strict) continue;
+                throw new Error('注音表未载入，请刷新页面后重试。');
+            }
+            if (!pinyinReadings) {
+                pinyinReadings = new Map();
+                for (const [key, entry] of Object.entries(window.subjectPinyinData)) {
+                    pinyinReadings.set(key, entry);
+                    pinyinReadings.set(entry[0], entry);
+                    pinyinBases.add(key.slice(0, -1));
+                }
+            }
+            const key = tag.replace(/ü|u:/u, 'v').replace(/0$/u, '5');
+            const base = key.replace(/\d+$/u, '');
+            // Keep labels such as (Unit2) and (2026) literal. Never reject a saved legacy hint on load.
+            if (/\d$/u.test(key) && (!pinyinBases.has(base) || /^[A-Z]\d+$/u.test(match[2] || match[3]))) continue;
+            const reading = pinyinReadings.get(key) || pinyinReadings.get(tag);
+            if (!reading || !reading[2].includes(char)) {
+                if (!strict) continue;
+                const choices = Object.entries(window.subjectPinyinData)
+                    .filter(([, entry]) => entry[2].includes(char));
+                const related = choices.filter(([name]) => name.slice(0, -1) === base);
+                const examples = (related.length ? related : choices).slice(0, 4)
+                    .map(([name, entry]) => entry[0] + ' (' + name + ')').join('、');
+                throw new Error('“' + char + '”没有匹配的读音 ' + tag + '。' + (examples ? '可用 ' + examples + '。' : '可改用“原文｜朗读内容”。'));
+            }
+            const [marked, proxy] = reading;
+            const prefix = value.slice(start, match.index);
+            text += prefix + char;
+            audio += prefix + (proxy || char);
+            notes.push(char + ' ' + marked + (!proxy ? '（按原字朗读）' : ''));
+            start = match.index + match[0].length;
+        }
+        return { text: text + value.slice(start), audio: audio + value.slice(start), notes };
+    }
+    function playbackText(word) {
+        if (!word.spoken_text || word.spoken_text === word.text) return word.text;
+        return annotatedReading(word.spoken_text).audio;
+    }
+    function readingLabel(word) {
+        const reading = annotatedReading(word.spoken_text);
+        return reading.notes.length && reading.text === word.text ? reading.notes.join(' · ') : '朗读：' + word.spoken_text;
+    }
     function splitDictationLine(line) {
         const items = [];
         let start = 0;
@@ -154,11 +208,19 @@
     }
     function formatWords(words) {
         return words.map(({ text, spoken_text }) => {
-            if (spoken_text && spoken_text !== text) return `${text}｜${spoken_text}`;
+            if (spoken_text && spoken_text !== text) {
+                if (isInlineReading(text, spoken_text)) return spoken_text;
+                return `${text}｜${spoken_text}`;
+            }
             // Keep previously saved phrases that would otherwise be split on reload.
             const items = splitDictationLine(text);
             return items.length === 1 && items[0] === text ? text : `${text}｜`;
         }).join('\n');
+    }
+    function isInlineReading(text, spoken) {
+        if (!spoken || spoken === text || !/[（(]/u.test(spoken)) return false;
+        const parts = splitDictationLine(spoken);
+        return parts.length === 1 && parts[0] === spoken && annotatedReading(spoken).text === text;
     }
     function parseWords(value) {
         if (value.length > 25000) throw new Error('词表内容过长，请控制在 25000 个字符以内。');
@@ -169,13 +231,24 @@
             text = normalized(text);
             spoken = normalized(spoken || '');
             if (!text && !explicit) return;
+            const written = annotatedReading(text, !aliases.has(text));
+            if (written.notes.length) {
+                if (spoken) throw new Error('已在原文里注音，请删除竖线及后面的朗读内容，或只在竖线右侧注音。');
+                spoken = text;
+                text = written.text;
+            } else if (spoken) {
+                annotatedReading(spoken, aliases.get(text) !== spoken);
+            } else if (!explicit && !isInlineReading(text, aliases.get(text))) {
+                spoken = aliases.get(text);
+            }
+            spoken = spoken || text;
             if (!text || Array.from(text).length > 40) throw new Error('每条默写内容须为 1～40 个字符，请检查输入。');
             if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(text + spoken)) throw new Error('词语中不能包含控制字符或不可见字符。');
             if (!/[\p{L}\p{N}]/u.test(text)) throw new Error('词语中至少需要一个汉字、字母或数字。');
             if (Array.from(spoken).length > 100) throw new Error('每个朗读提示最多 100 个字符，请缩短提示。');
             if (seen.has(text)) { duplicates += 1; return; }
             seen.add(text);
-            entries.push({ text, spoken_text: spoken || (explicit ? text : aliases.get(text) || text) });
+            entries.push({ text, spoken_text: spoken });
         }
         for (const line of value.split(/\r?\n|\r/u)) {
             const separator = line.search(/[|｜]/u);
@@ -305,6 +378,7 @@
         if (typeof value !== 'string' || /[|｜\r\n\u2028\u2029\p{Cc}\p{Cf}\p{Cs}]/u.test(value)) throw new Error('朗读内容不能包含换行、竖线或隐藏控制字符。');
         const result = normalized(value);
         if (!result || Array.from(result).length > 100) throw new Error('朗读内容须为 1～100 个字符。');
+        annotatedReading(result, true);
         return result;
     }
     function beginPronunciation(word, kind, source = null) {
@@ -388,7 +462,7 @@
                 if (!words.some((word) => word.text === edit.text)) throw new Error('这个词已不在当前词表中，请重新选择。');
                 const next = words.map((word) => word.text === edit.text ? { ...word, spoken_text: spoken } : word);
                 const savedAliases = new Map((wordlist?.words || []).map((word) => [word.text, word.spoken_text || word.text]));
-                const encoded = next.map((word) => word.text === edit.text || (savedAliases.get(word.text) || word.text) !== word.spoken_text
+                const encoded = next.map((word) => word.spoken_text === word.text && savedAliases.get(word.text) && savedAliases.get(word.text) !== word.text
                     ? `${word.text}｜${word.spoken_text}` : formatWords([word])).join('\n');
                 if (JSON.stringify(parseWords(encoded).words) !== JSON.stringify(next)) throw new Error('这份内容无法安全保存为词表格式，请先检查分隔符。');
                 raw = encoded; edit.rawApplied = true; el('dictation-words').value = raw; preserveDraft(); renderWords();
@@ -433,7 +507,7 @@
                 checkbox.setAttribute('aria-label', `默写 ${word.text}`);
                 const label = node('span', word.text);
                 if (word.text.length > 6) label.classList.add('study-phrase');
-                if (word.spoken_text !== word.text) label.appendChild(node('small', `朗读：${word.spoken_text}`));
+                if (word.spoken_text !== word.text) label.appendChild(node('small', readingLabel(word)));
                 choice.append(checkbox, label);
                 checkbox.addEventListener('change', () => {
                     if (!active || loading || saving || mistakeDeleting || directAdd.loading || directAdd.saving || conflict || !current(ctx) || !container.contains(chip)) return;
@@ -579,7 +653,7 @@
             input.setAttribute('aria-label', `将“${word.text}”加入本课错题本`);
             const text = node('span', word.text);
             if (existing.has(word.text)) { label.classList.add('is-added'); text.appendChild(node('small', '已加入')); }
-            else if (word.spoken_text !== word.text) text.appendChild(node('small', `朗读：${word.spoken_text}`));
+            else if (word.spoken_text !== word.text) text.appendChild(node('small', readingLabel(word)));
             input.addEventListener('change', () => {
                 if (!currentDirectAdd(target) || target.loading || target.saving || loading || saving || existing.has(word.text)) return;
                 if (input.checked) target.selected.add(word.text); else target.selected.delete(word.text);
@@ -677,7 +751,7 @@
             for (const word of item.words) {
                 const chip = node('div', '', 'dictation-word-chip');
                 const text = node('span', word.text);
-                if (word.spoken_text && word.spoken_text !== word.text) text.appendChild(node('small', `朗读：${word.spoken_text}`));
+                if (word.spoken_text && word.spoken_text !== word.text) text.appendChild(node('small', readingLabel(word)));
                 const remove = node('button', '×', 'dictation-remove-mistake');
                 remove.type = 'button';
                 remove.setAttribute('aria-label', `从${sourceName(item.lesson)}移除 ${word.text}`);
@@ -1153,7 +1227,7 @@
         stopSpeech();
         speaking = true; speechMode = mode;
         const epoch = speechEpoch, ctx = capture(), running = run;
-        const text = word.spoken_text || word.text;
+        const text = playbackText(word);
         let completed = 0, fallbackStarted = false;
         if (mode === 'player') { run.read = false; run.status = '正在准备朗读…'; renderPlayer(); }
         else message('正在准备试听…');

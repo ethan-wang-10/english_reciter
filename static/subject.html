@@ -23,7 +23,10 @@
     <link rel="stylesheet" href="/static/assets/css/subject-practice.f0ee91842dda5926.css">
     <script src="/static/assets/js/subject-practice.abdc0fa32d4b5ac2.js" defer></script>
     <script src="/static/assets/js/subject-writing.48d22d3410fba088.js" defer></script>
-    <script src="/static/assets/js/subject-dictation.580df00b49101e8a.js" defer></script>
+    {% if site_config.id == 'chinese' %}
+    <script src="/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js" defer></script>
+    {% endif %}
+    <script src="/static/assets/js/subject-dictation.5616749fe06a9374.js" defer></script>
     <link rel="stylesheet" href="/static/assets/css/subject-moyu.7d72fe5fc74ce04b.css">
     <script src="/static/assets/js/subject-moyu.a713d841011e4ff4.js" defer></script>
 </head>
@@ -224,9 +227,15 @@
                                     <div class="dictation-practice-selection study-selection"><span id="dictation-selection-count" class="dictation-note" role="status" aria-live="polite">已选 0 / 0 个词语</span><button id="dictation-select-all" class="dictation-text-button" type="button">全选</button><button id="dictation-clear-selection" class="dictation-text-button" type="button">清空选择</button></div>
                                     <div id="dictation-word-preview" class="dictation-word-preview study-words" role="group" aria-label="选择本次练习词语"></div>
                                     <label class="dictation-field-label" for="dictation-words">编辑词表</label>
-                                    <textarea id="dictation-words" rows="7" maxlength="25000" spellcheck="false" aria-describedby="dictation-word-count" placeholder="潮水 笼罩 薄雾&#10;尺有所短，寸有所长。&#10;仁者见仁，智者见智。"></textarea>
+                                    <textarea id="dictation-words" rows="7" maxlength="25000" spellcheck="false" aria-describedby="dictation-word-count" placeholder="潮水 笼罩 薄雾&#10;尺有所短，寸有所长。&#10;秦时明月汉时关，万里长征人未还(huan2)。"></textarea>
                                     <p id="dictation-word-count" class="dictation-note" role="status"></p>
-                                    <details class="dictation-spoken-help"><summary>多音词或想加说明？</summary><p>可在单独一行写“词语｜朗读内容”，例如“薄｜单薄的薄”。默写时仍只写左边的词语。其他词语继续用空格或换行分隔。</p><p>也可点词语旁的“修正读音”，试听后保存。默写原词不变；保存读音会同时保存当前词表。错题本里的读音可单独修正。</p></details>
+                                    <details class="dictation-spoken-help">
+                                        <summary>多音字注音与朗读说明</summary>
+                                        <p>万里长征人未还(huan2)。 → 还 huán</p>
+                                        <p>银行(hang2) → 行 háng　　行(xing2)走 → 行 xíng</p>
+                                        <p>原文｜朗读内容　　薄｜单薄的薄</p>
+                                        <p>也可点词语旁的“修正读音”，试听后保存。默写原词不变；保存读音会同时保存当前词表。错题本里的读音可单独修正。</p>
+                                    </details>
                                     <div class="dictation-editor-actions"><button id="dictation-save" class="dictation-button dictation-button-light" type="button">保存词表</button><button id="dictation-start" class="dictation-button" type="button">保存并开始默写</button></div>
                                 </div>
                             </div>

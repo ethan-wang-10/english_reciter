@@ -111,14 +111,19 @@
       "url": "/static/assets/js/performance.cabc7fdc8aff1192.js"
     },
     "/static/js/subject-dictation.js": {
-      "bytes": 112124,
-      "sha256": "580df00b49101e8a2bb3842b432db5291cb8a6db099679f4f1b1004fe05d359f",
-      "url": "/static/assets/js/subject-dictation.580df00b49101e8a.js"
+      "bytes": 116361,
+      "sha256": "5616749fe06a9374a8fe6256e0b25f161a9946bf0d3ecb62cc0b77e3707a6144",
+      "url": "/static/assets/js/subject-dictation.5616749fe06a9374.js"
     },
     "/static/js/subject-moyu.js": {
       "bytes": 19737,
       "sha256": "a713d841011e4ff482efaf2b78996c38c48b36ac5db8647283f9465297e30e6b",
       "url": "/static/assets/js/subject-moyu.a713d841011e4ff4.js"
+    },
+    "/static/js/subject-pinyin-data.js": {
+      "bytes": 76901,
+      "sha256": "e311ac02d5fe6075c148f9ef9bc0370597991132a9a6092d451f63d2f9a75c2f",
+      "url": "/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js"
     },
     "/static/js/subject-portal.js": {
       "bytes": 42590,

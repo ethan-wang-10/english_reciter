@@ -396,6 +396,7 @@ function dictationUI({ storage = new Map(), isParent = false, voices, capabiliti
         setTimeout(callback, delay = 0, ...args) { const id = ++timerId; timers.set(id, { at: now + Number(delay), callback: () => callback(...args) }); return id; },
         clearTimeout(id) { timers.delete(id); }, requestAnimationFrame: (callback) => callback(),
     });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, 'static/js/subject-pinyin-data.js'), 'utf8'), context);
     vm.runInContext(source, context);
     return { state, storage, context, field, root, document, api: window.subjectDictation, speechSynthesis, Element,
         async flush() { await settle(); await settle(); },
@@ -1269,6 +1270,96 @@ test('a pending mistake save may finish for the old student without updating the
 
 const chineseVoiceKey = 'itorange-chinese-dictation-voice';
 
+const poem = '秦时明月汉时关，万里长征人未还。';
+const annotatedPoem = poem.replace('还', '还(huan2)');
+const spokenPoem = poem.replace('还', '环');
+
+test('inline pinyin saves just the original answer, reloads as typed and uses the proxy only for audio', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    await ui.type('dictation-words', annotatedPoem);
+    assert.deepEqual(previewTexts(ui), [poem]);
+    const preview = ui.field('dictation-word-preview');
+    assert.match(preview.textContent, /还 huán/);
+    assert.doesNotMatch(preview.textContent, /环|huan2/);
+    await preview.querySelector('.dictation-card-action-play').fire('click');
+    assert.equal((await ui.finishSpeech()).text, spokenPoem);
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.wordlists.get('lesson-01').words, [{ text: poem, spoken_text: annotatedPoem }]);
+    await ui.chooseLesson(2); await ui.chooseLesson(1);
+    assert.equal(ui.field('dictation-words').value, annotatedPoem);
+    await ui.start(); await ui.space();
+    assert.equal(ui.state.currentUtterance.text, spokenPoem);
+    await ui.field('dictation-answer-show').fire('click');
+    assert.equal(ui.field('dictation-answer-text').textContent, poem);
+    await ui.field('dictation-answer-add').fire('click');
+    const [saved] = ui.state.mistakeGroups()[0].words;
+    assert.equal(saved.text, poem); assert.equal(saved.spoken_text, annotatedPoem);
+});
+
+test('multiple pinyin annotations accept either parentheses, tone marks and v for ü without touching metadata', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    await ui.type('dictation-words', '出塞（唐）王昌龄\n凉州词(唐)王翰\n长（cháng）征人未还（HUAN２）。行(hang2)长(zhang3)\n重(chong2)庆 绿(lv4)色');
+    assert.deepEqual(previewTexts(ui), ['出塞（唐）王昌龄', '凉州词(唐)王翰', '长征人未还。', '行长', '重庆', '绿色']);
+    const buttons = ui.field('dictation-word-preview').querySelectorAll('.dictation-card-action-play');
+    for (const [index, text] of ['常征人未环。', '航掌', '崇庆', '律色'].entries()) {
+        await buttons[index + 2].fire('click');
+        assert.equal((await ui.finishSpeech()).text, text);
+    }
+});
+
+test('metadata and old custom readings remain editable, without blocking other items', async () => {
+    const ui = dictationUI({ words: ['字帖(A4)', '课本(Unit2)', '春天（2026）', { text: poem, spoken_text: '未还(huan3)' }] });
+    await ui.openLesson();
+    assert.deepEqual(previewTexts(ui), ['字帖(A4)', '课本(Unit2)', '春天（2026）', poem]);
+    await ui.type('dictation-words', ui.field('dictation-words').value + '\n重(chong2)庆');
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.wordlists.get('lesson-01').words.at(-1), { text: '重庆', spoken_text: '重(chong2)庆' });
+    assert.equal(ui.state.wordlists.get('lesson-01').words.at(-2).spoken_text, '未还(huan3)');
+});
+
+test('a wrong tone suggests the right reading and cannot be played or saved', async () => {
+    const ui = dictationUI(); await ui.openLesson();
+    for (const tag of ['huan3', 'huan6', 'huan33', 'huan9']) {
+        await ui.type('dictation-words', '未还(' + tag + ')');
+        assert.match(ui.field('dictation-word-count').textContent, /还.*huán.*huan2/);
+        assert.equal(ui.field('dictation-start').disabled, true);
+        await ui.field('dictation-save').fire('click');
+    }
+    assert.equal(ui.state.calls.some((call) => call.method === 'PUT'), false);
+    await ui.type('dictation-words', '未还(huan2)');
+    assert.deepEqual(previewTexts(ui), ['未还']);
+    assert.equal(ui.field('dictation-start').disabled, false);
+});
+
+test('pronunciation edits preview and save inline, preserve explicit aliases and can be removed', async () => {
+    const ui = dictationUI({ words: [poem, { text: '薄', spoken_text: '单薄的薄' }] }); await ui.openLesson();
+    const edit = await editChinesePronunciation(ui, poem);
+    edit.input.value = annotatedPoem.replace('huan2', 'huan3'); await edit.input.fire('input');
+    await edit.button('preview').fire('click');
+    assert.match(edit.form.textContent, /huan2/); assert.equal(ui.state.spoken.length, 0);
+    edit.input.value = annotatedPoem; await edit.input.fire('input');
+    await edit.button('preview').fire('click');
+    assert.equal((await ui.finishSpeech()).text, spokenPoem);
+    await edit.button('save').fire('click');
+    assert.equal(ui.field('dictation-words').value, annotatedPoem + '\n薄｜单薄的薄');
+    await ui.type('dictation-words', poem + '\n薄'); await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.wordlists.get('lesson-01').words, [
+        { text: poem, spoken_text: poem }, { text: '薄', spoken_text: '单薄的薄' },
+    ]);
+});
+
+test('annotated flashcards send matching proxy text for prewarming and playback, show only the answer', async () => {
+    const ui = dictationUI({ capabilities: { kokoro: true, prepare: true } }); await ui.openLesson();
+    await ui.type('dictation-words', annotatedPoem);
+    await ui.field('dictation-save').fire('click');
+    assert.deepEqual(ui.state.calls.findLast((call) => call.url === prefix + '/audio/prepare').body.texts, [spokenPoem]);
+    await ui.type('dictation-repetitions', '1', 'change');
+    await ui.field('dictation-start-flashcards').fire('click');
+    assert.equal(ui.state.audioRequests.at(-1).body.text, spokenPoem);
+    await ui.finishAudio(); await ui.space();
+    assert.equal(ui.field('dictation-flashcard-word').textContent, poem);
+});
+
 async function editChinesePronunciation(ui, text, lessonId = null) {
     const container = ui.field(lessonId ? 'dictation-mistakes-groups' : 'dictation-word-preview');
     const button = container.querySelectorAll('button').find((item) => item.dataset.word === text
@@ -1281,6 +1372,22 @@ async function editChinesePronunciation(ui, text, lessonId = null) {
     return { form, input: form.querySelector('.dictation-pronunciation-input'),
         button: (action) => { const control = form.querySelector(`[data-action="${action}"]`); assert.ok(control, 'Missing correction action ' + action); return control; } };
 }
+
+test('pinyin in a mistake can be previewed, saved and reviewed independently of the original list', async () => {
+    const ui = dictationUI({ words: [poem], mistakes: [{ lesson_id: 'lesson-01', words: [poem] }] });
+    await ui.openLesson(); await ui.openMistakes();
+    const edit = await editChinesePronunciation(ui, poem, 'lesson-01');
+    edit.input.value = annotatedPoem; await edit.input.fire('input');
+    await edit.button('preview').fire('click');
+    assert.equal((await ui.finishSpeech()).text, spokenPoem);
+    await edit.button('save').fire('click');
+    assert.equal(ui.state.wordlists.get('lesson-01').words[0].spoken_text, poem);
+    assert.equal(ui.state.mistakeGroups()[0].words[0].spoken_text, annotatedPoem);
+    await ui.chooseMistakeLessons(['lesson-01']); await ui.field('dictation-mistakes-start').fire('click');
+    await ui.space(); assert.equal(ui.state.currentUtterance.text, spokenPoem);
+    await ui.field('dictation-answer-show').fire('click');
+    assert.equal(ui.field('dictation-answer-text').textContent, poem);
+});
 
 test('Mandarin voice selection prioritizes Mainland pronunciation and then natural voice quality', async () => {
     const basic = { name: 'Mandarin basic', lang: 'zh-CN', voiceURI: 'cn-basic', default: true };
