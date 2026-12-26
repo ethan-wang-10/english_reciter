@@ -7,7 +7,7 @@
     <meta name="description" content="学科学习，按年级整理内置考卷、知识点和学习记录。">
     <title>{{ site_config.title }}</title>
     <link rel="icon" type="image/svg+xml" href="/static/assets/brand/logo-mark.39d2e72c73f29bc0.svg">
-    <link rel="stylesheet" href="/static/assets/css/subject-portal.5ff0fabd09eda322.css">
+    <link rel="stylesheet" href="/static/assets/css/subject-portal.b16090c0262b52a8.css">
     <link rel="stylesheet" href="/static/assets/css/subject-writing.604df3a6ef156e05.css">
     <link rel="stylesheet" href="/static/assets/css/subject-dictation.d096e1ce935eb5ce.css">
     <link rel="stylesheet" href="/static/assets/css/dictation-study.11578d82043adf1f.css">
@@ -18,7 +18,7 @@
     <script src="/static/assets/js/math-journey-boards.223b50b9bb162470.js" defer></script>
     <script src="/static/assets/js/math-journey.ea2141d00c4abe95.js" defer></script>
     {% endif %}
-    <script src="/static/assets/js/subject-portal.843976830ef8899a.js" defer></script>
+    <script src="/static/assets/js/subject-portal.58f47c3410396282.js" defer></script>
     <script src="/static/assets/js/subject-sso.5564dee98f722338.js" defer></script>
     <link rel="stylesheet" href="/static/assets/css/subject-practice.f0ee91842dda5926.css">
     <script src="/static/assets/js/subject-practice.abdc0fa32d4b5ac2.js" defer></script>
@@ -27,8 +27,8 @@
     <script src="/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js" defer></script>
     {% endif %}
     <script src="/static/assets/js/subject-dictation.5616749fe06a9374.js" defer></script>
-    <link rel="stylesheet" href="/static/assets/css/subject-moyu.7d72fe5fc74ce04b.css">
-    <script src="/static/assets/js/subject-moyu.a713d841011e4ff4.js" defer></script>
+    <link rel="stylesheet" href="/static/assets/css/subject-moyu.1e2d5b56f98be13d.css">
+    <script src="/static/assets/js/subject-moyu.b288045119c68d9e.js" defer></script>
 </head>
 <body data-view="auth">
     {% if site_config.id == 'math' %}
@@ -122,16 +122,16 @@
                 </div>
                 <nav id="learning-tabs" class="learning-tabs" role="tablist" aria-label="学习内容">
                     <span class="sidebar-caption" aria-hidden="true">学习中心</span>
-                    <button id="papers-tab" class="learning-tab active" data-section="papers" role="tab" aria-selected="true" aria-controls="papers-panel" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M15 3v5h5M8 12h8M8 16h5"/></svg></span><span>内置考卷</span></button>
-                    <button id="knowledge-tab" class="learning-tab" data-section="knowledge" role="tab" aria-selected="false" aria-controls="knowledge-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17v-1a6 6 0 1 1 6 0v1M9 17h6M10 21h4M12 1v1M2 11h1M21 11h1M4 3l2 2M20 3l-2 2"/></svg></span><span>知识点梳理</span></button>
-                    <button id="moyu-tab" class="learning-tab" data-section="moyu" role="tab" aria-selected="false" aria-controls="moyu-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 2 2-2h7v15h-7l-2 2-2-2H3V5ZM12 7v15M6 10h3M6 14h3M15 10h3M15 14h3"/></svg></span><span>moyu教学</span></button>
+                    <button id="papers-tab" class="learning-tab active" data-section="papers" role="tab" aria-selected="true" aria-controls="papers-panel" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l4 4v14H4V3h4Z"/><path d="M15 3v5h5M8 12h8M8 16h5"/></svg></span><span><span class="tab-extra">内置</span>考卷</span></button>
+                    <button id="knowledge-tab" class="learning-tab" data-section="knowledge" role="tab" aria-selected="false" aria-controls="knowledge-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17v-1a6 6 0 1 1 6 0v1M9 17h6M10 21h4M12 1v1M2 11h1M21 11h1M4 3l2 2M20 3l-2 2"/></svg></span><span>知识点<span class="tab-extra">梳理</span></span></button>
+                    <button id="moyu-tab" class="learning-tab" data-section="moyu" role="tab" aria-selected="false" aria-controls="moyu-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 2 2-2h7v15h-7l-2 2-2-2H3V5ZM12 7v15M6 10h3M6 14h3M15 10h3M15 14h3"/></svg></span><span>{% if site_config.id == 'chinese' %}<span class="moyu-brand">Moyu </span>小课堂{% else %}moyu教学{% endif %}</span></button>
                     {% if site_config.id == 'math' %}
                     <button id="science-tab" class="learning-tab" data-section="science" role="tab" aria-selected="false" aria-controls="science-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.7 18.5A2 2 0 0 0 6.43 22h11.14a2 2 0 0 0 1.73-3.5L14 9.31V2M8 2h8M7 15h10"/></svg></span><span>科普启蒙</span></button>
                     {% endif %}
-                    <button id="writing-tab" class="learning-tab" data-section="writing" role="tab" aria-selected="false" aria-controls="writing-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-4-4L5 15l-1 5ZM13 20h8"/></svg></span><span>作文专项</span></button>
-                    <button id="dictation-tab" class="learning-tab" data-section="dictation" role="tab" aria-selected="false" aria-controls="dictation-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v7h5v-7H4ZM20 12h2v7h-5v-7h3ZM17 21h-5"/></svg></span><span>生词默写</span></button>
-                    <button id="records-tab" class="learning-tab" data-section="records" role="tab" aria-selected="false" aria-controls="records-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 15v-4M13 15V6M18 15V9"/></svg></span><span>学习记录</span></button>
-                    <button id="account-tab" class="learning-tab account-tab" data-section="account" role="tab" aria-selected="false" aria-controls="account-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></span><span>我的账号</span></button>
+                    <button id="writing-tab" class="learning-tab" data-section="writing" role="tab" aria-selected="false" aria-controls="writing-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 20l5-1L21 7a2 2 0 0 0-4-4L5 15l-1 5ZM13 20h8"/></svg></span><span>作文<span class="tab-extra">专项</span></span></button>
+                    <button id="dictation-tab" class="learning-tab" data-section="dictation" role="tab" aria-selected="false" aria-controls="dictation-panel" tabindex="-1" type="button" hidden><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H2v7h5v-7H4ZM20 12h2v7h-5v-7h3ZM17 21h-5"/></svg></span><span><span class="tab-extra">生词</span>默写</span></button>
+                    <button id="records-tab" class="learning-tab" data-section="records" role="tab" aria-selected="false" aria-controls="records-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 15v-4M13 15V6M18 15V9"/></svg></span><span><span class="tab-extra">学习</span>记录</span></button>
+                    <button id="account-tab" class="learning-tab account-tab" data-section="account" role="tab" aria-selected="false" aria-controls="account-panel" tabindex="-1" type="button"><span class="learning-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></span><span><span class="tab-extra">我的</span>账号</span></button>
                     <div class="sidebar-note" aria-hidden="true"><img src="/static/assets/brand/logo-mark.39d2e72c73f29bc0.svg" width="46" height="46" alt=""><p>每天一点点，<br>进步看得见。</p></div>
                 </nav>
                 <p id="portal-error" class="feedback feedback-error" role="alert" hidden></p>
@@ -145,14 +145,28 @@
                 {% endif %}
                 <section id="moyu-panel" class="moyu-panel" role="tabpanel" aria-labelledby="moyu-tab" hidden>
                     <div id="moyu-home" class="content-panel">
-                        <div class="panel-heading"><div><span class="eyebrow">moyu教学</span><h2>把每一步想明白</h2><p>读题、画图、找关系，再用自己的话讲清楚。</p></div><span id="moyu-course-count" class="count-label"></span></div>
+                        <div class="panel-heading">
+                            {% if site_config.id == 'chinese' %}
+                            <h2>Moyu 小课堂</h2>
+                            <template id="moyu-chinese-course-1-cover"><img class="moyu-cover" alt="" width="768" height="432" src="/static/assets/subject-content/chinese/moyu-chinese-course-1.c0c47aeba63da4a0.jpg"></template>
+                            {% else %}
+                            <div><span class="eyebrow">moyu教学</span><h2>把每一步想明白</h2><p>读题、画图、找关系，再用自己的话讲清楚。</p></div>
+                            {% endif %}
+                            <span id="moyu-course-count" class="count-label"></span>
+                        </div>
                         <div id="moyu-course-list" class="moyu-course-list"></div>
                         <p id="moyu-empty" class="moyu-empty" hidden>课程正在准备中。</p>
                     </div>
                     <p id="moyu-message" class="feedback" role="status" aria-live="polite" hidden></p>
                     <button id="moyu-retry" class="text-button" type="button" hidden>重新加载</button>
                     <div id="moyu-reader" hidden>
-                        <header class="moyu-course-header"><div><span id="moyu-course-number" class="eyebrow"></span><h2 id="moyu-course-title" tabindex="-1"></h2><p id="moyu-course-source" class="section-description"></p></div><button id="moyu-back" class="text-button" type="button">返回课程目录</button></header>
+                        <header class="moyu-course-header">
+                            <div><span id="moyu-course-number" class="eyebrow"></span><h2 id="moyu-course-title" tabindex="-1"></h2><p id="moyu-course-source" class="section-description"></p></div>
+                            <div class="moyu-course-actions">
+                                <button id="moyu-back" class="text-button" type="button">返回课程列表</button>
+                                <button type="button" id="moyu-outline-toggle" class="text-button" aria-expanded="false" aria-controls="moyu-lesson-list">切换小节</button>
+                            </div>
+                        </header>
                         <div class="moyu-layout">
                             <aside class="moyu-outline"><h3>本课目录</h3><nav id="moyu-lesson-list" aria-label="课程章节"></nav><p class="moyu-note">先想一想，再按需打开提示与解析。</p></aside>
                             <article class="moyu-lesson content-panel"><div class="moyu-lesson-meta"><span id="moyu-lesson-position"></span><span id="moyu-lesson-source"></span></div><h3 id="moyu-lesson-title" tabindex="-1"></h3><div id="moyu-lesson-content"></div><footer class="moyu-lesson-navigation"><button id="moyu-prev" class="moyu-button moyu-button-light" type="button">上一节</button><button id="moyu-next" class="moyu-button" type="button">下一节</button></footer></article>

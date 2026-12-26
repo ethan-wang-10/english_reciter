@@ -1049,21 +1049,29 @@ test('math does not expose the Chinese dictation workspace', async () => {
 });
 
 const moyuSource = fs.readFileSync(path.join(__dirname, 'static/js/subject-moyu.js'), 'utf8');
-const moyuCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/moyu/catalog.json'), 'utf8'));
-const moyuCourses = moyuCatalog.courses.map((metadata) => JSON.parse(fs.readFileSync(path.join(__dirname, `subject_content/math/moyu/courses/${metadata.id}.json`), 'utf8')));
+function loadMoyu(subject) {
+    const root = path.join(__dirname, 'subject_content', subject, 'moyu');
+    const catalog = JSON.parse(fs.readFileSync(path.join(root, 'catalog.json'), 'utf8'));
+    const courses = catalog.courses.map(({ id }) => JSON.parse(fs.readFileSync(path.join(root, 'courses', id + '.json'), 'utf8')));
+    return { catalog, courses };
+}
+const mathMoyu = loadMoyu('math'), chineseMoyu = loadMoyu('chinese');
+const moyuCourses = mathMoyu.courses;
 const moyuLesson = moyuCourses.find((item) => item.id === 'moyu-math-course-1');
 const moyuCopy = (value) => JSON.parse(JSON.stringify(value));
 
-function moyuUI({ subject = 'math', parent = false } = {}) {
-    const ui = subjectUI({ subject });
+function moyuUI({ subject = 'math', parent = false, storage, href } = {}) {
+    const ui = subjectUI({ subject, storage, href });
+    const { catalog, courses } = subject === 'math' ? mathMoyu : chineseMoyu;
+    const prefix = `/api/subjects/${subject}/moyu/courses`;
     ui.state.account.is_parent = parent;
     ui.state.account.child_username = parent ? 'child' : '';
-    const items = moyuCatalog.courses.map((metadata) => {
-        const content = moyuCourses.find((item) => item.id === metadata.id);
-        ui.state.routes[`/api/subjects/math/moyu/courses/${metadata.id}`] = () => ui.state.moyuCourseReply?.() || { data: { course: moyuCopy(content) } };
+    const items = catalog.courses.map((metadata) => {
+        const content = courses.find((item) => item.id === metadata.id);
+        ui.state.routes[`${prefix}/${metadata.id}`] = () => ui.state.moyuCourseReply?.() || { data: { course: moyuCopy(content) } };
         return { ...metadata, lesson_count: content.lessons.length, source_slide_count: content.source.slide_count };
     });
-    ui.state.routes['/api/subjects/math/moyu/courses'] = () => ui.state.moyuListReply?.() || { data: { items, count: items.length } };
+    ui.state.routes[prefix] = () => ui.state.moyuListReply?.() || { data: { items, count: items.length } };
     vm.runInContext(moyuSource, ui.context);
     ui.moyu = ui.context.window.subjectMoyu;
     ui.openMoyu = async () => { await ui.field('moyu-tab').fire('click'); await ui.flush(); };
@@ -1072,7 +1080,7 @@ function moyuUI({ subject = 'math', parent = false } = {}) {
     return ui;
 }
 
-test('moyu teaching is a mathematics-only tab with a dedicated course list and no record writes', async () => {
+test('Moyu teaching loads separate catalogs on demand, including direct links', async () => {
     const ui = moyuUI(); await ui.login();
     assert.equal(ui.field('moyu-tab').hidden, false);
     await ui.openMoyu();
@@ -1085,10 +1093,18 @@ test('moyu teaching is a mathematics-only tab with a dedicated course list and n
     assert.equal(ui.state.calls.some((call) => call.url === '/api/subjects/math/moyu'), false);
     assert.deepEqual(ui.state.calls.filter((call) => call.url.includes('/moyu/')).map((call) => call.method), ['GET']);
     const chinese = moyuUI({ subject: 'chinese' }); await chinese.login();
-    assert.equal(chinese.field('moyu-tab').hidden, true);
-    assert.equal(chinese.moyu, undefined);
-    await chinese.field('moyu-tab').fire('click');
     assert.equal(chinese.state.calls.some((call) => call.url.includes('/moyu')), false);
+    assert.equal(chinese.field('moyu-tab').hidden, false);
+    await chinese.openMoyu();
+    assert.match(chinese.field('moyu-course-list').textContent, /一分钟的小麻烦/);
+    assert.equal(chinese.field('moyu-course-list').children.length, 1);
+    assert.equal(chinese.state.calls.at(-1).url, '/api/subjects/chinese/moyu/courses');
+    const direct = moyuUI({ subject: 'chinese', href: 'https://chinese.itorange.online/#moyu' });
+    await direct.login(); await direct.flush();
+    assert.equal(direct.field('moyu-panel').hidden, false);
+    assert.equal(direct.field('moyu-course-list').children.length, 1);
+    await direct.field('learning-tabs').fire('keydown', { key: 'ArrowLeft' });
+    assert.equal(direct.field('knowledge-panel').hidden, false);
 });
 
 test('the course reader exposes chapter navigation and source pages while answers and hints begin closed', async () => {
@@ -1193,7 +1209,112 @@ test('parents may read and try the course without writing student learning data'
 });
 
 
-test('both published Moyu courses render every chapter and keep reference solutions closed until requested', async () => {
+test('Chinese Moyu offers feedback for each choice, step-by-step reading and closed annotations', async () => {
+    const ui = moyuUI({ subject: 'chinese', parent: true });
+    await ui.login('alice_parent'); await ui.openMoyu(); await ui.openCourse();
+    const content = ui.field('moyu-lesson-content');
+    assert.equal(ui.field('moyu-lesson-list').children.length, 8);
+    assert.match(ui.field('moyu-course-number').textContent, /第 1 课/);
+    for (const [i, lesson] of chineseMoyu.courses[0].lessons.entries()) {
+        await ui.field('moyu-outline-toggle').fire('click');
+        assert.equal(ui.field('moyu-outline-toggle').getAttribute('aria-expanded'), 'true');
+        await ui.lesson(i);
+        assert.equal(ui.field('moyu-outline-toggle').getAttribute('aria-expanded'), 'false');
+        assert.equal(ui.field('moyu-lesson-title').textContent, lesson.title);
+        assert.ok(content.querySelectorAll('details').every((item) => !item.open));
+        for (const question of lesson.questions) {
+            const items = content.querySelectorAll('.moyu-choice');
+            const feedback = content.querySelector('.moyu-answer-feedback');
+            assert.equal(feedback.textContent, '');
+            assert.equal(items.length, question.choices.length);
+            for (const [index, choice] of question.choices.entries()) {
+                await items[index].fire('click');
+                assert.equal(feedback.textContent, choice.feedback);
+                assert.equal(items[index].getAttribute('aria-pressed'), 'true');
+                assert.equal(items.filter(item => item.getAttribute('aria-pressed') === 'true').length, 1);
+            }
+        }
+        if (lesson.id === 'tap') {
+            const next = content.querySelector('.moyu-passage').querySelector('button');
+            assert.equal(content.querySelectorAll('.moyu-part').length, 1);
+            await next.fire('click');
+            assert.equal(content.querySelectorAll('.moyu-part').length, 2);
+            await next.fire('click');
+            assert.equal(content.querySelectorAll('.moyu-part').length, 3);
+            assert.equal(next.hidden, true);
+        }
+        if (lesson.id === 'reading') assert.equal(content.querySelectorAll('.moyu-annotation').length, 5);
+    }
+    await ui.lesson(0);
+    assert.equal(content.querySelectorAll('.moyu-choice')[1].getAttribute('aria-pressed'), 'true');
+    await ui.field('subject-logout').fire('click');
+    assert.equal(content.textContent, '');
+    assert.ok(ui.state.calls.filter(call => call.url.includes('/moyu/')).every(call =>
+        call.method === 'GET' && call.url.startsWith('/api/subjects/chinese/')));
+});
+
+test('Chinese compositions count Han characters and keep independent topic and account drafts', async () => {
+    const storage = new Map();
+    const open = async (username) => {
+        const ui = moyuUI({ subject: 'chinese', storage });
+        await ui.login(username); await ui.openMoyu(); await ui.openCourse(); await ui.lesson(7);
+        return ui;
+    };
+    const ui = await open('alice');
+    const content = ui.field('moyu-lesson-content');
+    const topics = content.querySelector('.moyu-topics').querySelectorAll('button');
+    assert.equal(topics.length, 4);
+    assert.equal(content.querySelector('textarea'), null);
+    await topics[0].fire('click');
+    const text = content.querySelector('textarea');
+    for (const [length, message] of [[149, '还差 1 字'], [150, '字数合适'], [200, '字数合适'], [201, '超出 1 字']]) {
+        text.value = '字'.repeat(length) + '！ 123ab\n';
+        await text.fire('input');
+        assert.ok(content.querySelector('.moyu-count').textContent.includes(length + ' 字 · ' + message));
+    }
+    text.value = '我很着急，瓶盖怎么也拧不动。';
+    await text.fire('input');
+    assert.match(content.querySelector('.moyu-reminder').textContent, /把“很着急”/);
+    const tick = content.querySelector('.moyu-review').querySelector('input');
+    tick.checked = true; await tick.fire('change');
+    await topics[1].fire('click');
+    assert.equal(content.querySelector('textarea').value, '');
+    assert.equal(content.querySelector('input').checked, false);
+    const secondText = content.querySelector('textarea');
+    secondText.value = '鞋带越拉越紧。'; await secondText.fire('input');
+    await topics[0].fire('click');
+    assert.equal(content.querySelector('textarea').value, text.value);
+    assert.equal(content.querySelector('input').checked, true);
+    assert.ok(ui.state.calls.filter(call => call.url.includes('/moyu/')).every(call => call.method === 'GET'));
+    await ui.field('subject-logout').fire('click');
+    const other = await open('bob');
+    const otherContent = other.field('moyu-lesson-content');
+    await otherContent.querySelector('.moyu-topics').querySelector('button').fire('click');
+    assert.equal(otherContent.querySelector('textarea').value, '');
+    await other.field('subject-logout').fire('click');
+    const restored = await open('alice');
+    const restoredContent = restored.field('moyu-lesson-content');
+    assert.equal(restoredContent.querySelector('textarea').value, text.value);
+    await restoredContent.querySelector('.moyu-topics').querySelectorAll('button')[1].fire('click');
+    assert.equal(restoredContent.querySelector('textarea').value, secondText.value);
+});
+
+test('Chinese Moyu keeps the in-session draft and warns if the browser blocks local storage', async () => {
+    const ui = moyuUI({ subject: 'chinese' });
+    await ui.login(); await ui.openMoyu(); await ui.openCourse();
+    ui.context.localStorage.setItem = ui.context.localStorage.getItem = () => { throw new Error('Quota exceeded'); };
+    await ui.lesson(7);
+    const content = ui.field('moyu-lesson-content');
+    await content.querySelector('.moyu-topics').querySelectorAll('button')[3].fire('click');
+    const text = content.querySelector('textarea');
+    text.value = '挤最后一点牙膏。'; await text.fire('input');
+    assert.match(content.textContent, /保存失败/);
+    await ui.lesson(6); await ui.lesson(7);
+    assert.equal(content.querySelector('textarea').value, text.value);
+    assert.match(content.textContent, /保存失败/);
+});
+
+test('both published math Moyu courses render every chapter and keep reference solutions closed until requested', async () => {
     assert.equal(moyuCourses.length, 2);
     const ui = moyuUI(); await ui.login(); await ui.openMoyu();
     assert.match(ui.field('moyu-course-list').textContent, /课程2/);

@@ -223,6 +223,7 @@ body.resource-reader-open { overflow: hidden; }
 }
 @media (min-width: 901px) and (max-width: 1100px) {
     .site-shell { padding: 0 23px; }
+    .site-header { margin-inline: -23px; }
     .learning-layout { grid-template-columns: 180px minmax(0, 1fr); column-gap: 20px; }
     .learning-tabs { padding: 13px 8px; }
     .learning-tab { gap: 8px; padding: 11px 10px; font-size: 12px; }
@@ -318,6 +319,9 @@ body.resource-reader-open { overflow: hidden; }
     .account-subject-links a { font-size: 12px; }
     .site-footer { gap: 6px; padding-top: 24px; font-size: 10px; }
     .site-footer > span:last-child { margin-left: auto; }
+}
+@media (max-width: 440px) {
+    body[data-subject=chinese] .learning-tab .tab-extra { display: none; }
 }
 @media (max-width: 370px) {
     .brand-subject { display: none; }

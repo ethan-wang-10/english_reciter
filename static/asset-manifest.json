@@ -41,14 +41,14 @@
       "url": "/static/assets/css/subject-dictation.d096e1ce935eb5ce.css"
     },
     "/static/css/subject-moyu.css": {
-      "bytes": 8490,
-      "sha256": "7d72fe5fc74ce04b34936caa55c1f02390eb5d0aa04b7caba6784a45baaf8a76",
-      "url": "/static/assets/css/subject-moyu.7d72fe5fc74ce04b.css"
+      "bytes": 15771,
+      "sha256": "1e2d5b56f98be13d21162f29894f14bf29dd04d01e25d7adceae7e5439b41a2d",
+      "url": "/static/assets/css/subject-moyu.1e2d5b56f98be13d.css"
     },
     "/static/css/subject-portal.css": {
-      "bytes": 28458,
-      "sha256": "5ff0fabd09eda322f843c33f24238f08bbe19fa0ca6f2c5a141155ce698741f1",
-      "url": "/static/assets/css/subject-portal.5ff0fabd09eda322.css"
+      "bytes": 28606,
+      "sha256": "b16090c0262b52a8584555c93e106c8c1eb153a4152af503e34a67de75785bf3",
+      "url": "/static/assets/css/subject-portal.b16090c0262b52a8.css"
     },
     "/static/css/subject-practice.css": {
       "bytes": 7508,
@@ -136,9 +136,9 @@
       "url": "/static/assets/js/subject-dictation.5616749fe06a9374.js"
     },
     "/static/js/subject-moyu.js": {
-      "bytes": 19737,
-      "sha256": "a713d841011e4ff482efaf2b78996c38c48b36ac5db8647283f9465297e30e6b",
-      "url": "/static/assets/js/subject-moyu.a713d841011e4ff4.js"
+      "bytes": 28505,
+      "sha256": "b288045119c68d9eac1f08e9b14c10f50eb1f7f9ebe16f1dce6912ef7a94fc0c",
+      "url": "/static/assets/js/subject-moyu.b288045119c68d9e.js"
     },
     "/static/js/subject-pinyin-data.js": {
       "bytes": 76901,
@@ -146,9 +146,9 @@
       "url": "/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js"
     },
     "/static/js/subject-portal.js": {
-      "bytes": 44710,
-      "sha256": "843976830ef8899a609f8e627eebf94b7046714a6f810658d5569e1f7dc9e6f6",
-      "url": "/static/assets/js/subject-portal.843976830ef8899a.js"
+      "bytes": 44769,
+      "sha256": "58f47c3410396282df689a36020532e0d43f60a50500a2cad31778a05bca17d2",
+      "url": "/static/assets/js/subject-portal.58f47c3410396282.js"
     },
     "/static/js/subject-practice.js": {
       "bytes": 22024,
@@ -169,6 +169,11 @@
       "bytes": 49241,
       "sha256": "0528bf065ba0644ec7322f7b526d757adafcde8fac362641b5f7c108a32031a0",
       "url": "/static/assets/js/textbook.0528bf065ba0644e.js"
+    },
+    "/static/subject-content/chinese/moyu-chinese-course-1.jpg": {
+      "bytes": 63922,
+      "sha256": "c0c47aeba63da4a0227440370f1ff590b6677969c18e1191ea63fb9c30e721af",
+      "url": "/static/assets/subject-content/chinese/moyu-chinese-course-1.c0c47aeba63da4a0.jpg"
     },
     "/static/subject-content/math/journey-islands.svg": {
       "bytes": 9940,

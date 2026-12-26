@@ -12,6 +12,7 @@ from subject_moyu import _catalog, _course
 
 ROOT = Path(__file__).resolve().parent
 PREFIX = '/api/subjects/math/moyu/courses'
+CHINESE = '/api/subjects/chinese/moyu/courses'
 
 
 def sample_course():
@@ -81,7 +82,7 @@ def test_students_and_parents_read_the_same_course_without_creating_records(subj
 
 
 @pytest.mark.parametrize('path', [
-    '/api/subjects/chinese/moyu/courses', '/api/subjects/history/moyu/courses',
+    '/api/subjects/english/moyu/courses', '/api/subjects/history/moyu/courses',
     PREFIX + '/unknown-course', PREFIX + '/BAD_ID', PREFIX + '/%2E%2E',
     PREFIX + '/%2Fetc%2Fpasswd', PREFIX + '/course-1.json',
 ])
@@ -178,8 +179,8 @@ def test_course_one_covers_all_source_slides_with_correct_worked_quantities(subj
     state = subject_app
     state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
     with state.app.app_context():
-        metadata = next(row for row in _catalog() if row['id'] == 'moyu-math-course-1')
-        course = _course(metadata)
+        metadata = next(row for row in _catalog('math') if row['id'] == 'moyu-math-course-1')
+        course = _course('math', metadata)
     assert course['id'] == 'moyu-math-course-1' and course['number'] == 1
     assert course['source']['slide_count'] == 36 and len(course['lessons']) == 8
     assert set(slide for lesson in course['lessons'] for slide in lesson['source_slides']) == set(range(1, 37))
@@ -246,8 +247,8 @@ def test_course_two_enumerates_every_case_and_keeps_only_cases_satisfying_all_co
     state = subject_app
     state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
     with state.app.app_context():
-        metadata = next(row for row in _catalog() if row['id'] == 'moyu-math-course-2')
-        course = _course(metadata)
+        metadata = next(row for row in _catalog('math') if row['id'] == 'moyu-math-course-2')
+        course = _course('math', metadata)
     assert course['number'] == 2
     assert course['source']['slide_count'] == 19
     assert len(course['lessons']) == 8
@@ -318,3 +319,77 @@ def test_course_reveal_setting_requires_an_actual_boolean(subject_app, reveal):
     response = state.client.get(PREFIX + '/course-1', headers=login(state))
     assert response.status_code == 503
     assert set(response.get_json()) == {'error'}
+
+
+@pytest.mark.parametrize('username', ['alice', 'alice_parent'])
+def test_chinese_course_is_separate_authenticated_and_covers_the_source(subject_app, username):
+    state = subject_app
+    state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
+    identifier = 'moyu-chinese-course-1'
+    path = CHINESE + '/' + identifier
+    for url in (CHINESE, path):
+        response = state.client.get(url)
+        assert response.status_code == 401
+        assert 'no-store' in response.headers['Cache-Control']
+    headers = login(state, username)
+    catalog = state.client.get(CHINESE, headers=headers).get_json()
+    assert [item['id'] for item in catalog['items']] == [identifier]
+    item = catalog['items'][0]
+    assert item['number'] == 1 and item['source_slide_count'] == 16
+    assert 'lessons' not in item
+    response = state.client.get(path, headers=headers)
+    assert response.status_code == 200 and 'no-store' in response.headers['Cache-Control']
+    course = response.get_json()['course']
+    original = json.loads((ROOT / 'subject_content/chinese/moyu/courses' / (identifier + '.json')).read_text())
+    lessons = course['lessons']
+    assert lessons == original['lessons'] and course['source'] == original['source']
+    assert len(lessons) == item['lesson_count'] == 8
+    assert {page for lesson in lessons for page in lesson['source_slides']} == set(range(1, 17))
+    assert sum(len(lesson['questions']) for lesson in lessons) == 6
+    assert [part['label'] for part in lessons[4]['blocks'][0]['parts']] == ['开场', '起因', '高潮', '过渡', '感想']
+    assignment = lessons[-1]['blocks'][0]
+    assert (assignment['minimum_han'], assignment['maximum_han']) == (150, 200)
+    assert len(assignment['topics']) == 4 and len(assignment['checklist']) == 3
+    assert assignment['avoid'] == ['很着急', '很生气', '很困难', '非常努力', '真开心', '真倒霉']
+    assert state.client.get(PREFIX + '/' + identifier, headers=headers).status_code == 404
+    assert state.client.get(CHINESE + '/moyu-math-course-1', headers=headers).status_code == 404
+    assert state.client.post(path, headers=headers, json={}).status_code == 405
+    assert not (state.data_dir / username).exists()
+    assert not (state.data_dir / 'alice').exists()
+
+
+def test_chinese_route_rejects_wrong_catalog_subject_and_linked_folder(subject_app):
+    state = subject_app
+    folder, _ = install_course(state)
+    headers = login(state)
+    (state.content_dir / 'chinese/moyu').symlink_to(folder, target_is_directory=True)
+    assert state.client.get(CHINESE, headers=headers).status_code == 503
+    (state.content_dir / 'chinese/moyu').unlink()
+    folder.rename(state.content_dir / 'chinese/moyu')
+    assert state.client.get(CHINESE, headers=headers).status_code == 503
+
+
+@pytest.mark.parametrize('mutation', [
+    lambda c: c['lessons'][0]['questions'][0].update(fields=[]),
+    lambda c: c['lessons'][0]['questions'][0]['choices'].pop(),
+    lambda c: c['lessons'][0]['questions'][0]['choices'][0].update(feedback=''),
+    lambda c: c['lessons'][2]['blocks'][0].update(progressive=1),
+    lambda c: c['lessons'][4]['blocks'][0]['parts'][0].update(note=[]),
+    lambda c: c['lessons'][-1]['blocks'][0].update(maximum_han=149),
+    lambda c: c['lessons'][-1]['blocks'][0]['topics'][0].update(id='lace'),
+    lambda c: c['lessons'][-1]['blocks'][0].update(checklist=[]),
+    lambda c: c['lessons'][-1]['blocks'].append(c['lessons'][-1]['blocks'][0]),
+])
+def test_invalid_reading_exercises_do_not_leak_internal_details(subject_app, mutation):
+    state = subject_app
+    source = ROOT / 'subject_content/chinese/moyu'
+    folder = state.content_dir / 'chinese/moyu'
+    (folder / 'courses').mkdir(parents=True)
+    (folder / 'catalog.json').write_bytes((source / 'catalog.json').read_bytes())
+    filename = 'courses/moyu-chinese-course-1.json'
+    course = json.loads((source / filename).read_text())
+    mutation(course)
+    (folder / filename).write_text(json.dumps(course))
+    response = state.client.get(CHINESE, headers=login(state))
+    assert response.status_code == 503 and set(response.get_json()) == {'error'}
+    assert str(folder) not in response.get_data(as_text=True)

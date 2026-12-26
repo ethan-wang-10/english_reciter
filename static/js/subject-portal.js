@@ -3,7 +3,7 @@
 
     const TOKEN_KEY = 'earthturtle_subject_token';
     const USERNAME_KEY = 'earthturtle_subject_username';
-    const sections = ['papers', 'knowledge', 'records', 'account'];
+    const sections = ['papers', 'knowledge', 'moyu', 'records', 'account'];
     const gradeLabels = ['一年级', '二年级', '三年级', '四年级', '五年级', '预备班（六年级）', '初一（七年级）', '初二（八年级）', '初三（九年级）', '高一', '高二', '高三'];
     const el = (id) => document.getElementById(id);
     let config;
@@ -15,8 +15,8 @@
         return;
     }
     if (!config || !['chinese', 'math'].includes(config.id)) return;
-    if (config.id === 'chinese') sections.splice(2, 0, 'writing', 'dictation');
-    if (config.id === 'math') sections.splice(2, 0, 'moyu', 'science');
+    if (config.id === 'chinese') sections.splice(3, 0, 'writing', 'dictation');
+    if (config.id === 'math') sections.splice(3, 0, 'science');
 
     function readStorage(key) {
         try { return localStorage.getItem(key) || ''; } catch (_) { return ''; }
@@ -38,7 +38,9 @@
     let authenticationRequest = 0;
     let authBusy = false;
     let logoutBusy = false;
-    const entrySection = config.id === 'math' && new URL(location.href).hash === '#science' ? 'science' : 'papers';
+    const entryHash = new URL(location.href).hash;
+    const entrySection = entryHash === '#moyu' ? 'moyu'
+        : config.id === 'math' && entryHash === '#science' ? 'science' : 'papers';
     let activeSection = entrySection;
     let science;
     let scienceLoading = false;
@@ -700,7 +702,7 @@
         document.body.dataset.subject = config.id;
         el('writing-tab').hidden = config.id !== 'chinese';
         el('dictation-tab').hidden = config.id !== 'chinese';
-        el('moyu-tab').hidden = config.id !== 'math';
+        el('moyu-tab').hidden = false;
         if (config.id === 'math') {
             el('science-tab').hidden = false;
             el('science-retry').addEventListener('click', openScience);

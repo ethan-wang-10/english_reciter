@@ -2,9 +2,11 @@
     'use strict';
 
     const portal = window.subjectPortal;
-    if (!portal || portal.getSession().subject !== 'math') return;
+    const subject = portal?.getSession().subject;
+    if (!['chinese', 'math'].includes(subject)) return;
+    const chinese = subject === 'chinese';
     const el = (id) => document.getElementById(id);
-    const endpoint = '/subjects/math/moyu/courses';
+    const endpoint = `/subjects/${subject}/moyu/courses`;
     const identifier = /^[a-z0-9][a-z0-9_-]{0,95}$/u;
     let generation = 0;
     let visible = false;
@@ -68,8 +70,10 @@
         el('moyu-empty').hidden = !!courses.length;
         for (const item of courses) {
             const card = node('article', '', 'moyu-course-card');
+            const cover = el(`${item.id}-cover`);
+            if (cover?.content) card.appendChild(cover.content.cloneNode(true));
             const copy = node('div');
-            copy.appendChild(node('span', `课程${item.number}`, 'eyebrow'));
+            copy.appendChild(node('span', chinese ? `第 ${item.number} 课` : `课程${item.number}`, 'eyebrow'));
             copy.appendChild(node('h3', item.title));
             copy.appendChild(node('p', item.description, 'moyu-course-description'));
             copy.appendChild(node('p', `${item.lesson_count} 个小节 · ${item.source_slide_count} 页课件${item.duration_minutes ? ` · 建议 ${item.duration_minutes} 分钟` : ''}`, 'moyu-note'));
@@ -81,7 +85,7 @@
     }
 
     async function open() {
-        if (!portal.getSession().token || portal.getSession().subject !== 'math') return;
+        if (!portal.getSession().token || portal.getSession().subject !== subject) return;
         if (visible) return;
         visible = true;
         generation += 1;
@@ -118,13 +122,14 @@
             retryCourse = '';
             el('moyu-home').hidden = true;
             el('moyu-reader').hidden = false;
-            el('moyu-course-number').textContent = `moyu教学 · 课程${value.number}`;
+            el('moyu-course-number').textContent = chinese ? `Moyu 小课堂 · 第 ${value.number} 课` : `moyu教学 · 课程${value.number}`;
             el('moyu-course-title').textContent = value.title;
             const source = value.source || {};
             el('moyu-course-source').textContent = [source.title, source.author, source.date].filter(Boolean).join(' · ');
             renderLesson();
             message();
             el('moyu-course-title').focus({ preventScroll: true });
+            if (chinese) el('moyu-reader').scrollIntoView?.({ block: 'start' });
         } catch (error) {
             if (current(ctx)) message(error.message || '课程打开失败，请稍后重试。', true);
         }
@@ -213,9 +218,138 @@
         return box;
     }
 
+    function passage(block) {
+        const section = node('section', '', 'moyu-passage');
+        if (block.title) section.appendChild(node('h4', block.title));
+        const parts = node('div');
+        section.appendChild(parts);
+        function addPart(part) {
+            const row = details('');
+            row.className = 'moyu-part';
+            row.querySelector('summary').append(node('strong', part.label), node('span', part.text));
+            row.appendChild(node('p', part.note, 'moyu-annotation'));
+            parts.appendChild(row);
+            return row;
+        }
+        if (block.progressive) {
+            parts.setAttribute('aria-live', 'polite');
+            addPart(block.parts[0]);
+            const next = button('看下一个镜头', () => {
+                const added = addPart(block.parts[parts.children.length]);
+                added.querySelector('summary').focus({ preventScroll: true });
+                update();
+            }, true);
+            const update = () => {
+                next.hidden = parts.children.length === block.parts.length;
+                next.textContent = `看下一个镜头（${parts.children.length}/${block.parts.length}）`;
+            };
+            section.appendChild(next);
+            update();
+        } else {
+            block.parts.forEach(addPart);
+        }
+        return section;
+    }
+
+    function composition(block) {
+        const user = portal.getSession().username;
+        const key = `moyu-draft:${subject}:${encodeURIComponent(user)}:${course.id}:${course.lessons[lessonIndex].id}`;
+        if (!answers.has(key)) {
+            let initial = {};
+            try { initial = JSON.parse(localStorage.getItem(key)) || {}; } catch (_) { /* Use the session copy. */ }
+            const drafts = block.topics.map(({ id }) => {
+                const item = initial.drafts?.[id];
+                return {
+                    text: typeof item?.text === 'string' ? item.text : '',
+                    checks: block.checklist.map((_, i) => item?.checks?.[i] === true),
+                };
+            });
+            answers.set(key, { selected: initial.selected, drafts, failed: false });
+        }
+        const state = answers.get(key);
+        const section = node('section', '', 'moyu-composition');
+        const topics = node('div', '', 'moyu-topics');
+        topics.setAttribute('role', 'group');
+        topics.setAttribute('aria-label', '练笔选题');
+        const editor = node('div', '', 'moyu-editor');
+        const status = node('p', '', 'moyu-note');
+        status.setAttribute('role', 'status');
+        const target = `${block.minimum_han}～${block.maximum_han} 字`;
+        section.append(node('h4', `选一个题目，写 ${target}`), topics, editor);
+
+        function showStatus() {
+            const any = state.drafts.some((item) => item.text || item.checks.some(Boolean));
+            status.textContent = state.failed ? '本机保存失败，请先复制正文。' : any ? '草稿已保存在本机' : '草稿仅保存在本机';
+            status.classList.toggle('moyu-warning', state.failed);
+        }
+        function save() {
+            const drafts = Object.fromEntries(block.topics.map(({ id }, i) => [id, state.drafts[i]]));
+            try {
+                localStorage.setItem(key, JSON.stringify({ selected: state.selected, drafts }));
+                state.failed = false;
+            } catch (_) { state.failed = true; }
+            showStatus();
+        }
+        function select(index) {
+            const topic = block.topics[index];
+            state.selected = topic.id;
+            Array.from(topics.children).forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+            const draft = state.drafts[index];
+            const text = node('textarea');
+            text.rows = 8;
+            text.value = draft.text;
+            text.placeholder = '从遇到麻烦的那一秒写起……';
+            text.setAttribute('aria-label', topic.title + '正文');
+            const count = node('strong', '', 'moyu-count');
+            const stats = node('div', '', 'moyu-stats');
+            stats.append(count, status);
+            const reminder = node('p', '', 'moyu-reminder');
+            function update() {
+                const total = draft.text.match(/\p{Script=Han}/gu)?.length || 0;
+                const delta = total < block.minimum_han ? `还差 ${block.minimum_han - total} 字`
+                    : total > block.maximum_han ? `超出 ${total - block.maximum_han} 字` : '字数合适';
+                count.textContent = `${total} 字 · ${delta}（只计汉字）`;
+                count.classList.toggle('moyu-warning', total > block.maximum_han);
+                const found = block.avoid.filter((word) => draft.text.includes(word));
+                reminder.classList.toggle('moyu-warning', !!found.length);
+                reminder.textContent = found.length ? `试着把“${found.join('”“')}”换成具体的动作或感觉。`
+                    : `用动作和感觉代替这些词：${block.avoid.join('、')}。`;
+            }
+            text.addEventListener('input', () => {
+                draft.text = text.value;
+                update();
+                save();
+            });
+            const review = node('fieldset', '', 'moyu-review');
+            review.appendChild(node('legend', '写完读一读，给自己打勾'));
+            block.checklist.forEach((rule, i) => {
+                const label = node('label');
+                const check = node('input');
+                check.type = 'checkbox';
+                check.checked = draft.checks[i];
+                check.addEventListener('change', () => { draft.checks[i] = check.checked; save(); });
+                label.append(check, node('span', rule));
+                review.appendChild(label);
+            });
+            editor.replaceChildren(node('p', topic.prompt, 'moyu-prompt'), text, stats, reminder, review);
+            update();
+            showStatus();
+        }
+        block.topics.forEach((topic, index) => {
+            const option = button(topic.title, () => { select(index); save(); }, true);
+            option.setAttribute('aria-pressed', 'false');
+            topics.appendChild(option);
+        });
+        const selected = block.topics.findIndex((topic) => topic.id === state.selected);
+        if (selected !== -1) select(selected);
+        return section;
+    }
+
     function renderBlock(block) {
         let content;
         if (block.type === 'diagram') content = diagram(block);
+        else if (block.type === 'passage') content = passage(block);
+        else if (block.type === 'composition') content = composition(block);
         else if (block.type === 'table') {
             content = node('div', '', 'moyu-table-wrap');
             const table = node('table', '', 'moyu-table');
@@ -232,7 +366,7 @@
         }
         else {
             content = node('div', '', block.type === 'callout' ? 'moyu-callout' : 'moyu-text-block');
-            if (block.title) content.appendChild(node('h4', block.title));
+            if (block.title && !block.reveal) content.appendChild(node('h4', block.title));
             if (block.text) content.appendChild(node('p', block.text, block.type === 'equation' ? 'moyu-equation' : ''));
             if (block.items?.length) content.appendChild(list(block.items));
         }
@@ -258,9 +392,13 @@
 
     function questionCard(question, position) {
         const section = node('section', '', 'moyu-question');
-        section.appendChild(node('span', `想一想 ${position + 1}`, 'eyebrow'));
+        if (!question.choices) section.appendChild(node('span', `想一想 ${position + 1}`, 'eyebrow'));
         section.appendChild(node('h4', question.prompt));
-        if (question.hints?.length) { const hints = details('给我一点提示'); hints.appendChild(list(question.hints, 'ol')); section.appendChild(hints); }
+        const hints = details('给我一点提示');
+        if (question.hints?.length) {
+            hints.appendChild(list(question.hints, 'ol'));
+            if (!question.choices) section.appendChild(hints);
+        }
         const key = `${course.id}:${course.lessons[lessonIndex].id}:${question.id}`;
         if (!answers.has(key)) answers.set(key, {});
         const saved = answers.get(key), inputs = [];
@@ -277,6 +415,29 @@
             label.appendChild(row); form.appendChild(label); inputs.push({ input, field });
         }
         const feedback = node('p', '', 'moyu-answer-feedback'); feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite');
+        if (question.choices) {
+            const choices = node('div', '', 'moyu-choices');
+            choices.setAttribute('role', 'group');
+            choices.setAttribute('aria-label', question.prompt);
+            const select = (index) => {
+                saved.choice = index;
+                Array.from(choices.children).forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
+                feedback.textContent = question.choices[index].feedback;
+            };
+            question.choices.forEach((choice, index) => {
+                const item = button('', () => {
+                    select(index);
+                    feedback.scrollIntoView?.({ block: 'nearest' });
+                });
+                item.className = 'moyu-choice';
+                item.setAttribute('aria-pressed', 'false');
+                item.append(node('strong', String.fromCharCode(65 + index)), node('span', choice.text));
+                choices.appendChild(item);
+            });
+            if (question.choices[saved.choice]) select(saved.choice);
+            section.append(choices, feedback);
+            if (question.hints?.length) section.appendChild(hints);
+        }
         if (inputs.length) {
             const check = button('核对答案', () => {}); check.type = 'submit';
             form.appendChild(check);
@@ -303,6 +464,7 @@
 
     function renderLesson(focus = false) {
         if (!course) return;
+        el('moyu-outline-toggle').setAttribute('aria-expanded', 'false');
         const lesson = course.lessons[lessonIndex];
         const outline = el('moyu-lesson-list'); outline.replaceChildren();
         course.lessons.forEach((item, index) => {
@@ -323,7 +485,10 @@
         if (lesson.takeaways?.length) { const takeaway = node('aside', '', 'moyu-takeaway'); takeaway.appendChild(node('h4', '这一节记住什么')); takeaway.appendChild(list(lesson.takeaways)); content.appendChild(takeaway); }
         el('moyu-prev').disabled = lessonIndex === 0;
         el('moyu-next').textContent = lessonIndex === course.lessons.length - 1 ? '完成本课，返回目录' : '下一节';
-        if (focus) { el('moyu-lesson-title').focus({ preventScroll: true }); el('moyu-reader').scrollIntoView?.({ behavior: 'smooth', block: 'start' }); }
+        if (focus) {
+            el('moyu-lesson-title').focus({ preventScroll: true });
+            el('moyu-reader').scrollIntoView?.({ behavior: chinese ? 'instant' : 'smooth', block: 'start' });
+        }
     }
 
     function leaveView() { visible = false; generation += 1; }
@@ -333,9 +498,22 @@
         el('moyu-course-list').replaceChildren(); el('moyu-course-count').textContent = '';
         el('moyu-course-title').textContent = ''; el('moyu-course-source').textContent = '';
     }
+    el('moyu-outline-toggle').addEventListener('click', () => {
+        const toggle = el('moyu-outline-toggle');
+        toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
     el('moyu-back').addEventListener('click', () => { generation += 1; home(true); message(); });
     el('moyu-prev').addEventListener('click', () => { if (course && lessonIndex > 0) { lessonIndex -= 1; renderLesson(true); } });
-    el('moyu-next').addEventListener('click', () => { if (!course) return; if (lessonIndex < course.lessons.length - 1) { lessonIndex += 1; renderLesson(true); } else { home(true); message('本课已读完。可以再选一个小节复习，也可以回到考卷练一练。'); } });
+    el('moyu-next').addEventListener('click', () => {
+        if (!course) return;
+        if (lessonIndex < course.lessons.length - 1) {
+            lessonIndex += 1;
+            renderLesson(true);
+        } else {
+            home(true);
+            message(chinese ? '本课已读完。' : '本课已读完。可以再选一个小节复习，也可以回到考卷练一练。');
+        }
+    });
     el('moyu-retry').addEventListener('click', () => { if (retryCourse) return openCourse(retryCourse); visible = false; return open(); });
     window.subjectMoyu = { open, reset, leaveView, openCourse };
 })();

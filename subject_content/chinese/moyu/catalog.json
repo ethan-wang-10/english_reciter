@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "subject": "chinese",
+  "courses": [
+    {
+      "id": "moyu-chinese-course-1",
+      "number": 1,
+      "title": "把一分钟的小麻烦写出画面",
+      "description": "薯片飞了一地，风筝栽进草丛，水龙头还跟我吵起了架。挑一个小小的瞬间，写下动作、声音和自己的发现。",
+      "duration_minutes": 35,
+      "tags": [
+        "记叙文",
+        "慢镜头",
+        "自然结尾",
+        "150～200 字小练笔"
+      ]
+    }
+  ]
+}
