@@ -51,9 +51,9 @@
       "url": "/static/assets/css/subject-portal.b16090c0262b52a8.css"
     },
     "/static/css/subject-practice.css": {
-      "bytes": 7508,
-      "sha256": "f0ee91842dda59269c00c6190f86d8c7dd8be09c706c3ad1a21580c66ed2bc6f",
-      "url": "/static/assets/css/subject-practice.f0ee91842dda5926.css"
+      "bytes": 9317,
+      "sha256": "52cee82973b7a2c82b9f5ed1afd83c555c6b8c801345869b2ba1e26a02382e48",
+      "url": "/static/assets/css/subject-practice.52cee82973b7a2c8.css"
     },
     "/static/css/subject-switch.css": {
       "bytes": 443,
@@ -146,14 +146,14 @@
       "url": "/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js"
     },
     "/static/js/subject-portal.js": {
-      "bytes": 44769,
-      "sha256": "58f47c3410396282df689a36020532e0d43f60a50500a2cad31778a05bca17d2",
-      "url": "/static/assets/js/subject-portal.58f47c3410396282.js"
+      "bytes": 45122,
+      "sha256": "cb3a138c6ff90235a4f9c8fde9705192940ae7c704b797537024889c085c66e8",
+      "url": "/static/assets/js/subject-portal.cb3a138c6ff90235.js"
     },
     "/static/js/subject-practice.js": {
-      "bytes": 22024,
-      "sha256": "abdc0fa32d4b5ac26635d0c7a5db4514a776a2c7332468eb2fd67a5e89dd5307",
-      "url": "/static/assets/js/subject-practice.abdc0fa32d4b5ac2.js"
+      "bytes": 27831,
+      "sha256": "19b480ab3e2b84fc3cfdcd5f7b2929c3c8caef7d1db03caa89ba432f867f3a78",
+      "url": "/static/assets/js/subject-practice.19b480ab3e2b84fc.js"
     },
     "/static/js/subject-sso.js": {
       "bytes": 6872,

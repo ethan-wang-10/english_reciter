@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Create printable mathematics papers and matching knowledge booklets."""
+import argparse
 from pathlib import Path
 import json
 
@@ -126,7 +127,7 @@ def exam_story(data, st):
     return result
 
 
-def build():
+def build(units_only=False):
     register_fonts();st=styles()
     st['math-fill']=ParagraphStyle('math-fill',parent=st['question'],fontSize=10,leading=15,spaceAfter=3)
     st['math-answer']=ParagraphStyle('math-answer',parent=st['body'],fontSize=9.7,leading=14,spaceAfter=2)
@@ -134,8 +135,14 @@ def build():
     from pypdf import PdfReader
     output=ROOT/'output/pdf';output.mkdir(parents=True,exist_ok=True)
     for paper in catalog['papers']:
+        if units_only and paper['exam_kind'] != 'practice':
+            continue
         data=json.loads((ROOT/'subject_content/math/papers'/f"{paper['id']}.json").read_text())
         knowledge=next(x for x in catalog['knowledge'] if x['id']==paper['knowledge_id'])
+        if data.get('knowledge_sections'):
+            from build_math_grade4_units_pdf import build_units
+            build_units(data, paper, knowledge, output, STATIC)
+            continue
         for item,story in [(paper,exam_story(data,st)),(knowledge,knowledge_story(data,knowledge,st))]:
             destination=ROOT/item['pdf_url'].lstrip('/')
             document(destination,story,item['title'],item['scope'])
@@ -144,4 +151,7 @@ def build():
             print(destination.name,len(PdfReader(destination).pages),'pages')
 
 
-if __name__=='__main__':build()
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--units-only', action='store_true', help='Only rebuild the units 4-7 practice materials')
+    build(parser.parse_args().units_only)

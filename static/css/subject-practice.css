@@ -59,6 +59,27 @@
 .practice-hints ol { font-size: 14px; line-height: 1.9; margin: 13px 0 0; padding-left: 22px; }
 .practice-hints li + li { margin-top: 9px; }
 .practice-question-grid button.challenge { border-color: #e5bf59; }
+.practice-knowledge { margin-top: 20px; padding: 13px 18px; background: var(--accent-pale); border-left: 4px solid var(--accent-dark); font-size: 14px; line-height: 1.85; }
+.practice-knowledge summary, .practice-unit summary { cursor: pointer; color: #12628a; font-weight: 800; }
+.practice-knowledge[open] summary { margin-bottom: 7px; }
+.practice-knowledge ul, .practice-unit ol { padding-left: 21px; margin: 8px 0 0; }
+.practice-knowledge li + li { margin-top: 7px; }
+.practice-unit { border-top: 1px solid var(--line); }
+.practice-unit:last-child { border-bottom: 1px solid var(--line); }
+.practice-unit summary { padding: 16px 0; font-size: 15px; }
+.practice-unit summary span { float: right; color: var(--ink); }
+.practice-unit ol { font-size: 15px; line-height: 1.85; margin: 0 0 10px 11px; overflow-wrap: anywhere; }
+.practice-unit li::marker { font-weight: 800; color: var(--accent-dark); }
+.practice-unit li + li { margin-top: 10px; }
+.practice-point-questions { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.practice-point-questions button { min-height: 38px; color: #156488; }
+.practice-point-questions .needs-review { color: #a13f1d; }
+.practice-review, .practice-review-heading, #practice-title, .practice-prompt { scroll-margin-top: 108px; }
+.practice-activity { margin: 16px 0 22px; padding: 13px 18px; background: #fff7df; border-left: 4px solid #db9225; font-size: 14px; line-height: 1.85; }
+.practice-activity strong { color: #815307; }
+.practice-activity p { margin: 5px 0 0; }
+.practice-review .practice-diagram { margin: 14px auto; }
+.practice-review .text-button { margin-top: 6px; }
 @media (max-width: 640px) {
     .practice-heading { gap: 12px; }
     .practice-heading h2 { font-size: 20px; }
@@ -79,5 +100,8 @@
     .practice-result-score { font-size: 40px; }
     .practice-review { padding: 16px; }
     .practice-review p { font-size: 13px; }
+    .practice-unit summary span { float: none; display: block; margin: 4px 0 0 16px; font-size: 13px; }
+    .practice-knowledge { padding: 10px 12px; }
+    .practice-unit ol { margin-left: 3px; }
     .practice-hints { padding: 14px; }
 }

@@ -16,6 +16,7 @@ from test_subject_portal import subject_app, login, write_records, sample_record
 ROOT = Path(__file__).resolve().parent
 CATALOG = json.loads((ROOT/'subject_content/math/catalog.json').read_text())
 PAPER_IDS = [paper['id'] for paper in CATALOG['papers']]
+UNIT_INDEX = PAPER_IDS.index('math-shanghai-grade4-term1-units4-7-2026')
 
 
 def private_paper(index=0):
@@ -50,8 +51,8 @@ def test_equal_fractions_and_numeric_units_remain_exact(value):
     assert normalized_answer(value,{'format':'fraction','unit':'米'})==Fraction(1,2)
 
 
-@pytest.mark.parametrize('index',[0,1])
-def test_two_curriculum_papers_have_private_keys_and_split_base_and_challenge_scores(index):
+@pytest.mark.parametrize('index',range(len(PAPER_IDS)))
+def test_curriculum_papers_have_private_keys_and_split_base_and_challenge_scores(index):
     paper=private_paper(index)
     assert len(paper['questions'])==32
     assert sum(q['points'] for q in paper['questions'][:30])==90
@@ -68,6 +69,90 @@ def test_two_curriculum_papers_have_private_keys_and_split_base_and_challenge_sc
     for q in paper['questions'][30:]:answers.pop(q['id'])
     base=grade_paper(paper,answers)
     assert (base['score'],base['base_max_score'],base['challenge_max_score'])==(90,90,10)
+
+
+def test_unit_practice_covers_every_row_in_the_teaching_reference_and_in_the_new_guide():
+    paper = private_paper(UNIT_INDEX)
+    meta = CATALOG['papers'][UNIT_INDEX]
+    assert meta['exam_kind'] == 'practice'
+    guide = next(item for item in CATALOG['knowledge'] if item['id'] == meta['knowledge_id'])
+    # Textbook pages from the teaching reference's content tables (viewer pp. 10-11).
+    pages = {
+        4: ['40-42', '42-43', '44-45', '47', '48-49'],
+        5: ['52-54', '55-56', '57'],
+        6: ['58-59', '60-61', '62', '63', '64-65', '65-66', '69-70', '71-72', '73', '74-75'],
+        7: ['78-80', '81-83', '84', '85', '86-87', '88-89', '90', '91-92', '95-96', '97-100'],
+    }
+    sections = paper['knowledge_sections']
+    assert [s['unit'] for s in sections] == list(pages)
+    assert guide['sections'] == [dict(title=s['title'], items=s['items']) for s in sections]
+    for section in sections:
+        unit = section['unit']
+        assert len(section['items']) == len(pages[unit])
+        for page, item in zip(pages[unit], section['items']):
+            assert f'（教材第{page}页）' in item
+        questions = [q for q in paper['questions'] if q['unit'] == unit]
+        assert len(questions) == 8 and sum(q['points'] for q in questions) == 25
+        assert {n for q in questions for n in q['knowledge_items']} == set(range(1, len(section['items']) + 1))
+    expected = {7: '射线', 19: '圆规', 20: '量角器', 27: '内角', 28: '无刻度直尺', 29: '墙报'}
+    tasks = {i: q for i, q in enumerate(paper['questions'], 1) if q.get('activity')}
+    assert tasks.keys() == expected.keys()
+    for i, keyword in expected.items():
+        assert keyword in tasks[i]['activity'] and 'self_check' not in public_question(tasks[i])
+    assert 'knowledge_sections' not in grade_paper(private_paper(), {})
+
+
+def test_unit_practice_grades_independent_solutions_including_equivalent_fractions_and_limits():
+    paper = private_paper(UNIT_INDEX)
+    answers = {f'q{i:02}': option for i, option in enumerate('bcadbcda', 1)}
+    answers.update({
+        'q09': {'first': '10', 'second': '12'}, 'q10': {'place': '十万位', 'unit': '十万'},
+        'q11': {'first': '4,070,036', 'second': '4000000'}, 'q12': {'drink': 'mL', 'road': '公里'},
+        'q13': {'first': '6', 'second': '5'}, 'q14': {'first': '8', 'second': '5'},
+        'q15': {'one': '1/8', 'shaded': '3/8'}, 'q16': {'same_bottom': '7/9', 'same_top': '3/5'},
+        'q17': {'blue': '9', 'rest': '15/24'}, 'q18': {'size': '89°', 'type': '锐角'},
+        'q19': {'first': '3', 'second': '3'}, 'q20': {'answer': '60°'},
+        'q21': {'wan': '4300万', 'yi': '52亿'}, 'q22': {'wan': '4000', 'yi': '7'},
+        'q23': {'old': '460', 'now': '660', 'diff': '200'}, 'q24': {'kg': '150000', 'tons': '150'},
+        'q25': {'answer': '6/11'}, 'q26': {'remain': '3/5', 'add': '2/5'},
+        'q27': {'angle': '106', 'type': '钝角'}, 'q28': {'perimeter': '16', 'extra': '2', 'possible': '不能'},
+        'q29': {'cups': '6', 'left': '200'}, 'q30': {'used': '１／２米', 'left': '50厘米'},
+        'q31': {'least': str(1000000 - 5000), 'most': str(1000000 + 4999)},
+        'q32': {'overlap': str(112 + 123 - 180), 'left': str(180 - 123)},
+    })
+    result = grade_paper(paper, answers)
+    assert [q['id'] for q in result['questions'] if not q['correct']] == []
+    assert result['score'] == 100
+    assert sum(bool(q.get('self_check')) for q in result['questions']) == 6
+    answers['q31']['most'] = '1005000'
+    answers['q20']['answer'] = '120'
+    result = grade_paper(paper, answers)
+    assert (result['score'], result['partial_count'], result['challenge_score']) == (95, 1, 7)
+    empty = grade_paper(paper, {})
+    assert empty['score'] == 0 and empty['knowledge_sections'] == paper['knowledge_sections']
+
+
+@pytest.mark.parametrize('mutation', [
+    lambda p: p.pop('knowledge_sections'),
+    lambda p: p['knowledge_sections'][1].update(unit=4),
+    lambda p: p['knowledge_sections'][0]['items'].append('没有对应试题的新知识点'),
+    lambda p: p['questions'][0].update(knowledge_items=[1, 1]),
+    lambda p: p['questions'][0].update(knowledge_items=[0]),
+    lambda p: p['questions'][0].update(knowledge_items=[9]),
+    lambda p: p['questions'][0].update(knowledge_items=[]),
+    lambda p: p['questions'][0].update(unit=8),
+    lambda p: p['questions'][6].pop('self_check'),
+    lambda p: p['questions'][6].pop('activity'),
+])
+def test_invalid_or_uncovered_unit_points_are_rejected(tmp_path, mutation):
+    paper = private_paper(UNIT_INDEX)
+    mutation(paper)
+    folder = tmp_path / 'math/papers'
+    folder.mkdir(parents=True)
+    (folder / (paper['id'] + '.json')).write_text(json.dumps(paper))
+    with pytest.raises(PracticeError) as error:
+        load_private_paper(tmp_path, 'math', CATALOG['papers'][UNIT_INDEX])
+    assert error.value.status == 503
 
 
 def test_challenge_answers_and_strict_transfer_boundaries_are_independently_correct():
@@ -132,13 +217,37 @@ def issue(state,paper_id=None,user='alice'):
     return headers,response.get_json()['attempt']
 
 
+def test_unit_knowledge_tracks_the_attempt_and_the_submitted_student_and_parent_record(math_state):
+    paper = private_paper(UNIT_INDEX)
+    path = math_state.content_dir / 'math/papers' / (paper['id'] + '.json')
+    paper['knowledge_sections'][0]['internal_note'] = 'only for the teacher'
+    path.write_text(json.dumps(paper))
+    headers, attempt = issue(math_state, paper['id'])
+    assert 'internal_note' not in attempt['knowledge_sections'][0]
+    for q, original in zip(attempt['questions'], paper['questions']):
+        assert q['unit'] == original['unit'] and q['knowledge_items'] == original['knowledge_items']
+        assert not {'answer', 'correct_answer', 'explanation', 'self_check'} & q.keys()
+    paper['knowledge_sections'][0]['items'][0] = 'edited after the student started'
+    path.write_text(json.dumps(paper))
+    endpoint = '/api/subjects/math/attempts/' + attempt['id']
+    resumed = math_state.client.get(endpoint, headers=headers).get_json()['attempt']
+    assert resumed['knowledge_sections'] == attempt['knowledge_sections']
+    response = math_state.client.post(endpoint + '/submit', headers=headers, json={'answers': {'q01': 'b'}})
+    result = response.get_json()['result']
+    assert result['score'] == 2 and result['knowledge_sections'] == attempt['knowledge_sections']
+    assert all(q['explanation'] and q['knowledge_items'] for q in result['questions'])
+    for auth in [headers, login(math_state, 'alice_parent')]:
+        record = math_state.client.get('/api/subjects/math/records/' + attempt['id'], headers=auth)
+        assert record.get_json()['result'] == result
+
+
 def test_bootstrap_and_empty_active_lookup_do_not_create_learning_directories(math_state):
     state=math_state;headers=login(state)
     for url in ['/api/subjects/math/bootstrap','/api/subjects/math/records','/api/subjects/math/attempts/current']:
         response=state.client.get(url,headers=headers);assert response.status_code==200
     assert not (state.data_dir/'alice').exists()
     data=state.client.get('/api/subjects/math/bootstrap',headers=headers).get_json()
-    assert data['summary']=={'paper_count':2,'knowledge_count':2,'record_count':0}
+    assert data['summary']=={'paper_count':3,'knowledge_count':3,'record_count':0}
     assert all(item['interactive'] for item in data['papers'])
     assert state.client.get('/api/subjects/chinese/bootstrap',headers=headers).get_json()['papers']==[]
 
@@ -265,7 +374,7 @@ def test_published_pdfs_and_original_diagrams_are_complete():
         content=(ROOT/item['pdf_url'].lstrip('/')).read_bytes()
         assert content.startswith(b'%PDF-') and b'%%EOF' in content[-100:]
         assert len(content)>20000
-    for paper in [private_paper(0),private_paper(1)]:
+    for paper in map(private_paper, range(len(PAPER_IDS))):
         for q in paper['questions']:
             if q.get('diagram_url'):
                 asset=ROOT/q['diagram_url'].lstrip('/')
@@ -278,4 +387,8 @@ def test_pdf_text_has_math_scope_and_challenge_explanations():
         text='\n'.join(page.extract_text() or '' for page in pypdf.PdfReader(ROOT/item['pdf_url'].lstrip('/')).pages)
         assert '数学' in text and '2026' in text and '英语' not in text
         assert '思维拓展' in text and '参考答案与解析' in text
-        assert '余数' in text and '少于' in text
+        if item['id'] == PAPER_IDS[UNIT_INDEX]:
+            assert '教参核对表' in text and '操作自检' in text and '主题墙报展' in text
+            assert '1004999' in text and '三角形三边关系与距离' in text
+        else:
+            assert '余数' in text and '少于' in text

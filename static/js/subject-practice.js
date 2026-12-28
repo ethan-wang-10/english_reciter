@@ -86,8 +86,89 @@
         return question.type === 'choice' ? !!value : question.fields.every((field) => String(value?.[field.id] || '').trim());
     }
 
+    function knowledgeNode(tag, text, css = '') {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = css;
+        return node;
+    }
+
+    function questionKnowledge(parent, paper, question) {
+        parent.replaceChildren();
+        const section = paper.knowledge_sections?.find(item => item.unit === question.unit);
+        if (!section || !question.knowledge_items?.length) return;
+        parent.appendChild(knowledgeNode('strong', section.title));
+        const list = document.createElement('ul');
+        for (const number of question.knowledge_items) {
+            list.appendChild(knowledgeNode('li', section.items[number - 1]));
+        }
+        parent.appendChild(list);
+    }
+
+    function resultKnowledge(cards) {
+        const panel = el('practice-result-knowledge');
+        panel.replaceChildren();
+        panel.hidden = !result.knowledge_sections?.length;
+        if (panel.hidden) return;
+        const total = result.knowledge_sections.reduce((sum, s) => sum + s.items.length, 0);
+        const heading = knowledgeNode('h3', `知识点回顾 · 共 ${total} 条`, 'practice-review-heading');
+        heading.tabIndex = -1;
+        panel.appendChild(heading);
+        const missed = result.questions.filter(q => !q.correct);
+        const focusUnit = result.knowledge_sections.find(s => missed.some(q => q.unit === s.unit)) || result.knowledge_sections[0];
+        let origin = heading;
+        for (const section of result.knowledge_sections) {
+            const rows = result.questions.map((q, i) => ({ q, i })).filter(({ q }) => q.unit === section.unit);
+            const sum = key => rows.reduce((n, { q }) => n + q[key], 0);
+            const group = knowledgeNode('details', '', 'practice-unit');
+            group.open = section === focusUnit;
+            const summary = knowledgeNode('summary', section.title);
+            summary.appendChild(knowledgeNode('span', `${sum('earned_points')} / ${sum('points')} 分`));
+            group.appendChild(summary);
+            const list = document.createElement('ol');
+            section.items.forEach((text, index) => {
+                const item = knowledgeNode('li', text);
+                const links = knowledgeNode('div', '', 'practice-point-questions');
+                for (const { q, i } of rows) {
+                    if (!q.knowledge_items.includes(index + 1)) continue;
+                    const label = `第${i + 1}题` + (q.activity ? ' · 含操作' : '') + (q.correct ? '' : ' · 需复习');
+                    const jump = knowledgeNode('button', label, q.correct ? 'text-button' : 'text-button needs-review');
+                    jump.type = 'button';
+                    jump.addEventListener('click', () => {
+                        origin = jump;
+                        const card = cards.children[i];
+                        card.open = true;
+                        card.querySelector('summary').focus({ preventScroll: true });
+                        card.scrollIntoView?.({ block: 'start' });
+                    });
+                    links.appendChild(jump);
+                }
+                item.appendChild(links);
+                list.appendChild(item);
+            });
+            group.appendChild(list);
+            panel.appendChild(group);
+        }
+        for (const card of cards.children) {
+            const back = knowledgeNode('button', '返回知识点回顾', 'text-button');
+            back.type = 'button';
+            back.addEventListener('click', () => {
+                const target = origin.getClientRects?.().length ? origin : heading;
+                target.focus({ preventScroll: true });
+                target.scrollIntoView?.({ block: 'center' });
+            });
+            card.appendChild(back);
+        }
+    }
+
     function progress() {
         if (!attempt) return;
+        const question = attempt.questions[index];
+        const knowledge = el('practice-question-knowledge');
+        const show = question.knowledge_items?.length && completed(question);
+        if (show && knowledge.hidden) knowledge.open = true;
+        knowledge.hidden = !show;
+        if (!show) knowledge.open = false;
         const done = attempt.questions.filter(completed).length;
         el('practice-progress').max = attempt.questions.length;
         el('practice-progress').value = done;
@@ -145,12 +226,16 @@
     function renderQuestion() {
         showView();
         const question = attempt.questions[index];
+        el('practice-question-knowledge').hidden = true;
+        questionKnowledge(el('practice-question-points-list'), attempt, question);
         el('practice-title').textContent = attempt.paper_title;
         el('practice-kind').textContent = '在线练习';
         el('practice-scope').textContent = `范围：${attempt.scope} · 建议 ${attempt.time_minutes} 分钟`;
         el('practice-question-position').textContent = `第 ${index + 1} / ${attempt.questions.length} 题 · ${question.difficulty === 'challenge' ? '思维拓展' : names[question.type]}`;
         el('practice-question-points').textContent = `${question.points} 分`;
         el('practice-question-prompt').textContent = question.prompt;
+        el('practice-activity').hidden = !question.activity;
+        el('practice-activity-task').textContent = question.activity || '';
         el('practice-hints').hidden = !question.hints?.length;
         el('practice-hints').open = false;
         el('practice-hint-items').replaceChildren();
@@ -378,6 +463,12 @@
                 card.appendChild(node);
             };
             line(question.prompt, 'practice-review-prompt');
+            if (question.diagram_url) {
+                const diagram = knowledgeNode('img', '', 'practice-diagram');
+                diagram.src = question.diagram_url;
+                diagram.alt = question.diagram_alt;
+                card.appendChild(diagram);
+            }
             if (question.type === 'choice') {
                 line(`你的答案：${question.user_answer}`);
                 line(`参考答案：${question.correct_answer}`);
@@ -386,9 +477,23 @@
             }
             if (question.working) line(`你的解题过程：${question.working}`);
             line(`解析：${question.explanation}`, 'practice-explanation');
+            if (question.activity) {
+                const activity = knowledgeNode('div', '', 'practice-activity');
+                activity.appendChild(knowledgeNode('strong', '动手任务自检 · 不计分'));
+                activity.appendChild(knowledgeNode('p', question.activity));
+                activity.appendChild(knowledgeNode('p', question.self_check));
+                card.appendChild(activity);
+            }
+            if (question.knowledge_items?.length) {
+                const points = knowledgeNode('div', '', 'practice-knowledge');
+                questionKnowledge(points, result, question);
+                card.appendChild(points);
+            }
             list.appendChild(card);
         });
+        resultKnowledge(list);
         el('practice-title').focus({ preventScroll: true });
+        el('practice-title').scrollIntoView?.({ block: 'start' });
     }
 
     async function showResult(id) {
@@ -428,6 +533,12 @@
         el('practice-answer-fields').replaceChildren();
         el('practice-choice-options').replaceChildren();
         el('practice-result-questions').replaceChildren();
+        el('practice-result-knowledge').replaceChildren();
+        el('practice-result-knowledge').hidden = true;
+        el('practice-activity').hidden = true;
+        el('practice-activity-task').textContent = '';
+        el('practice-question-knowledge').hidden = true;
+        el('practice-question-points-list').replaceChildren();
         for (const id of ['practice-title', 'practice-scope', 'practice-question-prompt', 'practice-result-score', 'practice-result-summary', 'practice-save-state']) el(id).textContent = '';
         el('practice-working').value = '';
         el('practice-diagram').removeAttribute('src');

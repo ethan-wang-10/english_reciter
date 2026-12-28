@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="238.4251968503937" height="126" preserveAspectRatio="xMinYMin meet" viewBox="0 0 238 126" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="238.4251968503937" height="126"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-126)" style="clip-path: url(#clip)">
+		<g transform="">
+			<polyline points="20 24, 100.9899 103.3535, 218.4252 24, 20 24" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1.2; fill: None; fill-rule: evenodd;"/>
+			<text x="6.029" y="17" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,34) scale(1,-1)">A</text>
+			<text x="97.01887626546682" y="109.3535484726159" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,218) scale(1,-1)">B</text>
+			<text x="223.45419685039369" y="17" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,34) scale(1,-1)">C</text>
+			<text x="35.96043813273341" y="61" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,122) scale(1,-1)">4 cm</text>
+			<text x="168.17303655793026" y="63" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,126) scale(1,-1)">5 cm</text>
+			<text x="106.67809842519685" y="8" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(5%,37%,56%); stroke:none;" transform="translate(0,16) scale(1,-1)">7 cm</text>
+		</g>
+	</g>
+</svg>

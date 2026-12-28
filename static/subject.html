@@ -18,10 +18,10 @@
     <script src="/static/assets/js/math-journey-boards.223b50b9bb162470.js" defer></script>
     <script src="/static/assets/js/math-journey.ea2141d00c4abe95.js" defer></script>
     {% endif %}
-    <script src="/static/assets/js/subject-portal.58f47c3410396282.js" defer></script>
+    <script src="/static/assets/js/subject-portal.cb3a138c6ff90235.js" defer></script>
     <script src="/static/assets/js/subject-sso.5564dee98f722338.js" defer></script>
-    <link rel="stylesheet" href="/static/assets/css/subject-practice.f0ee91842dda5926.css">
-    <script src="/static/assets/js/subject-practice.abdc0fa32d4b5ac2.js" defer></script>
+    <link rel="stylesheet" href="/static/assets/css/subject-practice.52cee82973b7a2c8.css">
+    <script src="/static/assets/js/subject-practice.19b480ab3e2b84fc.js" defer></script>
     <script src="/static/assets/js/subject-writing.7f48ecfa70c63cc3.js" defer></script>
     {% if site_config.id == 'chinese' %}
     <script src="/static/assets/js/subject-pinyin-data.e311ac02d5fe6075.js" defer></script>
@@ -184,15 +184,27 @@
                         <p id="practice-question-prompt" class="practice-prompt"></p>
                         <details id="practice-hints" class="practice-hints" hidden><summary>思路提示（按需展开，不扣分）</summary><ol id="practice-hint-items"></ol></details>
                         <img id="practice-diagram" class="practice-diagram" alt="" hidden>
+                        <div id="practice-activity" class="practice-activity" hidden>
+                            <strong>动手试一试 · 纸上完成，不计分</strong>
+                            <p id="practice-activity-task"></p>
+                        </div>
                         <div id="practice-choice-options" class="practice-choices" role="group" aria-labelledby="practice-question-prompt"></div>
                         <div id="practice-answer-fields" class="practice-fields"></div>
+                        <details id="practice-question-knowledge" class="practice-knowledge" hidden>
+                            <summary>本题知识点</summary>
+                            <div id="practice-question-points-list"></div>
+                        </details>
                         <div id="practice-working-wrap" class="practice-working" hidden><label for="practice-working">解题过程（选填，不计入自动评分）</label><textarea id="practice-working" maxlength="2000" rows="3" placeholder="可以先在纸上计算，也可以在这里记录思路。"></textarea></div>
                         <p id="practice-save-state" class="practice-hint" role="status" aria-live="polite"></p><button id="practice-retry-save" class="text-button" type="button" hidden>重试保存</button>
                         <div class="practice-actions"><div><button id="practice-previous" class="text-button" type="button">上一题</button><button id="practice-next" class="text-button" type="button">下一题</button></div><button id="practice-submit" class="primary-button" type="button">交卷查看结果</button></div>
                         <p id="practice-grading-note" class="practice-hint"></p><button id="practice-abandon" class="text-button practice-abandon" type="button">放弃本次练习</button>
                         <div id="practice-submit-confirmation" class="practice-confirmation" role="group" aria-label="确认交卷" hidden><p id="practice-submit-warning"></p><button id="practice-submit-cancel" class="text-button" type="button">继续检查</button><button id="practice-submit-confirm" class="primary-button" type="button">确认交卷</button></div>
                     </div>
-                    <div id="practice-result" hidden><p id="practice-result-score" class="practice-result-score"></p><p id="practice-result-summary"></p><p id="practice-result-note" class="practice-hint"></p><h3 class="practice-review-heading">答案与解析</h3><div id="practice-result-questions" class="practice-result-questions"></div></div>
+                    <div id="practice-result" hidden>
+                        <p id="practice-result-score" class="practice-result-score"></p><p id="practice-result-summary"></p><p id="practice-result-note" class="practice-hint"></p>
+                        <section id="practice-result-knowledge" aria-label="按单元回顾知识点" hidden></section>
+                        <h3 class="practice-review-heading">答案与解析</h3><div id="practice-result-questions" class="practice-result-questions"></div>
+                    </div>
                 </section>
                 <section id="writing-panel" class="writing-panel" role="tabpanel" aria-labelledby="writing-tab" hidden>
                     <p id="writing-message" class="feedback" role="status" aria-live="polite" hidden></p>

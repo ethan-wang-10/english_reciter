@@ -68,6 +68,42 @@ def normalized_answer(value, field):
     return number
 
 
+def _validate_knowledge(paper):
+    sections = paper.get('knowledge_sections', [])
+    if 'knowledge_sections' not in paper and not any('knowledge_items' in q for q in paper['questions']):
+        return
+    if not isinstance(sections, list) or not 1 <= len(sections) <= 30:
+        raise PracticeError('练习知识点配置无效', 503)
+    expected, covered = {}, set()
+    for section in sections:
+        unit, items = section.get('unit'), section.get('items')
+        if (type(unit) is not int or unit <= 0 or unit in expected or not isinstance(items, list)
+                or not 1 <= len(items) <= 50):
+            raise PracticeError('练习知识点单元配置无效', 503)
+        _text(section.get('title'), 200)
+        for item in items:
+            _text(item, 1000)
+        expected[unit] = len(items)
+    for question in paper['questions']:
+        unit, refs = question.get('unit'), question.get('knowledge_items')
+        if (type(unit) is not int or unit not in expected or not isinstance(refs, list) or not refs
+                or any(type(n) is not int or not 1 <= n <= expected[unit] for n in refs)
+                or len(set(refs)) != len(refs)):
+            raise PracticeError('练习题目与知识点不匹配', 503)
+        covered.update((unit, n) for n in refs)
+    if len(covered) != sum(expected.values()):
+        raise PracticeError('练习知识点未覆盖完整', 503)
+
+
+def public_knowledge(paper):
+    if 'knowledge_sections' not in paper:
+        return {}
+    return {'knowledge_sections': [
+        {'unit': section['unit'], 'title': section['title'], 'items': list(section['items'])}
+        for section in paper['knowledge_sections']
+    ]}
+
+
 def load_private_paper(directory: Path, subject: str, metadata: dict) -> dict:
     paper_id = _identifier(metadata['id'])
     try:
@@ -87,6 +123,9 @@ def load_private_paper(directory: Path, subject: str, metadata: dict) -> dict:
             seen.add(question_id)
             _text(question.get('prompt'))
             _text(question.get('explanation'))
+            if 'activity' in question or 'self_check' in question:
+                _text(question.get('activity'), 500)
+                _text(question.get('self_check'), 1000)
             if question.get('difficulty', 'standard') not in ('standard', 'challenge'):
                 raise PracticeError('练习难度标记无效', 503)
             if not isinstance(question.get('hints', []), list) or len(question.get('hints', [])) > 4:
@@ -138,6 +177,7 @@ def load_private_paper(directory: Path, subject: str, metadata: dict) -> dict:
                     raise PracticeError('练习小题分值不一致', 503)
         if total != 100 or len(paper['questions']) != metadata['question_count']:
             raise PracticeError('练习题数或总分不一致', 503)
+        _validate_knowledge(paper)
         return paper
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
         if isinstance(error, PracticeError):
@@ -146,7 +186,9 @@ def load_private_paper(directory: Path, subject: str, metadata: dict) -> dict:
 
 
 def public_question(question):
-    result = {key: deepcopy(question[key]) for key in ('id', 'type', 'prompt', 'points', 'diagram_url', 'diagram_alt', 'difficulty', 'hints') if key in question}
+    result = {key: deepcopy(question[key]) for key in ('id', 'type', 'prompt', 'points', 'diagram_url', 'diagram_alt', 'difficulty', 'hints', 'activity') if key in question}
+    if 'knowledge_items' in question:
+        result.update(unit=question['unit'], knowledge_items=list(question['knowledge_items']))
     if question['type'] == 'choice':
         result['options'] = deepcopy(question['options'])
     else:
@@ -202,6 +244,8 @@ def grade_paper(paper, answers, workings=None):
             row['fields'] = fields
         row.update(earned_points=earned, correct=earned == question['points'], explanation=question['explanation'],
                    working=(workings or {}).get(question['id'], ''))
+        if question.get('self_check'):
+            row['self_check'] = question['self_check']
         rows.append(row)
         score += earned
     return {'paper_id': paper['id'], 'paper_title': paper['title'], 'score': score, 'max_score': 100,
@@ -211,7 +255,7 @@ def grade_paper(paper, answers, workings=None):
             'challenge_max_score': sum(row['points'] for row in rows if row.get('difficulty') == 'challenge'),
             'total': len(rows), 'correct_count': sum(row['correct'] for row in rows),
             'partial_count': sum(0 < row['earned_points'] < row['points'] for row in rows),
-            'questions': rows, 'grading_note': paper.get('grading_note', '')}
+            'questions': rows, 'grading_note': paper.get('grading_note', ''), **public_knowledge(paper)}
 
 
 class SubjectPracticeStore:
@@ -263,7 +307,7 @@ class SubjectPracticeStore:
                 'answers': json.loads(row['answers_json']), 'workings': json.loads(row['workings_json']),
                 'index': row['question_index'], 'revision': row['revision'], 'started_at': row['started_at'],
                 'time_minutes': paper['time_minutes'], 'scope': paper['scope'],
-                'grading_note': paper.get('grading_note', '')}
+                'grading_note': paper.get('grading_note', ''), **public_knowledge(paper)}
 
     def _row(self, connection, attempt_id):
         if not isinstance(attempt_id, str) or not ATTEMPT_ID.fullmatch(attempt_id):

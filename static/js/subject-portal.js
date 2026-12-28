@@ -361,6 +361,7 @@
         if (item.term === 1 || item.term === 2) parts.push(item.term === 1 ? '上册' : '下册');
         if (item.exam_kind === 'midterm') parts.push('期中');
         else if (item.exam_kind === 'final') parts.push('期末');
+        else if (config.id === 'math' && item.exam_kind === 'practice') parts.push('单元练习');
         return parts.join(' · ');
     }
 
@@ -700,6 +701,12 @@
 
     function configurePage() {
         document.body.dataset.subject = config.id;
+        if (config.id === 'math') {
+            const option = document.createElement('option');
+            option.value = 'practice';
+            option.textContent = '单元练习';
+            el('paper-phase-filter').appendChild(option);
+        }
         el('writing-tab').hidden = config.id !== 'chinese';
         el('dictation-tab').hidden = config.id !== 'chinese';
         el('moyu-tab').hidden = false;

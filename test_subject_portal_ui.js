@@ -786,17 +786,18 @@ test('a token change from another tab restores that account without writing the 
 const practiceSource = fs.readFileSync(path.join(__dirname, 'static/js/subject-practice.js'), 'utf8');
 const mathCatalog = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/catalog.json'), 'utf8'));
 const mathPaper = JSON.parse(fs.readFileSync(path.join(__dirname, `subject_content/math/papers/${mathCatalog.papers[0].id}.json`), 'utf8'));
+const unitPaper = JSON.parse(fs.readFileSync(path.join(__dirname, 'subject_content/math/papers/math-shanghai-grade4-term1-units4-7-2026.json'), 'utf8'));
 const copy = (value) => JSON.parse(JSON.stringify(value));
 
-function practiceUI({ pending = false, parent = false } = {}) {
+function practiceUI({ pending = false, parent = false, paper = mathPaper } = {}) {
     const ui = subjectUI({ subject: 'math' });
     ui.state.account.is_parent = parent;
     ui.state.account.child_username = parent ? 'child' : '';
     ui.state.resources.papers = copy(mathCatalog.papers);
     ui.state.resources.knowledge = copy(mathCatalog.knowledge);
-    const questions = mathPaper.questions.map((question) => {
+    const questions = paper.questions.map((question) => {
         const publicQuestion = {};
-        for (const key of ['id', 'type', 'prompt', 'points', 'options', 'diagram_url', 'diagram_alt', 'difficulty', 'hints']) {
+        for (const key of ['id', 'type', 'prompt', 'points', 'options', 'diagram_url', 'diagram_alt', 'difficulty', 'hints', 'unit', 'knowledge_items', 'activity']) {
             if (Object.hasOwn(question, key)) publicQuestion[key] = copy(question[key]);
         }
         if (question.fields) publicQuestion.fields = question.fields.map((field) => {
@@ -806,26 +807,27 @@ function practiceUI({ pending = false, parent = false } = {}) {
         });
         return publicQuestion;
     });
-    const initial = { id: 'a'.repeat(32), paper_id: mathPaper.id, paper_title: mathPaper.title,
+    const initial = { id: 'a'.repeat(32), paper_id: paper.id, paper_title: paper.title,
         status: 'in_progress', questions, answers: {}, workings: {}, index: 0, revision: 0,
-        started_at: '2026-11-13T12:00:00+08:00', time_minutes: 45, scope: mathPaper.scope, grading_note: mathPaper.grading_note };
+        started_at: '2026-11-13T12:00:00+08:00', time_minutes: paper.time_minutes, scope: paper.scope, grading_note: paper.grading_note,
+        knowledge_sections: paper.knowledge_sections };
     ui.state.activeAttempt = pending ? { ...copy(initial), answers: { q09: { answer: '724' } }, index: 8, revision: 1 } : null;
     ui.state.resultPayload = {
-        id: initial.id, paper_id: mathPaper.id, paper_title: mathPaper.title, score: 100, max_score: 100,
+        id: initial.id, paper_id: paper.id, paper_title: paper.title, score: 100, max_score: 100,
         base_score: 90, base_max_score: 90, challenge_score: 10, challenge_max_score: 10,
         total: 32, correct_count: 32, partial_count: 0, submitted_at: '2026-11-13T13:00:00+08:00',
-        grading_note: mathPaper.grading_note, status: 'submitted',
-        questions: mathPaper.questions.map((question) => ({
+        grading_note: paper.grading_note, status: 'submitted', knowledge_sections: paper.knowledge_sections,
+        questions: paper.questions.map((question) => ({
             ...questions.find((q) => q.id === question.id), correct: true, earned_points: question.points,
             user_answer: question.type === 'choice' ? question.options.find((option) => option.id === question.answer).text : '',
             correct_answer: question.type === 'choice' ? question.options.find((option) => option.id === question.answer).text : '',
             fields: (question.fields || []).map((field) => ({ ...field, user_answer: field.answer, correct_answer: field.answer, correct: true, earned_points: field.points })),
-            explanation: question.explanation, working: '',
+            explanation: question.explanation, working: '', self_check: question.self_check,
         })),
     };
     const endpoint = `/api/subjects/math/attempts/${initial.id}`;
     ui.state.routes['/api/subjects/math/attempts/current'] = () => ({ data: { attempt: copy(ui.state.activeAttempt) } });
-    ui.state.routes[`/api/subjects/math/papers/${mathPaper.id}/attempts`] = () => {
+    ui.state.routes[`/api/subjects/math/papers/${paper.id}/attempts`] = () => {
         if (ui.state.startReply) return ui.state.startReply();
         ui.state.activeAttempt ||= copy(initial);
         return { data: { attempt: copy(ui.state.activeAttempt) } };
@@ -844,7 +846,7 @@ function practiceUI({ pending = false, parent = false } = {}) {
     ui.state.routes[endpoint + '/submit'] = (call) => {
         if (ui.state.submitReply) return ui.state.submitReply(call);
         ui.state.activeAttempt = null;
-        ui.state.resources.records = [{ id: initial.id, paper_title: mathPaper.title, score: 100, submitted_at: '2026-11-13', status: 'submitted' }];
+        ui.state.resources.records = [{ id: initial.id, paper_title: paper.title, score: ui.state.resultPayload.score, submitted_at: '2026-11-13', status: 'submitted' }];
         return { data: { result: copy(ui.state.resultPayload) } };
     };
     ui.state.routes[`/api/subjects/math/records/${initial.id}`] = () => ({ data: { result: copy(ui.state.resultPayload) } });
@@ -852,10 +854,87 @@ function practiceUI({ pending = false, parent = false } = {}) {
     ui.practice = ui.context.window.subjectPractice;
     ui.inputs = () => ui.field('practice-answer-fields').querySelectorAll('input');
     ui.jump = (number) => ui.field('practice-question-grid').children[number - 1].fire('click');
-    ui.start = () => ui.practice.start(mathPaper.id);
+    ui.start = () => ui.practice.start(paper.id);
     void ui.api.acceptSession({ access_token: 'alice-token', username: 'alice' });
     return ui;
 }
+
+test('unit practice is filterable only on the math site and only completed answers show their points', async () => {
+    const ui = practiceUI({ paper: unitPaper });
+    await ui.flush();
+    assert.doesNotMatch(subjectUI().field('paper-phase-filter').textContent, /单元练习/);
+    const filter = ui.field('paper-phase-filter');
+    assert.match(filter.textContent, /单元练习/);
+    filter.value = 'practice';
+    await filter.fire('change');
+    assert.equal(ui.field('papers-list').children.length, 1);
+    assert.match(ui.field('papers-list').textContent, /4–7单元/);
+    await ui.start();
+    const panel = ui.field('practice-question-knowledge');
+    assert.equal(panel.hidden, true);
+    await ui.field('practice-choice-options').children[0].fire('click');
+    assert.equal(panel.open, true);
+    assert.match(panel.textContent, /多位数的读法/);
+    assert.doesNotMatch(panel.textContent, /参考答案|解析/);
+    panel.open = false;
+    await ui.field('practice-choice-options').children[1].fire('click');
+    assert.equal(panel.open, false);
+    await ui.jump(19);
+    assert.equal(panel.hidden, true);
+    assert.match(ui.field('practice-activity-task').textContent, /圆规/);
+    assert.doesNotMatch(ui.field('practice-activity-task').textContent, /3厘米/);
+    const [a, b] = ui.inputs();
+    a.value = '3';
+    await a.fire('input');
+    assert.equal(panel.hidden, true);
+    b.value = '3';
+    await b.fire('input');
+    assert.equal(panel.open, true);
+    assert.match(panel.textContent, /圆心、半径和直径/);
+    b.value = ' ';
+    await b.fire('input');
+    assert.equal(panel.hidden, true);
+    await ui.practice.flush();
+});
+
+test('unit review links every point to its questions and restores activity checks in records', async () => {
+    const ui = practiceUI({ paper: unitPaper });
+    await ui.flush();
+    await ui.start();
+    const payload = ui.state.resultPayload;
+    Object.assign(payload, { score: 98, correct_count: 31, base_score: 88 });
+    Object.assign(payload.questions[19], { correct: false, earned_points: 0 });
+    await ui.field('practice-submit').fire('click');
+    await ui.field('practice-submit-confirm').fire('click');
+    const panel = ui.field('practice-result-knowledge');
+    assert.equal(panel.hidden, false);
+    assert.match(panel.textContent, /共 28 条/);
+    const units = panel.querySelectorAll('details');
+    assert.deepEqual(units.map(u => u.open), [false, false, false, true]);
+    assert.match(units[3].querySelector('summary').textContent, /23 \/ 25 分/);
+    assert.ok(panel.querySelectorAll('li').every(item => item.querySelector('button')));
+    const jump = units[3].querySelector('.needs-review');
+    assert.match(jump.textContent, /第20题.*需复习/);
+    const rows = ui.field('practice-result-questions');
+    const question = rows.children[19];
+    question.open = false;
+    await jump.fire('click');
+    assert.equal(question.open, true);
+    assert.equal(ui.state.focused, question.querySelector('summary'));
+    assert.equal(question.querySelector('img').src, unitPaper.questions[19].diagram_url);
+    assert.match(question.textContent, /动手任务自检.*75°/);
+    await question.querySelector('button').fire('click');
+    assert.equal(ui.state.focused, panel.querySelector('h3'));
+    await ui.field('practice-back').fire('click');
+    await ui.practice.showResult(payload.id);
+    assert.equal(panel.querySelectorAll('li').length, 28);
+    assert.equal(rows.querySelectorAll('.practice-activity').length, 6);
+    await ui.field('subject-logout').fire('click');
+    assert.equal(panel.hidden, true);
+    assert.equal(panel.textContent, '');
+    assert.equal(ui.field('practice-question-points-list').textContent, '');
+    assert.equal(ui.field('practice-activity-task').textContent, '');
+});
 
 test('unfinished math practice is offered on the list without forcing the user into the old question', async () => {
     const ui = practiceUI({ pending: true });
@@ -929,6 +1008,7 @@ test('submit failure retains answers and retry shows separate basic and challeng
     assert.deepEqual(first, second);
     assert.equal(ui.field('practice-result').hidden, false);
     assert.match(ui.field('practice-result-summary').textContent, /基础 90 \/ 90.*拓展 10 \/ 10/);
+    assert.equal(ui.field('practice-result-knowledge').hidden, true);
     assert.equal(ui.context.sessionStorage.getItem('itorange-practice:math:alice'), null);
     await ui.field('practice-back').fire('click');
     assert.equal(ui.field('record-count').textContent, '1');

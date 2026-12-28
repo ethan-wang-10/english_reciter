@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="244" height="31" preserveAspectRatio="xMinYMin meet" viewBox="0 0 244 31" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="244" height="31"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-31)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="2" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,70%,86%); fill-rule: evenodd;"/>
+			<rect x="32" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,70%,86%); fill-rule: evenodd;"/>
+			<rect x="62" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="92" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="122" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,70%,86%); fill-rule: evenodd;"/>
+			<rect x="152" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="182" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="212" y="2" width="30" height="27" style="stroke: rgb(8%,21%,30%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+		</g>
+	</g>
+</svg>
