@@ -5,13 +5,13 @@
   "name": "上海四年级上册英语 · U5-U10 期末模拟卷（含听力）",
   "edition": "上海教育出版社五·四学制四年级上册；2026年7月第一版；复习范围 U5-U10。",
   "description": "40 道固定题：10 道听力选择、12 道语法填空、8 道句型转换、10 道阅读选择，建议 45 分钟完成。",
-  "source_note": "按 U5-U10 单元主题及已核对的原页重点编写，例句、题目和听力录音为自编复习练习。",
+  "source_note": "依据四上数字课本第 39-86 页和单元词表整理，题目与录音为自编。U9 的一刻钟读法作为拓展练习。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade4-u5-u10-review.pdf",
-  "exam_file": "shanghai-grade4-u5-u10-final.pdf",
+  "source_file": "shanghai-grade4-u5-u10-review-v2.pdf",
+  "exam_file": "shanghai-grade4-u5-u10-final-v2.pdf",
   "knowledge": {
     "title": "上海四年级上册英语 U5-U10 期末知识点梳理",
-    "intro": "按 U5-U10 范围整理，覆盖地点、秋天、早餐、诚实、钟点与天气。重点结构依据公开原页核对；例句和题目为自编，词汇包含配套练习用词，完整词表及校考范围以课本和老师要求为准。",
+    "intro": "对照四上数字课本的单元目录、句型归纳和词表，复习 U5-U10。每单元都有语音或重音提示、表达任务与自测。例句和练习为自编，校考范围以老师要求为准。",
     "sections": [
       {
         "id": "u5",
@@ -20,34 +20,31 @@
           {
             "title": "主题词汇与阅读词",
             "items": [
-              "cinema 电影院；museum 博物馆；supermarket 超市；playground 操场、游乐场。",
+              "neighbourhood 街区，park 公园，shop 商店，museum 博物馆，cinema 电影院，supermarket 超市，bridge 桥。",
               "house 房屋；bridge 桥；boat 船；shop 商店。复数常见形式：houses、bridges、boats、shops。",
               "地点介绍常用：near my home 在我家附近；in the town 在镇上；with my brother 和我的兄弟一起。"
             ]
           },
           {
-            "title": "核心结构：there be",
+            "title": "问附近有什么 · 课本第 43 页",
             "items": [
-              "There is + 单数名词，表示某地有一个事物：There is a museum near my school.",
-              "There are + 复数名词：There are two shops near my home.",
-              "一般疑问句把 be 提前：Is there a cinema? - Yes, there is. / No, there is not.",
-              "复数问句与否定的配套复习：Are there any shops? / There are not any shops."
+              "There is a bridge. / There are two bridges. 看地点里有什么，单数用 is，复数用 are。",
+              "Is there a park nearby? - Yes, there is. / No, there isn't. 单数问答用 is。",
+              "Are there any shops? - Yes, there are. / No, there aren't. 复数问句常用 any。否定也可说 There are no shops."
             ]
           },
           {
-            "title": "阅读与地点介绍",
+            "title": "语音与表达 · 介绍一张照片",
             "items": [
-              "公开原页可核到 Venice 阅读主题。阅读时提取地点、建筑、桥梁、船和商店等信息，避免用课外常识代替文中证据。",
-              "配套表达顺序：在哪里 → 有什么 → 可以做什么 → 为什么喜欢。",
-              "自编例句：There is a museum near my home. I go there with my family. I like the old boats there."
+              "读 amazing、zoo，听 z 的 /z/。轻触喉咙，感受发音时的振动。",
+              "读水乡和威尼斯的介绍，找出两地有哪些桥、船和商店。再选一张街区照片，说位置、设施、活动和喜欢的理由。"
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "单元自测 · 对照街区图",
             "items": [
-              "be 与后面的名词单复数搭配：a museum 用 is；two shops 用 are。",
-              "一般疑问句通常用 any，肯定句可用 some；先看句意再填。",
-              "我能把 There is a museum near my school. 变为一般疑问句并作肯定、否定回答。"
+              "街区里有两座桥，没有电影院。用 Is there ...? 和 Are there ...? 各问一次，并作简短回答。",
+              "可以说 Is there a cinema? - No, there isn't. / Are there any bridges? - Yes, there are. 再说出桥的数量。"
             ]
           }
         ]
@@ -65,29 +62,26 @@
             ]
           },
           {
-            "title": "说清看见什么、正在做什么",
+            "title": "用 How 表达赞叹 · 课本第 51 页",
             "items": [
-              "描述季节中的常见活动用一般现在时：Farmers pick fruit in autumn.",
-              "描述此刻动作，可复习 am / is / are + doing：The children are picking apples now.",
-              "Those 后接复数名词，复数主语与 are 搭配：Those leaves are yellow.",
-              "不要漏掉动词或 be：Birds fly south. / The birds are flying south."
+              "How + 形容词 + 主语 + is / are! 形容词提前，主语仍在 is 或 are 前面。",
+              "The field is golden. 改成 How golden the field is! 复数句 The apples are red. 改成 How red the apples are!",
+              "How 后面形容词和主语要分清。How busy the farmers are! 说农民真忙。How busy are the farmers? 则是在提问。"
             ]
           },
           {
-            "title": "阅读与秋景表达",
+            "title": "语音与表达 · 秋游小诗",
             "items": [
-              "本单元有 I love autumn days 韵文和秋景表达任务。复习画面、动作与感受，不机械抄写未理解的句子。",
-              "自编小短文顺序：季节与天气 → 看见什么 → 人和动物做什么 → 自己喜欢什么。",
-              "自编例句：It is cool in autumn. The leaves are yellow and brown. I collect leaves with my friends. I love autumn days."
+              "读 year、yellow，注意 y 在这两个词开头的发音，开头和 yes 一样。",
+              "Birds fly south in autumn. 说季节习性。Look! Leaves are falling. 说正在发生的动作。读塞罕坝的故事，留意过去和现在的变化。",
+              "写三行秋游小诗，先写颜色，再写动作，最后用 How ...! 说出感受。"
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "单元自测 · 用感叹句描绘秋景",
             "items": [
-              "检查名词的数：a leaf / many leaves；a bird / some birds。",
-              "基础搭配复习：my parents / our faces；my、our 后接名词，不要写成 I parents 或 we faces。",
-              "看到 now / Look! 等提示时，结合句意检查 be 与动词-ing。",
-              "我能用四个完整英文句子介绍秋天；写作时先有主语，再选择正确动词形式。"
+              "把 Those leaves are beautiful. 改成 How 开头的感叹句。再把 leaves 换成单数。",
+              "复数可说 How beautiful those leaves are! 单数可说 How beautiful that leaf is! 留意 those、leaves、are 一起变。"
             ]
           }
         ]
@@ -97,11 +91,11 @@
         "title": "U7 健康早餐 · My healthy breakfast",
         "blocks": [
           {
-            "title": "主题与配套练习词汇",
+            "title": "早餐词汇与搭配",
             "items": [
-              "breakfast 早餐；healthy 健康的；sandwich 三明治。原页重点包括早餐安排与频率表达。",
-              "配套练习用词：milk 牛奶；bread 面包；egg 鸡蛋；fruit 水果；water 水；a glass of milk 一杯牛奶。",
-              "关注食物名词的搭配：an egg；some bread；some milk；two sandwiches。这些是本套模拟练习中的基础复习。"
+              "breakfast 早餐，bread 面包，juice 果汁，milk 牛奶，soya milk 豆浆，banana 香蕉，menu 菜单。",
+              "an egg、two sandwiches 可以直接数。bread、milk 常说 some bread、a glass of milk。",
+              "阅读中注意 energy 能量、protein 蛋白质、vitamin 维生素。说早餐时讲清食物种类、数量和频率。"
             ]
           },
           {
@@ -114,19 +108,17 @@
             ]
           },
           {
-            "title": "早餐介绍与信息表",
+            "title": "语音与表达 · 做早餐调查",
             "items": [
-              "先找食物，再找数量与频率；不要把每周几次误听成每天几次。",
-              "介绍自己的早餐：吃什么 → 喝什么 → 多久吃一次 → 怎样搭配。",
-              "自编例句：I have an egg and some bread for breakfast. I drink milk every day. I have sandwiches twice a week."
+              "sh 在 shout、shop、fish 中发相同的音。先问食物，再问频率。记录周一至周日实际吃过的天数。",
+              "表示大致频率可以说 once or twice a week 或 twice or three times a week。How many 问数量，How often 问频率。"
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "单元自测 · 区分份数与次数",
             "items": [
-              "How often 问频率，答语是次数或频率；What 问内容，答语才是食物名称。",
-              "区分 have / has 和 do / does：She has breakfast. / Does she have breakfast?",
-              "我能读懂一周早餐表，用 every day 或 times a week 说出频率。"
+              "Mia 周一喝两杯豆浆，周四喝一杯，其他日子没有喝。请问她一周喝几次、共几杯。",
+              "How often does Mia drink soya milk? - Twice a week. / How many glasses does she drink in a week? - Three. 同一天早餐的两杯只算一次。"
             ]
           }
         ]
@@ -136,11 +128,11 @@
         "title": "U8 诚实与承担责任 · Be honest",
         "blocks": [
           {
-            "title": "主题与配套表达",
+            "title": "说实话、守承诺",
             "items": [
-              "honest 诚实的；tell the truth 说实话；tell lies 说谎；say sorry 道歉；make a mistake 犯错。",
-              "配套练习用词：cup 杯子；break 打破；hide 隐藏；help 帮助。",
-              "理解人物遇到的问题、作出的选择及其后果；用具体行为说明诚实。"
+              "keep one's word 信守承诺，give ... back 归还，on time 准时，be honest 诚实。",
+              "tell the truth 说实话，never tell a lie 从不说谎。说归还物品可以用 give the book back 或 give it back。",
+              "读故事时留心 empty 空的、pot 花盆、seed 种子、month 月份，想想空花盆为什么能说明诚实。"
             ]
           },
           {
@@ -153,19 +145,17 @@
             ]
           },
           {
-            "title": "读故事、表达建议",
+            "title": "语音与表达 · 提醒同伴",
             "items": [
-              "阅读顺序：谁 → 遇到什么问题 → 怎样做 → 结果怎样 → 学到什么。",
-              "根据文中证据评价行为，不把图画中未说明的细节当成答案。",
-              "自编情境：A child breaks a cup. The child should tell the truth and say sorry."
+              "time 中的 i_e、lie 中的 ie、right 中的 igh 发相同的音。分别读 time、lie、right。",
+              "先问 What happened? 再给建议。You should give it back on time. 如果是自己答应的事，可以说 I should keep my word."
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "单元自测 · 为诚实写两条建议",
             "items": [
-              "should 后不要写 tells、telling 或 to tell，使用 tell。",
-              "否定句要保留否定意义：You should not tell lies. / You shouldn't tell lies.",
-              "我能对一个小错误提出两条合适的英文建议。"
+              "Max 借了球却弄坏了。他应该怎样做？用 should 和 shouldn't 各说一句。",
+              "可以说 He should tell the truth. He shouldn't hide the ball. 注意 should 后用 tell 或 hide。"
             ]
           }
         ]
@@ -175,36 +165,40 @@
         "title": "U9 钟点与作息 · What time is it?",
         "blocks": [
           {
-            "title": "主题与配套练习词汇",
+            "title": "先认钟面 · 课本第 71-73 页",
             "items": [
-              "time 时间；clock 钟；get up 起床；have breakfast 吃早餐；go to school 上学；go home 回家。",
-              "整点可用 o'clock：seven o'clock 七点。",
-              "本套配套练习使用整点和数字钟点读法：six thirty 六点三十分；seven fifteen 七点十五分。其他钟点读法按课堂要求复习。"
+              "hour hand 是短时针，minute hand 是长分针。分针每走一个大格是 5 分钟。整点 7:00 读 seven o'clock。",
+              "分针到 6，表示半小时。11:30 可以说 eleven thirty，也可以说 half past eleven。"
             ]
           },
           {
-            "title": "询问钟点与活动时间",
+            "title": "读钟用 past 和 to · 课本第 72-75 页与迁移练习",
             "items": [
-              "What time is it? - It is seven o'clock. / It's seven o'clock.",
-              "询问作息：What time do you get up? - I get up at seven.",
-              "在钟点前用 at：at six thirty；at eight o'clock。",
-              "配套复习：It is time for + 名词；It is time to + 动词原形。It is time for breakfast. / It is time to have breakfast."
+              "past 表示过了几分，后面说当前小时。2:10 = two ten = ten past two。2:25 = twenty-five past two。",
+              "to 表示差几分到下一小时。3:50 = three fifty = ten to four。7:55 = five to eight。",
+              "分针过了半点，先算 60 减去分钟数，再找下一个整点。12:40 到 1:00 还差 20 分钟，读 twenty to one。"
             ]
           },
           {
-            "title": "阅读时间表与安排一天",
+            "title": "一刻钟拓展 · 对照 15 分和 45 分",
             "items": [
-              "阅读时把活动与时间一一对应；尤其区分起床、出门、到校和回家的时间。",
-              "本单元 Reading time 可核到 What is time?，复习理解时间与生活的关系。",
-              "自编例句：I get up at six thirty. I have breakfast at seven. I go to school at seven thirty."
+              "a quarter 是 15 分钟。4:15 = four fifteen = a quarter past four。分针指向 3，时针刚过 4。",
+              "4:45 = four forty-five = a quarter to five。分针指向 9，时针快到 5。a quarter past five 则是 5:15。"
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "问答与两地时间 · 课本第 74-78 页",
             "items": [
-              "What time 问钟点，不能只答活动或星期。",
-              "不要混用 at / on / in：at seven；on Monday；in autumn。",
-              "我能根据一张时间表写三句作息安排，时间与动作对应正确。"
+              "What time is it? - It's ten past two. 问活动时间用 What time do you get up? - I get up at half past six.",
+              "twelve noon 是正午，twelve midnight 是午夜。跨地区先看地点和上午、下午。若题中上海比伦敦快 8 小时，上海晚上 7 点对应伦敦上午 11 点。",
+              "读 question、quick、quarter，注意 qu 的 /kw/。用钟面做问答游戏，轮流拨针、说时间和活动。"
+            ]
+          },
+          {
+            "title": "单元自测 · 读、听、拨钟",
+            "items": [
+              "用英语读出 8:15、8:45、11:50。再把 ten past two 和 a quarter to five 拨在钟面上。",
+              "前三个依次是 a quarter past eight、a quarter to nine、ten to twelve。后两个是 2:10 和 4:45。"
             ]
           }
         ]
@@ -214,36 +208,31 @@
         "title": "U10 天气与活动安排 · Weather",
         "blocks": [
           {
-            "title": "主题与配套练习词汇",
+            "title": "天气和气温 · 课本第 79-83 页",
             "items": [
-              "weather 天气；weather report 天气预报；rain 雨、下雨；rainy 下雨的。",
-              "配套练习中的天气词：sunny 晴朗的；cloudy 多云的；windy 多风的；snowy 下雪的；cool 凉爽的；umbrella 雨伞。",
-              "注意词性与搭配：rain 是名词或动词；rainy 是形容词。It is rainy. / Listen to the rain."
+              "sunny 晴朗，rainy 有雨，cloudy 多云，windy 多风，snowy 有雪。名词 rain 可以搭配 heavy，说 heavy rain。",
+              "degree 表示度。1°C 读 one degree，9°C 读 nine degrees。描述温度可以说 It's nine degrees."
             ]
           },
           {
-            "title": "描述天气",
+            "title": "询问天气与播报重音",
             "items": [
-              "询问天气的配套表达：What is the weather like today? / How is the weather today?",
-              "回答要有 be：It is rainy today. / It's sunny and cool.",
-              "从天气表中找城市、时间与天气；本套模拟题以当天的天气为主。",
-              "读到 rain 时看具体搭配：the rain 指雨；rainy 描述天气，不能直接写 It is rain."
+              "How's the weather in Shanghai today? - It's cool and windy. 也可以用 What's the weather like ...? 提问。",
+              "weather report 是天气预报。读两地播报时，突出地点、天气和温度的不同。例如 It's cold in Shanghai, but it's warm in Auckland."
             ]
           },
           {
-            "title": "天气播报与生活选择",
+            "title": "故事与项目 · 课本第 84-86 页",
             "items": [
-              "本单元可核到 weather report，以及查阅当地今天天气的项目任务。",
-              "自编播报顺序：问候 → 地点 → 天气 → 适合的活动或建议。",
-              "自编例句：Here is today's weather report. It is rainy in Shanghai. Take an umbrella when you go out."
+              "读天气故事，找出动物动作和天气变化的先后关系。故事里蜻蜓低飞等是下雨前的线索，判断要依据原文。",
+              "为两座城市各做一张天气卡，写星期、地点、天气和气温。先比较两地，再给出出行建议。"
             ]
           },
           {
-            "title": "检查与练习",
+            "title": "单元自测 · 当一次天气播报员",
             "items": [
-              "不要写 It rainy today.，应写 It is rainy today.",
-              "根据文中给出的天气选择活动，不用自己想象的天气替换听到的信息。",
-              "我能用三到四句英文做简短天气播报，并提出一条与天气相符的建议。"
+              "周一，上海多云、12°C，奥克兰晴朗、23°C。用英语说一说天气，再判断哪座城市更暖。",
+              "Today is Monday. It's cloudy in Shanghai. It's twelve degrees. It's sunny in Auckland. It's twenty-three degrees. 奥克兰更暖。"
             ]
           }
         ]
@@ -265,7 +254,7 @@
               "There is a museum. / There are two shops.；Is there...? / Are there...?",
               "Those leaves are yellow.；The children are picking apples now.",
               "She has breakfast. / Does she have breakfast?；should + 动词原形。",
-              "at + 钟点；in autumn；on the farm；for breakfast。"
+              "at + 钟点，in autumn，on the farm，for breakfast。It's time for school. = It's time to go to school."
             ]
           },
           {
@@ -314,32 +303,12 @@
   },
   "references": [
     {
-      "label": "新版四年级上册单元目录",
-      "url": "http://www.dzkbw.com/books/hjb/yingyu/ws4s_2026/"
+      "label": "上海教育出版社 · 五四学制小学英语目录",
+      "url": "https://www.seph.com.cn/textbook"
     },
     {
-      "label": "U5 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1U9uw6jEEU/"
-    },
-    {
-      "label": "U6 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1FguA6iEy1/"
-    },
-    {
-      "label": "U7 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1wuuA6TEJ7/"
-    },
-    {
-      "label": "U8 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1nGuA6NEAd/"
-    },
-    {
-      "label": "U9 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1zGuA6PEYp/"
-    },
-    {
-      "label": "U10 课本原页朗读",
-      "url": "https://www.bilibili.com/video/BV1CPuA6zEr2/"
+      "label": "教师专业发展知识服务网 · 小学英语四年级数字教材，重点核对第 43、51、59、67、71-78、83、87-89 页",
+      "url": "https://www.iseph.com/"
     }
   ],
   "reading_passages": [
@@ -351,7 +320,7 @@
     {
       "id": "reading-b",
       "title": "Breakfast and a small mistake",
-      "text": "On school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。"
+      "text": "On school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。"
     }
   ],
   "questions": [
@@ -567,25 +536,25 @@
       "options": [
         {
           "id": "a",
-          "text": "Seven o'clock."
+          "text": "At 6:10."
         },
         {
           "id": "b",
-          "text": "Eight o'clock."
+          "text": "At 6:30."
         },
         {
           "id": "c",
-          "text": "Six o'clock."
+          "text": "At 6:45."
         },
         {
           "id": "d",
-          "text": "Nine o'clock."
+          "text": "At 7:15."
         }
       ],
       "answer": "a",
-      "explanation": "录音说 Jack 七点起床，八点去学校；题目问起床时间。",
-      "listening_text": "It is seven o'clock. Jack gets up now. He goes to school at eight o'clock.",
-      "audio_file": "shanghai-grade4-final-normal/listen-08.wav"
+      "explanation": "gets up 对应 ten past six，也就是 6:10。6:30 是早餐时间，6:45 是出门时间。",
+      "listening_text": "Jack gets up at ten past six. He has breakfast at half past six and leaves home at a quarter to seven.",
+      "audio_file": "shanghai-grade4-final-normal/listen-08-clock-v2.wav"
     },
     {
       "id": "q09",
@@ -745,14 +714,14 @@
     {
       "id": "q19",
       "type": "fill_blank",
-      "prompt": "I get up ________ seven o'clock. (at / on / in)",
+      "prompt": "It's 2:10. It's ten ________ two. (past / to)",
       "english": "Question 19",
       "chinese": "语法填空",
-      "answer": "at",
+      "answer": "past",
       "accepted_answers": [
-        "at"
+        "past"
       ],
-      "explanation": "具体钟点前使用 at。"
+      "explanation": "两点已经过了十分钟，用 ten past two。ten to two 表示 1:50。"
     },
     {
       "id": "q20",
@@ -769,14 +738,14 @@
     {
       "id": "q21",
       "type": "fill_blank",
-      "prompt": "It is ________ today. (rain / rainy)",
+      "prompt": "It's cold today. It's five ________ (degree).",
       "english": "Question 21",
       "chinese": "语法填空",
-      "answer": "rainy",
+      "answer": "degrees",
       "accepted_answers": [
-        "rainy"
+        "degrees"
       ],
-      "explanation": "be 后描述天气用形容词 rainy。"
+      "explanation": "表示温度时，five 后用复数 degrees。1°C 才说 one degree。"
     },
     {
       "id": "q22",
@@ -820,14 +789,14 @@
     {
       "id": "q25",
       "type": "rewrite",
-      "prompt": "These leaves are yellow.\n把 These 改为 Those，保持复数形式。",
+      "prompt": "Those leaves are yellow.\n用 How 开头改成完整的感叹句。",
       "english": "Question 25",
       "chinese": "句型转换",
-      "answer": "Those leaves are yellow.",
+      "answer": "How yellow those leaves are!",
       "accepted_answers": [
-        "Those leaves are yellow."
+        "How yellow those leaves are!"
       ],
-      "explanation": "Those 后仍使用复数 leaves 与 are。"
+      "explanation": "How 后先放形容词 yellow，再放主语 those leaves 和 are。"
     },
     {
       "id": "q26",
@@ -869,17 +838,17 @@
     {
       "id": "q29",
       "type": "rewrite",
-      "prompt": "It is seven o'clock.\n对 seven o'clock 提问。",
+      "prompt": "It is four forty-five.\n用 quarter 和 to 改写，时间不变。",
       "english": "Question 29",
       "chinese": "句型转换",
-      "answer": "What time is it?",
+      "answer": "It is a quarter to five.",
       "accepted_answers": [
-        "What time is it?",
-        "What's the time?",
-        "What is the time?",
-        "What time is it now?"
+        "It is a quarter to five.",
+        "It's a quarter to five.",
+        "It is quarter to five.",
+        "It's quarter to five."
       ],
-      "explanation": "对钟点提问可使用 What time 或 What is the time。"
+      "explanation": "4:45 到五点还差一刻钟。用 to 时，小时数要指向五点。"
     },
     {
       "id": "q30",
@@ -1044,7 +1013,7 @@
     {
       "id": "q36",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat time does Max get up?",
+      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat time does Max get up?",
       "english": "Question 36",
       "chinese": "What time does Max get up?",
       "options": [
@@ -1066,14 +1035,14 @@
         }
       ],
       "answer": "a",
-      "explanation": "Max 六点三十分起床，七点三十分去学校。",
+      "explanation": "half past six 是六点半。上学时间是 seven thirty，要与起床时间分开。",
       "passage_id": "reading-b",
       "question_text": "What time does Max get up?"
     },
     {
       "id": "q37",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nHow often does Max have sandwiches?",
+      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nHow often does Max have sandwiches?",
       "english": "Question 37",
       "chinese": "How often does Max have sandwiches?",
       "options": [
@@ -1102,7 +1071,7 @@
     {
       "id": "q38",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat should Max do about the cup?",
+      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat should Max do about the cup?",
       "english": "Question 38",
       "chinese": "What should Max do about the cup?",
       "options": [
@@ -1131,7 +1100,7 @@
     {
       "id": "q39",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhy does Max take an umbrella?",
+      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhy does Max take an umbrella?",
       "english": "Question 39",
       "chinese": "Why does Max take an umbrella?",
       "options": [
@@ -1160,7 +1129,7 @@
     {
       "id": "q40",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at six thirty. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat can we learn from the story?",
+      "prompt": "阅读短文，选择正确答案。\n\nBreakfast and a small mistake\nOn school days, Max gets up at half past six. He has an egg, some bread and milk for breakfast. He has fruit every day and sandwiches twice a week. Today it is rainy. Before breakfast, Max drops his sister's cup. The cup breaks. Max is worried. His father says, 'You should tell your sister the truth.' Max tells her what happens and says sorry. His sister says, 'Thank you for telling me. Let's clean it up together.' Then Max takes an umbrella and goes to school at seven thirty.\nWords: drops 掉落；worried 担心的。\n\nWhat can we learn from the story?",
       "english": "Question 40",
       "chinese": "What can we learn from the story?",
       "options": [

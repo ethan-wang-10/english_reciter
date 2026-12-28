@@ -315,7 +315,7 @@ def test_builtin_and_knowledge_are_selectable_by_students_and_parents_without_qu
         assert len(knowledge["sections"]) >= 4
         assert payload["paper_name"] == paper["name"]
         assert payload["pdf_url"].startswith("/static/")
-        assert payload["pdf_url"].endswith("shanghai-grade4-u1-u4.pdf")
+        assert payload["pdf_url"].endswith("shanghai-grade4-u1-u4-review.pdf")
         assert payload["exam_pdf_url"] == "/static/exam-preparation/shanghai-grade4-u1-u4-midterm-listening.pdf"
         assert "questions" not in payload and "questions" not in knowledge
         assert not (set(knowledge) & PRIVATE_FIELDS)
@@ -451,7 +451,7 @@ def test_catalog_source_contains_the_expected_fixed_question_ids_and_complete_st
     assert [question["id"] for question in catalog["questions"][10:]] == [f"q{index:02d}" for index in range(1, 17)]
     assert catalog["time_minutes"] == 30
     assert "听力" in catalog["name"]
-    assert catalog["source_file"] == "shanghai-grade4-u1-u4.pdf"
+    assert catalog["source_file"] == "shanghai-grade4-u1-u4-review.pdf"
     assert catalog["exam_file"] == "shanghai-grade4-u1-u4-midterm-listening.pdf"
     assert len(catalog["knowledge"]["sections"]) >= 4
     reading_answers = [

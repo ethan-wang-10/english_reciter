@@ -41,11 +41,44 @@ def test_final_knowledge_covers_the_six_requested_units_and_retains_the_midterm(
     ids = {section['id'] for section in material['knowledge']['sections']}
     assert {f'u{index}' for index in range(5, 11)} <= ids
     assert not ids.intersection({'u1', 'u2', 'u3', 'u4'})
-    assert material['pdf_url'].endswith('shanghai-grade4-u5-u10-review.pdf')
-    assert material['exam_pdf_url'].endswith('shanghai-grade4-u5-u10-final.pdf')
+    assert material['pdf_url'].endswith('shanghai-grade4-u5-u10-review-v2.pdf')
+    assert material['exam_pdf_url'].endswith('shanghai-grade4-u5-u10-final-v2.pdf')
     midterm = catalog.public_paper('builtin-shanghai-grade4-u1-u4')
     assert midterm['question_count'] == 26 and midterm['listening_count'] == 10
     assert len([question for question in catalog.questions(midterm['id']) if question['type'] != 'listening_choice']) == 16
+
+
+def test_full_grade_four_unit_review_includes_pronunciation_and_original_self_checks():
+    for paper_id, numbers in [('builtin-shanghai-grade4-u1-u4', range(1, 5)), (PAPER_ID, range(5, 11))]:
+        sections = {s['id']: s for s in catalog.knowledge(paper_id)['knowledge']['sections']}
+        for number in numbers:
+            blocks = sections[f'u{number}']['blocks']
+            assert any(block['title'].startswith('单元自测') for block in blocks)
+            assert any('语音' in block['title'] or '重音' in block['title']
+                       or '/kw/' in ' '.join(block['items']) for block in blocks)
+
+
+@pytest.mark.parametrize('paper_id', [PAPER_ID, *PRACTICE_IDS])
+def test_each_grade_four_final_exercises_clock_language_and_shares_the_core_units(paper_id):
+    base_units = {s['id']: s for s in catalog.knowledge(PAPER_ID)['knowledge']['sections']}
+    units = {s['id']: s for s in catalog.knowledge(paper_id)['knowledge']['sections']}
+    for number in range(5, 11):
+        key = f'u{number}'
+        for block in base_units[key]['blocks']:
+            assert units[key]['blocks'].count(block) == 1
+    u9 = json.dumps(units['u9'], ensure_ascii=False)
+    for phrase in ('half past eleven', 'ten to four', 'ten past two', 'a quarter to five',
+                   'a quarter past four', 'hour hand', 'minute hand'):
+        assert phrase in u9
+    questions = catalog.questions(paper_id)
+    clocks = [q for q in questions[:10] if 'quarter' in q['listening_text']]
+    assert len(clocks) == 1
+    path = ROOT / clocks[0]['audio_url'].lstrip('/')
+    assert path.name.endswith('-clock-v2.wav')
+    assert path.with_name(path.name.replace('-clock-v2', '')).is_file()
+    assert any('past / to' in q['prompt'] for q in questions[10:22])
+    assert any(' past ' in q['answer'] or ' to five' in q['answer'] for q in questions[22:30])
+    assert any(' past ' in q['prompt'] or 'quarter to' in q['prompt'] for q in questions[30:])
 
 
 @pytest.mark.parametrize('paper_id', [PAPER_ID, *PRACTICE_IDS])

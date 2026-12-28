@@ -75,6 +75,19 @@ def _catalog():
                     raise ValueError(f'Missing listening text: {question["id"]}')
                 question['audio_url'] = audio_url(question.get('audio_file'))
         papers[paper_id] = paper
+    # Keep the practice-specific notes, then show the matching handbook unit.
+    for paper in papers.values():
+        if not paper.get('shared_review'):
+            continue
+        owners = [other for other in papers.values()
+                  if not other.get('shared_review') and other['source_file'] == paper['source_file']
+                  and (other['grade'], other['term']) == (paper['grade'], paper['term'])]
+        if len(owners) != 1:
+            raise ValueError(f"Expected one source for shared handbook: {paper['source_file']}")
+        units = {section['id']: section for section in owners[0]['knowledge']['sections']}
+        for section in paper['knowledge']['sections']:
+            unit = units[section['id']]
+            section['blocks'].extend(deepcopy(unit['blocks']))
     return papers
 
 

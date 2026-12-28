@@ -7,14 +7,14 @@
   "name": "上海四年级上册英语 · U5-U10 期末练习卷三 · 综合提高（含听力）",
   "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
   "description": "从通知、天气和早餐记录里找全条件，练习排除干扰信息、核对数字，再用完整的英语句子表达。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
-  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "source_note": "结合四上数字教材 U5-U10 自编，含一刻钟读法拓展。每段听力读两遍。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "source_file": "shanghai-grade4-u5-u10-review-v2.pdf",
   "shared_review": true,
-  "exam_file": "shanghai-grade4-u5-u10-practice-3.pdf",
+  "exam_file": "shanghai-grade4-u5-u10-practice-3-v2.pdf",
   "knowledge": {
     "title": "四年级上册英语 U5-U10 期末练习卷三 · 综合提高",
-    "intro": "从通知、天气和早餐记录里找全条件，练习排除干扰信息、核对数字，再用完整的英语句子表达。",
+    "intro": "从通知、天气和早餐记录里找全条件，练习排除干扰信息、核对数字，再用完整的英语句子表达。 各单元含本卷练习和课本重点，读钟的一刻钟表达为拓展。",
     "sections": [
       {
         "id": "u5",
@@ -136,7 +136,7 @@
     {
       "id": "reading-a",
       "title": "Which Day for the Walk?",
-      "text": "Our class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。"
+      "text": "Our class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。"
     },
     {
       "id": "reading-b",
@@ -171,9 +171,9 @@
         }
       ],
       "answer": "d",
-      "explanation": "说话者用 Oh, sorry! 更正了时间。八点半发车，八点十五分要在校门口集合。",
-      "listening_text": "We meet at the school gate at eight thirty. Oh, sorry! That's when the bus leaves. Please be at the gate at eight fifteen.",
-      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-01.wav"
+      "explanation": "half past eight 是 8:30，后来更正为发车时间。集合要听最后的 a quarter past eight，即 8:15。",
+      "listening_text": "Meet us at the school gate at half past eight. Oh, sorry! That's when the bus leaves. Please be at the gate at a quarter past eight.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-01-clock-v2.wav"
     },
     {
       "id": "q02",
@@ -475,14 +475,14 @@
       "id": "q13",
       "type": "fill_blank",
       "unit": "u6",
-      "prompt": "Look! Peter and I ________ (be) collecting brown leaves.",
+      "prompt": "How golden the fields ________ (be) in autumn!",
       "english": "Question 13",
       "chinese": "语法填空",
       "answer": "are",
       "accepted_answers": [
         "are"
       ],
-      "explanation": "Peter and I 相当于 we，进行时要用 are collecting。"
+      "explanation": "感叹句里先说 How golden，再看主语 the fields，动词用 are。"
     },
     {
       "id": "q14",
@@ -553,27 +553,27 @@
       "id": "q19",
       "type": "fill_blank",
       "unit": "u9",
-      "prompt": "We have breakfast ________ the morning and go home at four. (at / on / in)",
+      "prompt": "It's 12:50 in Shanghai. It's ten ________ one. (past / to)",
       "english": "Question 19",
-      "chinese": "语法填空",
-      "answer": "in",
-      "accepted_answers": [
-        "in"
-      ],
-      "explanation": "the morning 表示早晨这一时段，用 in。具体钟点 four 前用 at。"
-    },
-    {
-      "id": "q20",
-      "type": "fill_blank",
-      "unit": "u9",
-      "prompt": "The bell rings. It is time ________ start our lesson. (to / for)",
-      "english": "Question 20",
       "chinese": "语法填空",
       "answer": "to",
       "accepted_answers": [
         "to"
       ],
-      "explanation": "空格后直接跟动词 start，所以用 time to start。"
+      "explanation": "12:50 距离 1:00 还有十分钟，读 ten to one。过了十二点，下一小时从一开始数。"
+    },
+    {
+      "id": "q20",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "按题设，上海比伦敦快 8 小时。上海是晚上 8:45。\nIn London, it's a quarter to ________.（用英文写小时）",
+      "english": "Question 20",
+      "chinese": "语法填空",
+      "answer": "one",
+      "accepted_answers": [
+        "one"
+      ],
+      "explanation": "晚上 8:45 是 20:45，减去 8 小时得到 12:45。离下午一点还差一刻钟，所以填 one。"
     },
     {
       "id": "q21",
@@ -683,14 +683,15 @@
       "id": "q29",
       "type": "rewrite",
       "unit": "u9",
-      "prompt": "The shop opens at nine o'clock.\n用 What time 对 at nine o'clock 提问。",
+      "prompt": "The shop opens at two ten.\n用 past 改写时间，保留 The shop opens。",
       "english": "Question 29",
       "chinese": "句型转换",
-      "answer": "What time does the shop open?",
+      "answer": "The shop opens at ten past two.",
       "accepted_answers": [
-        "What time does the shop open?"
+        "The shop opens at ten past two.",
+        "The shop opens at ten minutes past two."
       ],
-      "explanation": "the shop 是第三人称单数，提问时用 does，后面是 open。"
+      "explanation": "两点十分是两点过了十分钟。past 后跟 two，活动时间前要有 at。"
     },
     {
       "id": "q30",
@@ -712,7 +713,7 @@
       "id": "q31",
       "type": "reading_choice",
       "unit": "u5",
-      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhere is the hill?",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhere is the hill?",
       "english": "Question 31",
       "chinese": "Where is the hill?",
       "options": [
@@ -742,7 +743,7 @@
       "id": "q32",
       "type": "reading_choice",
       "unit": "u6",
-      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhat does the class want to see in the garden?",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhat does the class want to see in the garden?",
       "english": "Question 32",
       "chinese": "What does the class want to see in the garden?",
       "options": [
@@ -772,7 +773,7 @@
       "id": "q33",
       "type": "reading_choice",
       "unit": "u5",
-      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhy can't the class visit the garden on Monday?",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhy can't the class visit the garden on Monday?",
       "english": "Question 33",
       "chinese": "Why can't the class visit the garden on Monday?",
       "options": [
@@ -802,7 +803,7 @@
       "id": "q34",
       "type": "reading_choice",
       "unit": "u10",
-      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhich day is good for both the walk and the garden visit?",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhich day is good for both the walk and the garden visit?",
       "english": "Question 34",
       "chinese": "Which day is good for both the walk and the garden visit?",
       "options": [
@@ -832,31 +833,31 @@
       "id": "q35",
       "type": "reading_choice",
       "unit": "u9",
-      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nThe class starts walking at nine. When do they get to the garden?",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We start walking at a quarter to nine. It takes us twenty minutes to get to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhat time do we get to the garden?",
       "english": "Question 35",
-      "chinese": "The class starts walking at nine. When do they get to the garden?",
+      "chinese": "What time do we get to the garden?",
       "options": [
         {
           "id": "a",
-          "text": "At 9:20."
+          "text": "At 9:05."
         },
         {
           "id": "b",
-          "text": "At 9:02."
+          "text": "At 8:45."
         },
         {
           "id": "c",
-          "text": "At 9:40."
+          "text": "At 9:15."
         },
         {
           "id": "d",
-          "text": "At 10:20."
+          "text": "At 9:35."
         }
       ],
       "answer": "a",
-      "explanation": "从九点开始走，twenty minutes 是二十分钟，所以九点二十分到花园。",
+      "explanation": "a quarter to nine 是 8:45。先走十五分钟到 9:00，再走五分钟，9:05 到花园。",
       "passage_id": "reading-a",
-      "question_text": "The class starts walking at nine. When do they get to the garden?"
+      "question_text": "What time do we get to the garden?"
     },
     {
       "id": "q36",

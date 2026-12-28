@@ -6,11 +6,11 @@
   "edition": "上海教育出版社五·四学制四年级上册；教材版本按手册所述“2026年7月第一版”整理。",
   "description": "26 道固定题：10 道听力选择、8 道语法填空、4 道句型转换和 4 道邀请卡阅读选择，建议 30 分钟完成。",
   "time_minutes": 30,
-  "source_file": "shanghai-grade4-u1-u4.pdf",
-  "source_note": "原 16 道笔试题依据期中复习手册整理，邀请卡阅读改编为单选；新增 10 道原创听力练习，供 U1-U4 复习自测使用。",
+  "source_file": "shanghai-grade4-u1-u4-review.pdf",
+  "source_note": "U1 对照上海教育出版社《英语 教学参考资料》四年级上册可阅样章和配套练习。U2-U4 对照同册数字教材及期中手册。例题、听力和自测为自编。",
   "knowledge": {
     "title": "上海四年级上册英语 U1-U4 知识点梳理",
-    "intro": "依据复习手册第 2-6 页整理。先复习词汇与核心结构，再用自己的话介绍学校、同学、动物和生日活动。词汇表为重点项，完整默写范围以课本和老师要求为准。",
+    "intro": "依据期中手册和四上数字课本整理。U1 结合教参样章的单元目标与自评，U2-U4 按课本的主题词、句型、语音和项目复习。先完成每单元的自测，再核对答案。",
     "sections": [
       {
         "id": "u1",
@@ -19,7 +19,7 @@
           {
             "title": "重点词汇",
             "items": [
-              "classroom 教室；hall 礼堂、 大厅；computer room 电脑房；school building 校舍。",
+              "classroom 教室；hall 礼堂、大厅；computer room 电脑房；school building 校舍。",
               "sports field 运动场；library 图书馆；art room 美术室；reading room 阅览室。",
               "ground floor 底层；bamboo 竹子。"
             ]
@@ -50,6 +50,22 @@
               "look like 看起来像；be made of bamboo 用竹子制成。",
               "介绍校园场所时按“喜欢哪里 → 在哪里 → 有什么特点 → 在那里做什么”的顺序。",
               "I like the library in my school. It is on the ground floor. It has many books. I read books there."
+            ]
+          },
+          {
+            "title": "语音与交际 · 课本第 7-14 页，结合 U1 教参",
+            "items": [
+              "读 wall、water、window，发 w 时先把嘴唇收圆，再滑向后面的元音。与 very 开头的 v 比一比。",
+              "keep the classroom tidy 保持教室整洁。It is on the ground floor. 说房间在哪层，We read in it. 说在里面做什么。",
+              "用 Shall we ...? 礼貌提议。Shall we meet in the hall? 可以回答 Sure. See you soon!"
+            ]
+          },
+          {
+            "title": "单元自测 · 介绍校园并说明理由",
+            "items": [
+              "两间美术室都没有电脑。用 have no 和 don't have any 各说一句。再比较这两间教室和你最喜欢的教室。",
+              "The two art rooms have no computers. = The two art rooms don't have any computers. 主语是复数。",
+              "自我检查时，确认我能说清位置、设施和活动，还能说出喜欢的理由。例如 I like the library because I can read with my friends there."
             ]
           }
         ]
@@ -90,6 +106,20 @@
               "You can do it!：理解 James 遇到的困难，以及同学怎样帮助、鼓励他。",
               "介绍人物时按“性格 → 经常做什么 → 擅长什么 → 理想职业”的顺序。",
               "Lily is friendly and helpful. She often helps me learn English. She is good at drawing. She wants to be a painter."
+            ]
+          },
+          {
+            "title": "语音与交际 · 课本第 15-22 页",
+            "items": [
+              "读 excited 和 exercise，听出 x 在这两个词中的 /ks/。表示经常用 often，总是用 always，通常放在 helps、tells 前。",
+              "She often helps us read. 谁帮助谁？She 是帮助者，us 是接受帮助的人，read 表示做什么。鼓励同伴可以说 Take it easy. 或 Keep going!"
+            ]
+          },
+          {
+            "title": "单元自测 · 猜猜这是谁",
+            "items": [
+              "用 help 和 clean 填空。Leo always ___ his classmates ___ the room. He is very ___. 最后一空写合适的品质词。",
+              "helps、clean、helpful。只有第一个动词随 Leo 变化。再用一件具体的事介绍同学，让家人猜名字。"
             ]
           }
         ]
@@ -134,6 +164,20 @@
               "动物介绍顺序：名称 → 住所 → 外形 → 食物 → 能力。",
               "Polar bears live near the North Pole. They have thick fur. They eat fish and seals. They can swim well."
             ]
+          },
+          {
+            "title": "语音与交际 · 课本第 23-30 页",
+            "items": [
+              "读 very、visit、river，发 v 时上齿轻触下唇并振动声带。复习 grey 灰色、tail 尾巴、trunk 象鼻。",
+              "把居住地、外形和本领写进动物卡。注意 a baby elephant 和 two baby elephants 只改变最后一个名词。"
+            ]
+          },
+          {
+            "title": "单元自测 · 习性和动作",
+            "items": [
+              "用 live 和 swim 填空。Elephants ___ near water. Look! A baby elephant ___ now.",
+              "live、is swimming。习惯用一般现在时，眼前动作要有 be。再把第二句改成疑问句，Is a baby elephant swimming now?"
+            ]
           }
         ]
       },
@@ -177,6 +221,20 @@
               "A bowl of birthday noodles：理解生日习俗中的亲情。",
               "说生日计划时，要交代清楚地点、活动，以及想为家人做什么。",
               "Thank you for your love. You help me every day. I love you!"
+            ]
+          },
+          {
+            "title": "语音与交际 · 课本第 31-38 页",
+            "items": [
+              "读 she、he、we，注意这些词末尾的 e 发长音。一个孩子是 a child，多个孩子是 children。",
+              "邀请卡用 Please bring ... 说明要带什么。回信可以先感谢邀请，再说自己能带什么。注意 wish 表示祝愿，children's 表示孩子们的。"
+            ]
+          },
+          {
+            "title": "单元自测 · 读请柬，写回信",
+            "items": [
+              "请柬写着 Saturday, 3 p.m. / Art room / Bring a photo. 请用一句话说明到场时间、地点，再写一句话承诺带照片。",
+              "可以写成 I'll be in the art room at three on Saturday afternoon. I'll bring a photo. 钟点前用 at，星期前用 on。"
             ]
           }
         ]

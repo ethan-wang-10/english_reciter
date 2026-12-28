@@ -81,11 +81,11 @@ def listening_questions(source: Path) -> tuple[list[dict], str]:
     folders = set()
     for index, question in enumerate(questions, 1):
         audio_file = question['audio_file']
-        if not isinstance(audio_file, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*/listen-[0-9]{2}\.wav', audio_file):
+        if not isinstance(audio_file, str) or not re.fullmatch(
+            rf'[a-z0-9][a-z0-9-]*/listen-{index:02d}(?:-[a-z0-9]+)*\.wav', audio_file,
+        ):
             raise RuntimeError(f'Unsafe audio filename: {audio_file}')
         relative = PurePosixPath(audio_file)
-        if len(relative.parts) != 2 or relative.name != f'listen-{index:02d}.wav':
-            raise RuntimeError('Expected ordered listen-01.wav through listen-10.wav')
         folders.add(relative.parent.as_posix())
     if len(folders) != 1:
         raise RuntimeError('A paper must use one dedicated listening folder')
@@ -154,7 +154,7 @@ def build(voice: str = 'Samantha', rate: int = 100, target_wpm: int | None = Non
         text = question['listening_text']
         if not isinstance(text, str) or not text.strip():
             raise RuntimeError(f'Missing listening text for {question["id"]}')
-        stem = f'listen-{index:02d}'
+        stem = PurePosixPath(question['audio_file']).stem
         transcript = work_dir / (stem + '.txt')
         aiff = work_dir / (stem + '.aiff')
         source_wav = work_dir / (stem + '.source.wav')

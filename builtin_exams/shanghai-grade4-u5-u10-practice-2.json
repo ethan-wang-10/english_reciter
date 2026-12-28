@@ -7,14 +7,14 @@
   "name": "上海四年级上册英语 · U5-U10 期末练习卷二 · 情境运用（含听力）",
   "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
   "description": "把英语用到出行通知和早餐安排里，练习听清地点、读懂时间表，再根据天气或人物的选择判断下一步。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
-  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "source_note": "结合四上数字教材 U5-U10 自编，含一刻钟读法拓展。每段听力读两遍。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "source_file": "shanghai-grade4-u5-u10-review-v2.pdf",
   "shared_review": true,
-  "exam_file": "shanghai-grade4-u5-u10-practice-2.pdf",
+  "exam_file": "shanghai-grade4-u5-u10-practice-2-v2.pdf",
   "knowledge": {
     "title": "四年级上册英语 U5-U10 期末练习卷二 · 情境运用",
-    "intro": "把英语用到出行通知和早餐安排里，练习听清地点、读懂时间表，再根据天气或人物的选择判断下一步。",
+    "intro": "把英语用到出行通知和早餐安排里，练习听清地点、读懂时间表，再根据天气或人物的选择判断下一步。 各单元含本卷练习和课本重点，读钟的一刻钟表达为拓展。",
     "sections": [
       {
         "id": "u5",
@@ -136,7 +136,7 @@
     {
       "id": "reading-a",
       "title": "A Note for Class Four",
-      "text": "Dear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。"
+      "text": "Dear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。"
     },
     {
       "id": "reading-b",
@@ -275,7 +275,7 @@
       "options": [
         {
           "id": "a",
-          "text": "At 2:15."
+          "text": "At 2:10."
         },
         {
           "id": "b",
@@ -283,17 +283,17 @@
         },
         {
           "id": "c",
-          "text": "At 2:30."
+          "text": "At 2:45."
         },
         {
           "id": "d",
-          "text": "At 3:30."
+          "text": "At 3:15."
         }
       ],
       "answer": "c",
-      "explanation": "The film starts 指电影开始，对应 two thirty。前后另有到达和结束时间。",
-      "listening_text": "We get to the cinema at two fifteen. The film starts at two thirty. It ends at four o'clock.",
-      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-05.wav"
+      "explanation": "到达影院是 ten past two，即 2:10。开场是 a quarter to three，离三点还差十五分钟，即 2:45。",
+      "listening_text": "We get to the cinema at ten past two. The film starts at a quarter to three. It ends at four o'clock.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-05-clock-v2.wav"
     },
     {
       "id": "q06",
@@ -553,14 +553,14 @@
       "id": "q19",
       "type": "fill_blank",
       "unit": "u9",
-      "prompt": "The museum opens at nine ________ Sunday. (in / on / at)",
+      "prompt": "The train leaves at 8:50. That's ten ________ nine. (past / to)",
       "english": "Question 19",
       "chinese": "语法填空",
-      "answer": "on",
+      "answer": "to",
       "accepted_answers": [
-        "on"
+        "to"
       ],
-      "explanation": "前面 at nine 说钟点，后面 Sunday 表示星期几，前面用 on。"
+      "explanation": "8:50 离九点差十分钟，读 ten to nine。ten past nine 是 9:10。"
     },
     {
       "id": "q20",
@@ -592,14 +592,14 @@
       "id": "q22",
       "type": "fill_blank",
       "unit": "u10",
-      "prompt": "Look at the trees! The wind ________ (be) strong today.",
+      "prompt": "It's 1°C in the town today. It's one ________ (degree).",
       "english": "Question 22",
       "chinese": "语法填空",
-      "answer": "is",
+      "answer": "degree",
       "accepted_answers": [
-        "is"
+        "degree"
       ],
-      "explanation": "wind 在这里表示风，作单数主语，be 动词用 is。"
+      "explanation": "one 后面用单数 degree。两度及以上用 degrees。"
     },
     {
       "id": "q23",
@@ -618,14 +618,14 @@
       "id": "q24",
       "type": "rewrite",
       "unit": "u6",
-      "prompt": "The children are picking oranges.\n用 What 对 picking oranges 提问。",
+      "prompt": "The oranges are sweet.\n用 How 开头改为感叹句。",
       "english": "Question 24",
       "chinese": "句型转换",
-      "answer": "What are the children doing?",
+      "answer": "How sweet the oranges are!",
       "accepted_answers": [
-        "What are the children doing?"
+        "How sweet the oranges are!"
       ],
-      "explanation": "问正在做什么，用 What are ... doing? 注意保留复数主语。"
+      "explanation": "把 sweet 放在 How 后面，再接 the oranges are。"
     },
     {
       "id": "q25",
@@ -671,14 +671,15 @@
       "id": "q28",
       "type": "rewrite",
       "unit": "u9",
-      "prompt": "Lucy gets up at six fifteen.\n用 What time 对 at six fifteen 提问。",
+      "prompt": "Lucy gets up at six fifteen.\n用 quarter 和 past 改写时间，保留 Lucy gets up。",
       "english": "Question 28",
       "chinese": "句型转换",
-      "answer": "What time does Lucy get up?",
+      "answer": "Lucy gets up at a quarter past six.",
       "accepted_answers": [
-        "What time does Lucy get up?"
+        "Lucy gets up at a quarter past six.",
+        "Lucy gets up at quarter past six."
       ],
-      "explanation": "What time 后是 does Lucy get up，避免保留 gets 中的 s。"
+      "explanation": "六点十五分已经过了六点一刻钟，用 a quarter past six。"
     },
     {
       "id": "q29",
@@ -712,7 +713,7 @@
       "id": "q31",
       "type": "reading_choice",
       "unit": "u5",
-      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children meet?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children meet?",
       "english": "Question 31",
       "chinese": "Where should the children meet?",
       "options": [
@@ -742,9 +743,9 @@
       "id": "q32",
       "type": "reading_choice",
       "unit": "u9",
-      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat happens at eight thirty?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat happens at 8:30?",
       "english": "Question 32",
-      "chinese": "What happens at eight thirty?",
+      "chinese": "What happens at 8:30?",
       "options": [
         {
           "id": "a",
@@ -764,15 +765,15 @@
         }
       ],
       "answer": "d",
-      "explanation": "八点十分集合，八点半才发车。要找的是 The bus leaves。",
+      "explanation": "ten past eight 是 8:10，在校门口集合。half past eight 是 8:30，校车发车。",
       "passage_id": "reading-a",
-      "question_text": "What happens at eight thirty?"
+      "question_text": "What happens at 8:30?"
     },
     {
       "id": "q33",
       "type": "reading_choice",
       "unit": "u7",
-      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children have breakfast?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children have breakfast?",
       "english": "Question 33",
       "chinese": "Where should the children have breakfast?",
       "options": [
@@ -802,7 +803,7 @@
       "id": "q34",
       "type": "reading_choice",
       "unit": "u6",
-      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat can the class do before lunch?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat can the class do before lunch?",
       "english": "Question 34",
       "chinese": "What can the class do before lunch?",
       "options": [
@@ -832,7 +833,7 @@
       "id": "q35",
       "type": "reading_choice",
       "unit": "u10",
-      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nIt rains after lunch. Where can the class make pictures?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at ten past eight. The bus leaves at half past eight. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nIt rains after lunch. Where can the class make pictures?",
       "english": "Question 35",
       "chinese": "It rains after lunch. Where can the class make pictures?",
       "options": [

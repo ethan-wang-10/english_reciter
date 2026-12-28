@@ -7,14 +7,14 @@
   "name": "上海四年级上册英语 · U5-U10 期末练习卷一 · 基础巩固（含听力）",
   "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
   "description": "先练六个单元的基本词形和问答，读短文时找出谁在什么时间、什么地点做了什么。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
-  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "source_note": "结合四上数字教材 U5-U10 自编，含一刻钟读法拓展。每段听力读两遍。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "source_file": "shanghai-grade4-u5-u10-review-v2.pdf",
   "shared_review": true,
-  "exam_file": "shanghai-grade4-u5-u10-practice-1.pdf",
+  "exam_file": "shanghai-grade4-u5-u10-practice-1-v2.pdf",
   "knowledge": {
     "title": "四年级上册英语 U5-U10 期末练习卷一 · 基础巩固",
-    "intro": "先练六个单元的基本词形和问答，读短文时找出谁在什么时间、什么地点做了什么。",
+    "intro": "先练六个单元的基本词形和问答，读短文时找出谁在什么时间、什么地点做了什么。 各单元含本卷练习和课本重点，读钟的一刻钟表达为拓展。",
     "sections": [
       {
         "id": "u5",
@@ -136,7 +136,7 @@
     {
       "id": "reading-a",
       "title": "A Leaf Boat",
-      "text": "It is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。"
+      "text": "It is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。"
     },
     {
       "id": "reading-b",
@@ -381,9 +381,9 @@
         }
       ],
       "answer": "c",
-      "explanation": "leaves home for school 表示出门上学，对应 seven fifteen。",
-      "listening_text": "Leo gets up at six thirty. He has breakfast at seven and leaves home for school at seven fifteen.",
-      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-08.wav"
+      "explanation": "a quarter past seven 是七点过一刻，即 7:15。half past six 是起床时间。",
+      "listening_text": "Leo gets up at half past six. He has breakfast at seven and leaves home for school at a quarter past seven.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-08-clock-v2.wav"
     },
     {
       "id": "q09",
@@ -488,14 +488,14 @@
       "id": "q14",
       "type": "fill_blank",
       "unit": "u6",
-      "prompt": "Look! The girls are ________ (pick) pears.",
+      "prompt": "How yellow the leaves ________ (be)!",
       "english": "Question 14",
       "chinese": "语法填空",
-      "answer": "picking",
+      "answer": "are",
       "accepted_answers": [
-        "picking"
+        "are"
       ],
-      "explanation": "are 后用动词的 -ing 形式，pick 直接加 ing。"
+      "explanation": "How + 形容词 + 主语 + be 动词。the leaves 是复数，句末用 are。"
     },
     {
       "id": "q15",
@@ -540,27 +540,27 @@
       "id": "q18",
       "type": "fill_blank",
       "unit": "u8",
-      "prompt": "Paul should ________ (say) sorry to his friend.",
+      "prompt": "Sam should ________ (keep) his word and give the pen back.",
       "english": "Question 18",
       "chinese": "语法填空",
-      "answer": "say",
+      "answer": "keep",
       "accepted_answers": [
-        "say"
+        "keep"
       ],
-      "explanation": "should 后接动词原形，即使主语是 Paul 也用 say。"
+      "explanation": "keep one's word 表示信守承诺。should 后用原形 keep，and 后的 give 也用原形。"
     },
     {
       "id": "q19",
       "type": "fill_blank",
       "unit": "u9",
-      "prompt": "Our class starts ________ eight thirty. (in / on / at)",
+      "prompt": "It's 6:30. It's half ________ six. (past / to)",
       "english": "Question 19",
       "chinese": "语法填空",
-      "answer": "at",
+      "answer": "past",
       "accepted_answers": [
-        "at"
+        "past"
       ],
-      "explanation": "具体钟点 eight thirty 前用 at。"
+      "explanation": "半点说 half past 加当前小时。half past six 等于 six thirty。"
     },
     {
       "id": "q20",
@@ -675,14 +675,15 @@
       "id": "q28",
       "type": "rewrite",
       "unit": "u9",
-      "prompt": "We go home at four thirty.\n用 What time 对 at four thirty 提问，保留 we。",
+      "prompt": "We go home at four forty-five.\n保留 We go home，用 quarter 和 to 改写时间。",
       "english": "Question 28",
       "chinese": "句型转换",
-      "answer": "What time do we go home?",
+      "answer": "We go home at a quarter to five.",
       "accepted_answers": [
-        "What time do we go home?"
+        "We go home at a quarter to five.",
+        "We go home at quarter to five."
       ],
-      "explanation": "用 What time 代替时间短语，主语 we 前加 do。"
+      "explanation": "四点四十五分再过十五分钟是五点，用 a quarter to five。活动时间前保留 at。"
     },
     {
       "id": "q29",
@@ -715,29 +716,29 @@
       "id": "q31",
       "type": "reading_choice",
       "unit": "u9",
-      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhen do Kate and Dad walk to the park?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhen do Kate and Dad walk to the park?",
       "english": "Question 31",
       "chinese": "When do Kate and Dad walk to the park?",
       "options": [
         {
           "id": "a",
-          "text": "At six."
+          "text": "At 8:50."
         },
         {
           "id": "b",
-          "text": "At seven."
+          "text": "At 9:00."
         },
         {
           "id": "c",
-          "text": "At eight."
+          "text": "At 9:50."
         },
         {
           "id": "d",
-          "text": "At nine."
+          "text": "At 9:10."
         }
       ],
       "answer": "d",
-      "explanation": "第二句中 walk to the park 后面给出时间 at nine。",
+      "explanation": "ten past nine 表示过了九点十分钟，即 9:10。8:50 要说 ten to nine。",
       "passage_id": "reading-a",
       "question_text": "When do Kate and Dad walk to the park?"
     },
@@ -745,7 +746,7 @@
       "id": "q32",
       "type": "reading_choice",
       "unit": "u5",
-      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhere is the lake?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhere is the lake?",
       "english": "Question 32",
       "chinese": "Where is the lake?",
       "options": [
@@ -775,7 +776,7 @@
       "id": "q33",
       "type": "reading_choice",
       "unit": "u6",
-      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate pick up?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate pick up?",
       "english": "Question 33",
       "chinese": "What does Kate pick up?",
       "options": [
@@ -805,7 +806,7 @@
       "id": "q34",
       "type": "reading_choice",
       "unit": "u10",
-      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat makes the boat move?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat makes the boat move?",
       "english": "Question 34",
       "chinese": "What makes the boat move?",
       "options": [
@@ -835,7 +836,7 @@
       "id": "q35",
       "type": "reading_choice",
       "unit": "u6",
-      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate take a photo of?",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at ten past nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate take a photo of?",
       "english": "Question 35",
       "chinese": "What does Kate take a photo of?",
       "options": [

@@ -8,6 +8,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import shutil
+from tempfile import TemporaryDirectory
 
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.platypus import KeepTogether, PageBreak, Spacer
@@ -21,6 +22,40 @@ from build_grade4_final_materials import (
 DEFAULT_SOURCE = ROOT / "builtin_exams/shanghai-grade4-u1-u4.json"
 OUTPUT_NAME = "上海四年级上册英语期中模拟考卷_U1-U4_含听力与答案.pdf"
 STATIC_NAME = "shanghai-grade4-u1-u4-midterm-listening.pdf"
+
+
+def build_review(data: dict) -> Path:
+    """Keep the original eight-page handbook intact and add two self-study sheets."""
+    from pypdf import PdfWriter
+    from build_builtin_exam_materials import document
+
+    static = ROOT / "static/exam-preparation"
+    output = ROOT / "output/pdf/上海四年级上册英语期中复习手册_U1-U4_增补版.pdf"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    st = styles()
+    story = []
+    units = {s['id']: s for s in data['knowledge']['sections']}
+    for number in range(1, 5):
+        if number in (1, 3):
+            if story:
+                story.append(PageBreak())
+            story.extend([p('四上英语 · 单元自测与表达', st['chapter'], True),
+                          p(data['source_note'], st['small'])])
+        unit = units[f'u{number}']
+        story.extend([Spacer(1, 14), box(unit['title'], st['body'])])
+        for block in unit['blocks']:
+            if block['title'].startswith(('语音与交际', '单元自测')):
+                story.append(p(block['title'], st['section'], True))
+                story.extend(p('- ' + item, st['body']) for item in block['items'])
+    writer = PdfWriter()
+    writer.append(static / 'shanghai-grade4-u1-u4.pdf')
+    with TemporaryDirectory() as tmp:
+        appendix = Path(tmp) / 'review.pdf'
+        document(appendix, story, '单元自测', '上海四年级上册英语 / U1-U4', '期中复习增补')
+        writer.append(appendix)
+    writer.write(output)
+    shutil.copy2(output, static / data['source_file'])
+    return output
 
 
 def invitation_parts(reading: list[tuple[int, dict]]) -> tuple[str, list[tuple[int, dict]]]:
@@ -127,6 +162,7 @@ def main() -> int:
     if data.get("exam_file") != STATIC_NAME:
         raise ValueError("The midterm JSON and printable exam filename must match")
     register_fonts()
+    build_review(data)
     path = ROOT / "output/pdf" / OUTPUT_NAME
     build_document(path, exam_story(data, styles()), "上海四年级上册英语期中模拟考卷 U1-U4", "期中卷 / 含听力", scope="U1-U4")
     static_path = ROOT / "static/exam-preparation" / STATIC_NAME

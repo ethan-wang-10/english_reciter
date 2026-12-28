@@ -11,6 +11,7 @@ import argparse
 from collections import Counter, OrderedDict
 from html import escape
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -31,8 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE = ROOT / "builtin_exams/shanghai-grade4-u5-u10-final.json"
 REVIEW_NAME = "上海四年级上册英语期末复习手册_U5-U10.pdf"
 EXAM_NAME = "上海四年级上册英语期末模拟考卷_U5-U10_含听力与答案.pdf"
-STATIC_REVIEW_NAME = "shanghai-grade4-u5-u10-review.pdf"
-STATIC_EXAM_NAME = "shanghai-grade4-u5-u10-final.pdf"
+STATIC_REVIEW_NAME = "shanghai-grade4-u5-u10-review-v2.pdf"
+STATIC_EXAM_NAME = "shanghai-grade4-u5-u10-final-v2.pdf"
 PAGE_WIDTH, PAGE_HEIGHT = A4
 MARGIN = 42
 CONTENT_WIDTH = PAGE_WIDTH - MARGIN * 2
@@ -110,6 +111,50 @@ class WritingLine(Flowable):
         self.canv.setStrokeColor(LINE)
         self.canv.setLineWidth(0.6)
         self.canv.line(0, 5, self.width, 5)
+
+
+class ClockRow(Flowable):
+    """Printable faces. The hour hand advances continuously between the numbers."""
+
+    def __init__(self, clocks):
+        super().__init__()
+        self.width, self.height = CONTENT_WIDTH, 157
+        self.clocks = clocks
+
+    def draw(self):
+        c = self.canv
+        c.saveState()
+        for index, (time, phrase) in enumerate(self.clocks):
+            x, y = (index + 0.5) * self.width / len(self.clocks), 98
+            c.setStrokeColor(INK)
+            c.setFillColor(INK)
+            c.setLineWidth(1)
+            c.circle(x, y, 54)
+            c.setFont('ReviewENBold', 9)
+            for tick in range(60):
+                angle = math.tau * tick / 60
+                dx, dy = math.sin(angle), math.cos(angle)
+                r = 48 if tick % 5 == 0 else 51
+                c.setLineWidth(1.1 if tick % 5 == 0 else 0.35)
+                c.line(x + dx*r, y + dy*r, x + dx*53, y + dy*53)
+                if tick % 5 == 0:
+                    c.drawCentredString(x + dx*41, y + dy*41 - 3, str(tick // 5 or 12))
+            if time:
+                hour, minute = map(int, time.split(':'))
+                c.setLineCap(1)
+                for fraction, length, stroke, colour in (
+                    ((hour + minute / 60) / 12, 23, 3.6, INK), (minute / 60, 34, 1.8, TEAL),
+                ):
+                    angle = math.tau * fraction
+                    c.setStrokeColor(colour)
+                    c.setLineWidth(stroke)
+                    c.line(x, y, x + math.sin(angle)*length, y + math.cos(angle)*length)
+            c.circle(x, y, 2.4, stroke=0, fill=1)
+            c.setFont('ReviewENBold', 12)
+            c.drawCentredString(x, 25, time or '____ : ____')
+            c.setFont('ReviewEN', 11)
+            c.drawCentredString(x, 8, phrase)
+        c.restoreState()
 
 
 class CheckItem(Flowable):
@@ -222,10 +267,24 @@ def knowledge_story(data: dict, st: dict) -> list:
             else:
                 story.append(heading)
 
+        if section['id'] == 'u9':
+            story.extend([
+                PageBreak(), p("U9 / TELLING THE TIME", st['eyebrow']),
+                p("看钟面，读时间", st['chapter'], True),
+                p("深色短针指小时，绿色长针指分钟。先看时针走过了几，再数分针走了几个大格。", st['body']),
+                p("过了几分用 past，差几分用 to", st['section'], True),
+                ClockRow([("2:10", "ten past two"), ("2:30", "half past two"), ("2:50", "ten to three")]),
+                p("一刻钟是 15 分钟。观察时针在 4 和 5 之间怎样移动。", st['section'], True),
+                ClockRow([("4:15", "a quarter past four"), ("4:30", "half past four"), ("4:45", "a quarter to five")]),
+                p("自己画长短针，再填数字时间", st['section'], True),
+                ClockRow([(None, "five past seven"), (None, "a quarter to nine"), (None, "ten to one")]),
+                Spacer(1, 12), p("画完再核对。三个钟面从左到右是 7:05、8:45、12:50。", st['small']),
+            ])
+
     references = data.get("references", [])
     if references:
         story += [Spacer(1, 15), p("资料说明与核对来源", st["section"], True)]
-        story += [p("单元范围与重点据公开目录和原页朗读核对；配套例句、题目和听力录音为自编复习练习。完整词表与校考要求请结合课本及老师说明。", st["small"])]
+        story += [p(data["source_note"], st["small"])]
         for reference in references:
             url = reference["url"]
             story.append(p(reference["label"], st["tiny"], True))
