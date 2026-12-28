@@ -59,6 +59,7 @@ def document(path: Path, story: list, title: str, header: str, kind: str) -> Non
 
 def knowledge_story(data: dict, st: dict) -> list:
     semester, kind, scope = labels(data)
+    self_checks = []
     story = [p(f'TERM REVIEW / {scope}', st['eyebrow']),
              p(f'英语{kind}知识点梳理', st['title'], True),
              p(f'{semester} · {scope}', st['chapter'], True),
@@ -87,11 +88,23 @@ def knowledge_story(data: dict, st: dict) -> list:
         story += [PageBreak(), p(section['id'].upper(), st['eyebrow']), p(section['title'], st['chapter'], True)]
         for block in section['blocks']:
             heading = p(block['title'], st['section'], True)
+            if block.get('self_check'):
+                prompt, solution = block['items']
+                self_checks.append((section['title'], solution))
+                story.append(KeepTogether([heading, box(prompt, st['body']),
+                                           WritingLine(), WritingLine()]))
+                continue
             items = [p('- ' + text, st['body']) for text in block['items']]
             story.append(KeepTogether([heading, *items[:1]]))
             story.extend(items[1:])
+    if self_checks:
+        story += [PageBreak(), p('CHECK YOUR WORK', st['eyebrow']),
+                  p('单元自测参考答案', st['chapter'], True)]
+        for title, answer in self_checks:
+            story.append(KeepTogether([p(title, st['section'], True), p(answer, st['body'])]))
     if data.get('references'):
-        story += [PageBreak(), p('资料说明与核对来源', st['chapter'], True),
+        story += [Spacer(1, 15) if self_checks else PageBreak(),
+                  p('资料说明与核对来源', st['section' if self_checks else 'chapter'], True),
                   p(data['source_note'], st['small'])]
         for reference in data['references']:
             story.append(p(reference['label'], st['section'], True))

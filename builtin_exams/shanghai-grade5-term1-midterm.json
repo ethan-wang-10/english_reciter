@@ -4,59 +4,56 @@
   "term": 1,
   "name": "上海五年级上册英语 · U1-U4 期中自测（含听力）",
   "scope": "U1-U4",
-  "edition": "上海教育出版社·义务教育教科书（五·四学制）英语五年级上册，2026新版；目录与用户确认单元匹配，未独立核验版权页月次印次。",
+  "edition": "上海教育出版社《英语》五年级上册（五·四学制）",
   "description": "40 道固定题：10 道听力选择、12 道语法填空、8 道句型转换、10 道阅读选择，建议 45 分钟完成。",
-  "source_note": "自编复习材料，单元和主题词与公开目录核对；例句、题目、短文及录音稿均为原创。完整词表和校考范围以课本及老师要求为准。",
+  "source_note": "U1 核对了五上《英语 教学参考资料》样章及配套练习。U2-U4 依据数字教材。例句、任务、试题和录音均为自编。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade5-term1-midterm-review.pdf",
-  "exam_file": "shanghai-grade5-term1-midterm.pdf",
+  "source_file": "shanghai-grade5-term1-midterm-review-v2.pdf",
+  "exam_file": "shanghai-grade5-term1-midterm-v2.pdf",
   "knowledge": {
     "title": "上海五年级上册英语 U1-U4 期中知识点梳理",
-    "intro": "按五·四学制新版教材 U1-U4 目录的主题、词汇与核心结构整理。先掌握社团计划、游戏指令、植物特点和动物相关表达，再完成原创配套练习。列出的词汇是已核对重点，并非教材完整默写表；本套期中范围为 U1-U4，学校要求不同时以教师通知为准。",
+    "intro": "从四件事开始复习。看海报选社团，给同伴讲游戏规则，画一张植物海报，再写一则动物观察日记。每个单元先读例句，遮住核对提示，自己试一遍。",
     "sections": [
       {
         "id": "u1",
         "title": "U1 Clubs in our school · 学校社团",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "读社团海报 · 课本第 9-16 页，结合 U1 教参",
             "items": [
-              "gardening 园艺；photography 摄影；art 美术；storytelling 讲故事；pottery 陶艺。",
-              "配套搭配：join the gardening club 加入园艺社团；take photos 拍照；tell stories 讲故事；make a bowl 做一只碗。",
-              "说清社团名称和具体活动：photography 是摄影这项活动，photograph / photo 可指一张照片。"
+              "看清社团、年级、星期、地点和活动。gardening 园艺，storytelling 讲故事，join 加入，take photos 拍照，view 景色，moment 时刻。",
+              "海报写着 Photo Club / Grades 4-5 / Thursday / Garden。五年级的同学周四有空，就可以去花园参加活动。"
             ]
           },
           {
-            "title": "目录核心结构：I am going to ...",
+            "title": "说出计划和理由",
             "items": [
-              "be going to + 动词原形，表达计划或打算。I 用 am，he / she / it 用 is，we / you / they 用 are。",
-              "原创例句：I am going to join the pottery club. We are going to grow flowers.",
-              "基础变式复习：She is not going to take photos. / Is she going to take photos?",
-              "常见缩写：I am = I'm；she is = she's；we are = we're；is not = isn't；are not = aren't。"
+              "What club are you going to join? 先用 I am going to 或 I’m going to 说计划，再用 because 说理由。",
+              "I am going to join the Photo Club because I like taking photos. 想说“加入社团”，用 join the club。",
+              "I 用 am，she 用 is，we 用 are。She isn’t going to draw. 改问句先把 is 提到前面。Is she going to draw?"
             ]
           },
           {
-            "title": "易错点与检查",
+            "title": "语音与词形 · ph 和比较级",
             "items": [
-              "going to 后用动词原形：She is going to tell a story. 不写成 to tells 或 to telling。",
-              "不要漏掉 be：I am going to join ...；不能只写 I going to join ...。",
-              "join 后可接社团名称；不要写 join to the club。"
+              "photo、phone、elephant 里的 ph 都读 /f/。也可以听出它在词首还是词中。",
+              "两件事相比可用 than。easy 变 easier，funny 变 funnier，nice 变 nicer。Drawing a leaf is easier for me than drawing a tree."
             ]
           },
           {
-            "title": "原创表达任务：我的社团计划",
+            "title": "项目 · 记录一张社团照片",
             "items": [
-              "按“喜欢什么 → 想参加哪个社团 → 打算做什么 → 活动时间”组织三到四句。",
-              "原创示例：I like taking photos. I am going to join the photography club. I am going to take photos of plants on Friday.",
-              "读活动表时分清社团、人物、日期和计划；不要把朋友的计划写成自己的计划。"
+              "选一张照片，写日期、做的事、遇到的困难和同伴的帮助。可以用 How about ...? 提建议，用 I’d like to give it a try. 表示愿意试一试。",
+              "26 September. My picture is too dark. Lin shows me a sunny spot. I am going to try again there."
             ]
           },
           {
-            "title": "目录语音线索：ph",
+            "title": "单元自测 · 挑一个合适的社团",
             "items": [
-              "ph 在 photography 等词中通常发 /f/，不要拆成 /p/ 和 /h/。",
-              "词的完整读音和重音应跟随本版课本录音；看到相同字母组合时仍需结合具体单词核对。"
-            ]
+              "小安只在周二有空。Art Club 在周二，Photo Club 在周五。她喜欢画花。用 I’m going to 和 because 说出计划，再写出 easy 的比较级。",
+              "核对时看时间和兴趣能否同时满足。I’m going to join the Art Club because I like drawing flowers. 比较级为 easier。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -65,44 +62,40 @@
         "title": "U2 Traditional games · 传统游戏",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "看动作认游戏 · 课本第 17-24 页",
             "items": [
-              "traditional 传统的；Chinese yo-yo 空竹；kite-flying 放风筝；dragon dance 舞龙。",
-              "tug of war 拔河；hopscotch 跳房子。结合图片、动作与规则辨认游戏。",
-              "原创配套搭配：fly a kite；do the dragon dance；play with a Chinese yo-yo；play hopscotch。"
+              "traditional 传统的，Chinese yo-yo 空竹，kite-flying 放风筝，dragon dance 舞龙，tug of war 拔河。play with a Chinese yo-yo 和 fly a kite 都表示具体动作。",
+              "游戏会上，stamp 可表示盖章，prize 是奖品。动作指令里还会听到 straight 笔直的、action 动作、pace 步速。"
             ]
           },
           {
-            "title": "目录核心结构：祈使句 (Do) ...",
+            "title": "给同伴下指令",
             "items": [
-              "肯定祈使句通常以动词原形开头，用来给指令或提出请求，主语 you 常省略。",
-              "原创例句：Hold the rope. Stand behind the line. Please wait for your turn.",
-              "否定祈使句用 Do not / Don't + 动词原形：Don't run near the road.",
-              "Please 可用于礼貌请求：Please close the gate. 配套复习 Let's + 动词原形：Let's play hopscotch."
+              "祈使句通常省略 you，直接用动词原形开头。Hold the rope. Stand up straight. Please wait for the signal.",
+              "禁止做某事用 Don’t 或 Do not 加动词原形。Don’t pull yet. 邀请大家一起做时用 Let’s play tug of war."
             ]
           },
           {
-            "title": "易错点与检查",
+            "title": "语音与交际 · ar",
             "items": [
-              "指令开头不用第三人称单数形式：Stand here. 不写 Stands here.。",
-              "Don't 后用动词原形：Don't pull the rope yet. 不写 Don't pulls ...。",
-              "看清肯定与否定指令：Touch ... 与 Do not touch ... 的要求相反，听力中不能漏听 not。"
+              "读 garden、park、arm，听 ar 的发音。英式读音常为 /ɑː/。读词时找出这一组共同的音。",
+              "同伴跟不上时可以说 Slow down, please. 再用 Let’s try again. 鼓励他。keep up with 表示跟上，lose control 表示失去控制。"
             ]
           },
           {
-            "title": "原创表达任务：说明一个游戏",
+            "title": "项目 · 教朋友玩一个传统游戏",
             "items": [
-              "按“游戏名称 → 准备物品 → 两三条规则 → 安全要求”介绍熟悉的传统游戏。",
-              "原创示例：Let's play tug of war. Take a long rope. Stand on two sides. Wait for the signal. Don't pull too early.",
-              "阅读与听力先找游戏名称，再抓物品、动作和顺序；遵守老师安排与场地规则。"
+              "说出名字和用具，再按顺序示范两个动作，最后提醒一条规则。介绍合作游戏时，说说为什么大家要保持相同步调。",
+              "Our game is the dragon dance. Hold the sticks. Move at the same pace. Don’t go too fast."
             ]
           },
           {
-            "title": "目录语音线索：ar",
+            "title": "单元自测 · 听清肯定和否定",
             "items": [
-              "ar 在 garden 中的读音可随英美口音略有差别：英音常为 /ɑː/，美音常带 /r/。",
-              "这里用 garden 核对本单元语音线索，不把所有含 ar 的词都套成同一读音。"
-            ]
+              "口令是 Stand behind the line. Don’t move yet. 现在能往前走吗？把 Run across the field. 改成禁止跑过场地的指令。",
+              "还不能走，yet 是“现在还”。可说 Don’t run across the field. 或 Do not run across the field."
+            ],
+            "self_check": true
           }
         ]
       },
@@ -111,45 +104,40 @@
         "title": "U3 Amazing plants · 奇妙的植物",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "观察植物的部位 · 课本第 25-32 页",
             "items": [
-              "stem 茎；soil 土壤；root 根；leaf 叶；water lily 睡莲；pine cone 松果；morning glory 牵牛花。",
-              "配套单复数复习：a leaf / three leaves；a root / many roots；a water lily / water lilies。",
-              "观察植物时区分名称与部位；pine cone 是松果，与种子有关，不是普通可食用水果的统称。"
+              "root 根，stem 茎，leaf 叶，soil 土壤。Roots take in water from the soil. 根从土壤里吸收水分。",
+              "water lily 睡莲，pine cone 松果，morning glory 牵牛花。一个变多个时，leaf 变 leaves，lily 变 lilies，cone 变 cones。"
             ]
           },
           {
-            "title": "目录核心结构：look(s) like ...",
+            "title": "看起来怎样，像什么",
             "items": [
-              "look like + 名词或名词短语，表示“看起来像……”。主语为第三人称单数时常用 looks like。",
-              "原创例句：This leaf looks like a fan. These leaves look like little fans.",
-              "区分两种结构：The leaf looks green. 用形容词描述外观；The leaf looks like a fan. 用名词说明像什么。",
-              "基础变式复习：This root does not look like a string. does not / doesn't 后用 look 原形。"
+              "描述外观用 look 加形容词。The leaf looks thin. 说明像什么用 look like 加名词。The leaf looks like a little boat.",
+              "先找主语。One flower looks like a bell. Two flowers look like bells. 否定时说 This flower doesn’t look like a bell."
             ]
           },
           {
-            "title": "易错点与检查",
+            "title": "语音与阅读 · ow 和 ou",
             "items": [
-              "单数主语检查 -s：The leaf looks like a fan.；复数主语用 look：The leaves look like fans.。",
-              "like 后接所比较的事物：looks like a plate；不要写成 looks like green。",
-              "leaf 的复数是 leaves；lily 的复数是 lilies。soil 表示土壤时通常作为不可数名词使用。"
+              "flower、brown 中的 ow 与 out、cloud 中的 ou 都可以读 /aʊ/。比较 flower 和 snow，试着读出差别。",
+              "读植物和天气的小短文时，把植物名称、开合时间、天气配成一组。react to 表示对某事作出反应，protect 表示保护。"
             ]
           },
           {
-            "title": "原创表达任务：植物观察卡",
+            "title": "项目 · 做一张植物海报",
             "items": [
-              "按“名称 → 生长环境 → 根茎叶特点 → 像什么”记录，不凭一张图片猜所有植物的生活环境。",
-              "原创示例：This plant has a long stem and green leaves. The leaves look like little fans.",
-              "原创基础例句：The roots take in water from the soil. The water lily grows in water. The morning glory climbs up a fence.",
-              "听介绍时分清 plant、part、place 三类信息；阅读两种植物的比较时分别标记各自特点。"
+              "画一株植物，标出根、茎和叶。用两句介绍生长地点，再用一句说明形状。",
+              "This is a water lily. It grows in a pond. Its leaves look like green plates."
             ]
           },
           {
-            "title": "目录语音线索：ow / ou",
+            "title": "单元自测 · 给两张照片配文字",
             "items": [
-              "ow 在 flower 中、ou 在 out 中都包含 /aʊ/ 这一双元音。",
-              "同一字母组合可能有其他读音，例如 snow 中的 ow 与 flower 不同；不要只看字母组合就机械套读。"
-            ]
+              "A leaf ____ (look) like a fan. 把整句改成复数。再选出和 flower 中 ow 读音相同的词，out 还是 snow？",
+              "第一空是 looks。复数句可写 Leaves look like fans. 读音相同的是 out。检查 leaves 后的 look 有没有误加 s。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -158,44 +146,40 @@
         "title": "U4 Together with animals · 与动物相处",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "读动物观察记录 · 课本第 33-40 页",
             "items": [
-              "tiger 老虎；lion 狮子；whale 鲸；giraffe 长颈鹿；panda 熊猫；hippo 河马；elephant 大象。",
-              "protect 保护；safari park 野生动物园。结合图片辨认动物，阅读时关注住所、外形与保护要求。",
-              "原创配套表达：protect animals 保护动物；watch animals 观察动物；stay on the bus 留在巴士上。"
+              "safari park 野生动物园，tour 游览，keeper 饲养员，get close to 靠近，dive 潜水。",
+              "tiger 老虎，lion 狮子，giraffe 长颈鹿，whale 鲸，panda 熊猫，hippo 河马。读日记要把动物、年龄、外形和学会的动作一一对应。"
             ]
           },
           {
-            "title": "目录核心结构：feel / look / taste + 形容词",
+            "title": "用 feel、look、taste 描写",
             "items": [
-              "feel 后接形容词说明感受，look 后接形容词说明外观，taste 后接形容词说明味道。",
-              "原创例句：I feel excited. The giraffe looks tall. The apples taste sweet.",
-              "与上一单元比较：The tiger looks strong. 用形容词；The cloud looks like a tiger. 用 like + 名词。",
-              "基础复习：主语为第三人称单数时留意 feels、looks、tastes；复数主语通常用 feel、look、taste。"
+              "人有什么感受用 feel，外观看上去如何用 look，食物尝起来如何用 taste。后面用形容词。I feel excited. The cub looks small. The pears taste sweet.",
+              "单数主语要检查 feels、looks、tastes。区分 The cloud looks soft. 和 The cloud looks like a sheep. 后一句的 like 后面跟名词。"
             ]
           },
           {
-            "title": "易错点与检查",
+            "title": "语音与阅读 · ear、ere 和 air",
             "items": [
-              "这些结构中用形容词：feel happy、look strong、taste sweet；不要写 feel happily 或 taste sweetly。",
-              "联系句意选动词：人表达感受用 feel，外观描述可用 look，描述食物味道用 taste。",
-              "用 taste 的原创例句是食物语境；观察动物和植物时不能靠触摸野生动物或品尝不认识的植物来判断。"
+              "wear 的 ear、there 的 ere、hair 的 air 在常见英式读音中都读 /eə/。hear 与 wear 的元音不同。",
+              "Not all the birds are pink. 表示并非所有鸟都是粉色。读到 not all 时，留意有没有例外。"
             ]
           },
           {
-            "title": "原创表达任务：参观与保护",
+            "title": "项目 · 写一则观察日记",
             "items": [
-              "按“看见什么动物 → 外形或动作 → 我的感受 → 怎样保护它们”组织简短介绍。",
-              "原创示例：We watch the giraffes from the bus. They look tall. I feel excited. We follow the park rules and keep the park clean.",
-              "读参观说明时关注 do / don't；听人物感受时，区分 happy、excited、afraid、worried 等词。"
+              "先写日期、天气，再写看到什么、动物在做什么及自己的感受。用亲眼见到的细节，不猜动物的想法。",
+              "Sunday, 12 October. Sunny. A baby hippo is learning to dive. It looks small beside its mother. I feel happy to see it."
             ]
           },
           {
-            "title": "目录语音线索：ear / ere / air",
+            "title": "单元自测 · 选动词，再说理由",
             "items": [
-              "ear 在 wear、ere 在 there、air 在 hair 中可读为相近的音：英音常为 /eə/，美音常带 /r/。",
-              "只用已列示例辨认这组音；hear 的 ear 与 wear 不同，不把所有 ear 都读成同一种音。"
-            ]
+              "从 feel、look、taste 中选词并变化。The giraffe ____ tall. I ____ excited. The apple ____ sweet. 哪一句写的是人的心情？",
+              "依次填 looks、feel、tastes。第二句写人的心情。第一句看外形，第三句说味道，主语都是第三人称单数。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -204,21 +188,31 @@
         "title": "U1-U4 综合自查",
         "blocks": [
           {
-            "title": "结构与词形清单",
+            "title": "读一张周三活动单",
             "items": [
-              "计划：主语 + am / is / are + going to + 动词原形。",
-              "指令：动词原形开头；否定用 Do not / Don't + 动词原形。",
-              "像什么：look(s) like + 名词；外观、感受、味道：look / feel / taste + 形容词。",
-              "复数与主谓一致：leaf → leaves；lily → lilies；This leaf looks ... / These leaves look ...。"
+              "周三下午，园艺社和美术社都在 3:30 开始。园艺社在花园观察树叶，美术社在 201 室画小动物。课后同学们在校门口集合。",
+              "Mia wants to take photos of leaves. Which club is she going to join? Where should she go at 3:30?"
             ]
           },
           {
-            "title": "做题与表达清单",
+            "title": "改一条提醒",
             "items": [
-              "填空只写空缺部分；句型转换写完整句子，保留原句的时间、地点与其他有效信息。",
-              "阅读先找人物、活动、地点、时间和指令；每一题回到短文找证据，不能凭生活印象猜答案。",
-              "我能介绍一个社团计划、说明一个游戏、描述一株植物，并说出参观动物时的感受和规则。",
-              "本套模拟卷不等于学校试卷，也不是课本完整词汇表；错题复习后再回课本核对词形和读音。"
+              "同学正在花园观察植物。把 Pick the flowers. 改成一条禁止摘花的提醒。再用 Please 开头说“请站在小路上”，小路用 path。"
+            ]
+          },
+          {
+            "title": "写两条记录",
+            "items": [
+              "在纸上画一片像扇子的叶子，再画两片。用 This leaf 和 These leaves 各写一句。",
+              "美术社的同学画了一只可爱的小动物。用 It looks ... 描述它，再用 I feel ... 说说你的心情。"
+            ]
+          },
+          {
+            "title": "核对思路",
+            "items": [
+              "Mia 要拍树叶，应在 3:30 去花园。She is going to join the Gardening Club. 两个社团同时开始，要靠活动内容来选。",
+              "Don’t pick the flowers. Please stand on the path. 提醒同伴时注意肯定和否定的方向。",
+              "This leaf looks like a fan. These leaves look like fans. 也可以写 It looks cute. I feel happy. 前两句用名词作比喻，后两句用形容词。"
             ]
           }
         ]
@@ -228,19 +222,31 @@
         "title": "听力练习与答题方法",
         "blocks": [
           {
-            "title": "听前与听中",
+            "title": "听之前 · 给问题做标记",
             "items": [
-              "听前读题：先明确要找社团、游戏、植物部位、地点，还是人物感受。",
-              "听中抓人、事、地、时间；特别留意 not、going to 及命令中的动词，避免听反要求。",
-              "同一段可能有两个活动或两个人物，先确认问题问谁，再匹配对应信息。"
+              "听社团安排时写下人名和星期，听运动指令时圈出题目问的是“该做”还是“不能做”。",
+              "遇到植物和动物介绍时，先看选项是在比较地点、形状、行动还是感受。每段正常语速朗读两遍。"
             ]
           },
           {
-            "title": "听后与跟读",
+            "title": "听第一遍 · 只记关键词",
             "items": [
-              "录音用正常语速，每段朗读两遍，中间留 2 秒；可按需要重复播放。",
-              "先独立选答案，再交卷核对解析与录音稿；用自己的话复述关键信息。",
-              "跟读发音时回到本版课本语音栏核对。此套原创听力重点训练信息提取，并不替代完整课文录音。"
+              "试着在纸上分成三列，写下人物、活动和地点。不同人物分行，别把同伴的社团填到主角身上。",
+              "第二遍核对 not、yet、but 和具体时间。听到后一句更改安排时，用箭头标出最后的决定。"
+            ]
+          },
+          {
+            "title": "两人练习 · 请同伴朗读两遍",
+            "items": [
+              "Lily likes drawing, but she is going to join the Gardening Club on Friday. She wants to grow a flower for her mum. Her brother is going to the Art Club on Tuesday.",
+              "合上手册听一遍。Lily 准备参加哪个社团？在星期几？为什么？哥哥或弟弟又是哪天参加活动？"
+            ]
+          },
+          {
+            "title": "听后核对",
+            "items": [
+              "Lily 周五去园艺社，想给妈妈种一朵花。她的兄弟周二去美术社。喜欢画画是背景信息，听到 but 后要留意真正的计划。",
+              "复述时试着用上 going to 和 because。把自己第一次漏掉的词写下来，再听一次。"
             ]
           }
         ]
@@ -249,16 +255,12 @@
   },
   "references": [
     {
-      "label": "五·四学制五年级上册公开教材目录与核心结构（预览第 4-5 页）",
-      "url": "https://www.scribd.com/document/1056608444/沪教版-五年级上册英语教材"
-    },
-    {
-      "label": "上海教育出版社官方教材目录",
+      "label": "上海教育出版社教材目录",
       "url": "https://www.seph.com.cn/textbook"
     },
     {
-      "label": "出版社五年级上册新版封面（2024 审核；上传日期不等于出版版次）",
-      "url": "https://3wm.seph.com.cn/Uploads/2026-09-01/7642fcf65fd642e68219d41ad20ba21e.jpg"
+      "label": "教师专业发展知识服务网 · 小学英语五年级上册",
+      "url": "https://www.iseph.com/"
     }
   ],
   "reading_passages": [
@@ -277,32 +279,32 @@
     {
       "id": "l01",
       "type": "listening_choice",
-      "prompt": "听录音，选择 Tom 打算参加的社团。",
+      "prompt": "听录音，Tom 最后打算在哪一天参加哪个社团？",
       "english": "Listening 1",
-      "chinese": "听录音，选择 Tom 打算参加的社团。",
+      "chinese": "听录音，Tom 最后打算在哪一天参加哪个社团？",
       "options": [
         {
           "id": "a",
-          "text": "The gardening club."
+          "text": "The photo club on Friday."
         },
         {
           "id": "b",
-          "text": "The art club."
+          "text": "The art club on Friday."
         },
         {
           "id": "c",
-          "text": "The pottery club."
+          "text": "The art club on Tuesday."
         },
         {
           "id": "d",
-          "text": "The photography club."
+          "text": "The photo club on Tuesday."
         }
       ],
       "answer": "c",
-      "listening_text": "Tom likes making things with his hands. He is going to join the pottery club on Tuesday. His sister is going to join the photography club on Thursday.",
-      "audio_file": "shanghai-grade5-term1-midterm-normal/listen-01.wav",
-      "explanation": "Tom打算周二参加陶艺社团；周四参加摄影社团的是他的姐姐或妹妹。",
-      "translation": "Tom喜欢动手制作东西。他打算周二参加陶艺社团。他的姐姐或妹妹打算周四参加摄影社团。"
+      "listening_text": "Tom wants to take photos of his school. The photo club meets on Friday, but Tom has a swimming lesson then. He is free on Tuesday. He is going to join the art club that day because he likes drawing, too.",
+      "audio_file": "shanghai-grade5-term1-midterm-normal/listen-01-review-v2.wav",
+      "explanation": "先听 but 后面的安排。周五 Tom 有游泳课，周二有空，最后决定去美术社。",
+      "translation": "Tom 想为学校拍照。摄影社周五活动，但他那天有游泳课。他周二有空，打算参加美术社，因为他也喜欢画画。"
     },
     {
       "id": "l02",
@@ -601,26 +603,26 @@
     {
       "id": "q13",
       "type": "fill_blank",
-      "prompt": "They are ________ (go) to make bowls in the pottery club.",
+      "prompt": "Drawing one leaf is ________ (easy) than drawing a whole tree.",
       "english": "Question 13",
       "chinese": "语法填空",
-      "answer": "going",
+      "answer": "easier",
       "accepted_answers": [
-        "going"
+        "easier"
       ],
-      "explanation": "本句表达打算，结构为are going to + 动词原形。"
+      "explanation": "than 表示两项比较。easy 以辅音字母加 y 结尾，先把 y 变成 i，再加 er。"
     },
     {
       "id": "q14",
       "type": "fill_blank",
-      "prompt": "________ (Close / Closes) the gate, please.",
+      "prompt": "________ (Keep / Keeps) the same pace in the dragon dance, please.",
       "english": "Question 14",
       "chinese": "语法填空",
-      "answer": "Close",
+      "answer": "Keep",
       "accepted_answers": [
-        "Close"
+        "Keep"
       ],
-      "explanation": "祈使句通常以动词原形开头，这里选Close。"
+      "explanation": "给同伴下指令，用动词原形 Keep 开头。keep the same pace 表示保持相同的步速。"
     },
     {
       "id": "q15",
@@ -638,14 +640,14 @@
     {
       "id": "q16",
       "type": "fill_blank",
-      "prompt": "Let's ________ (play) hopscotch.",
+      "prompt": "We have a long rope. Let's ________ (play) tug of war.",
       "english": "Question 16",
       "chinese": "语法填空",
       "answer": "play",
       "accepted_answers": [
         "play"
       ],
-      "explanation": "配套基础复习：Let's后使用动词原形play。"
+      "explanation": "Let’s 后用动词原形。长绳提示大家要玩拔河。"
     },
     {
       "id": "q17",
@@ -662,14 +664,14 @@
     {
       "id": "q18",
       "type": "fill_blank",
-      "prompt": "These water lily leaves look ________ (like / likes) round plates.",
+      "prompt": "The roots take ________ (in / off) water from the soil.",
       "english": "Question 18",
       "chinese": "语法填空",
-      "answer": "like",
+      "answer": "in",
       "accepted_answers": [
-        "like"
+        "in"
       ],
-      "explanation": "look like中的like不随主语变化；leaves为复数，前面的动词用look。"
+      "explanation": "take in water 是吸收水分。句子在介绍根的作用。"
     },
     {
       "id": "q19",
@@ -698,14 +700,14 @@
     {
       "id": "q21",
       "type": "fill_blank",
-      "prompt": "The giraffe ________ (look / looks) tall.",
+      "prompt": "The young hippo ________ (look / looks) small beside its mother.",
       "english": "Question 21",
       "chinese": "语法填空",
       "answer": "looks",
       "accepted_answers": [
         "looks"
       ],
-      "explanation": "The giraffe是第三人称单数，动词用looks；tall是描述外观的形容词。"
+      "explanation": "主语是单数，look 用 looks。small 是形容词，直接说明外形。"
     },
     {
       "id": "q22",
@@ -722,27 +724,27 @@
     {
       "id": "q23",
       "type": "rewrite",
-      "prompt": "I am going to join the pottery club.（改为否定句）",
+      "prompt": "I am going to join the Photo Club on Thursday.（改为否定句，保留日期）",
       "english": "Question 23",
       "chinese": "句型转换",
-      "answer": "I am not going to join the pottery club.",
+      "answer": "I am not going to join the Photo Club on Thursday.",
       "accepted_answers": [
-        "I am not going to join the pottery club.",
-        "I'm not going to join the pottery club."
+        "I am not going to join the Photo Club on Thursday.",
+        "I'm not going to join the Photo Club on Thursday."
       ],
-      "explanation": "在be动词am后加not；I am可缩写为I'm，其余有效信息保留。"
+      "explanation": "在 am 后加 not。on Thursday 仍保留在句末。"
     },
     {
       "id": "q24",
       "type": "rewrite",
-      "prompt": "She is going to take photos.（改为一般疑问句）",
+      "prompt": "I'm going to join the Art Club because I like drawing.（就原因提问，用 Why are you 开头）",
       "english": "Question 24",
       "chinese": "句型转换",
-      "answer": "Is she going to take photos?",
+      "answer": "Why are you going to join the Art Club?",
       "accepted_answers": [
-        "Is she going to take photos?"
+        "Why are you going to join the Art Club?"
       ],
-      "explanation": "把is移到主语she前，going to take photos保持不变。"
+      "explanation": "because 引出理由，提问用 Why。人称由 I 改成 you，am 相应改为 are。"
     },
     {
       "id": "q25",
@@ -760,14 +762,15 @@
     {
       "id": "q26",
       "type": "rewrite",
-      "prompt": "Stand behind the line.（用 Please 开头，改为礼貌的祈使句）",
+      "prompt": "The team moves too fast.（用 slow down 和 please 写一句指令，以 Slow 开头，please 放在句末）",
       "english": "Question 26",
       "chinese": "句型转换",
-      "answer": "Please stand behind the line.",
+      "answer": "Slow down, please.",
       "accepted_answers": [
-        "Please stand behind the line."
+        "Slow down, please.",
+        "Slow down please."
       ],
-      "explanation": "题目要求以Please开头，后接动词原形stand和原来的地点信息。"
+      "explanation": "slow down 表示放慢速度。指令用动词原形开头，please 置于句末。"
     },
     {
       "id": "q27",
@@ -851,31 +854,31 @@
     {
       "id": "q32",
       "type": "reading_choice",
-      "prompt": "阅读原创短文，选择正确答案。\n\nA school club afternoon\nOn Friday afternoon, Class Five has a club fair. Lily is going to join the gardening club because she likes growing plants. Leo is going to join the photography club. He wants to take photos of the school garden. Nora likes pottery. She is going to make a small bowl.\nBefore the clubs open, a teacher shows the children the hopscotch area. She says, 'Wait behind the white line. Watch the child in front of you. Then take your turn.' The club activities start at one thirty and finish at three o'clock.\nWords: club fair 社团展示活动；area 区域；take your turn 轮到你时再进行。\n\nWhat does Lily like doing?",
+      "prompt": "阅读原创短文，选择正确答案。\n\nA school club afternoon\nOn Friday afternoon, Class Five has a club fair. Lily is going to join the gardening club because she likes growing plants. Leo is going to join the photography club. He wants to take photos of the school garden. Nora likes pottery. She is going to make a small bowl.\nBefore the clubs open, a teacher shows the children the hopscotch area. She says, 'Wait behind the white line. Watch the child in front of you. Then take your turn.' The club activities start at one thirty and finish at three o'clock.\nWords: club fair 社团展示活动；area 区域；take your turn 轮到你时再进行。\n\nWhy does Lily choose the gardening club?",
       "english": "Question 32",
-      "chinese": "What does Lily like doing?",
+      "chinese": "Why does Lily choose the gardening club?",
       "options": [
         {
           "id": "a",
-          "text": "Making bowls."
+          "text": "She wants to make a bowl."
         },
         {
           "id": "b",
-          "text": "Taking photos."
+          "text": "She loves telling stories."
         },
         {
           "id": "c",
-          "text": "Growing plants."
+          "text": "She likes growing plants."
         },
         {
           "id": "d",
-          "text": "Doing the dragon dance."
+          "text": "She wants to take photos."
         }
       ],
       "answer": "c",
-      "explanation": "Lily选择园艺社团，是因为she likes growing plants。",
+      "explanation": "because 后面说 Lily 喜欢种植。拍花园照片是 Leo 的计划。",
       "passage_id": "reading-a",
-      "question_text": "What does Lily like doing?"
+      "question_text": "Why does Lily choose the gardening club?"
     },
     {
       "id": "q33",
@@ -938,31 +941,31 @@
     {
       "id": "q35",
       "type": "reading_choice",
-      "prompt": "阅读原创短文，选择正确答案。\n\nA school club afternoon\nOn Friday afternoon, Class Five has a club fair. Lily is going to join the gardening club because she likes growing plants. Leo is going to join the photography club. He wants to take photos of the school garden. Nora likes pottery. She is going to make a small bowl.\nBefore the clubs open, a teacher shows the children the hopscotch area. She says, 'Wait behind the white line. Watch the child in front of you. Then take your turn.' The club activities start at one thirty and finish at three o'clock.\nWords: club fair 社团展示活动；area 区域；take your turn 轮到你时再进行。\n\nWhen do the club activities start?",
+      "prompt": "阅读原创短文，选择正确答案。\n\nA school club afternoon\nOn Friday afternoon, Class Five has a club fair. Lily is going to join the gardening club because she likes growing plants. Leo is going to join the photography club. He wants to take photos of the school garden. Nora likes pottery. She is going to make a small bowl.\nBefore the clubs open, a teacher shows the children the hopscotch area. She says, 'Wait behind the white line. Watch the child in front of you. Then take your turn.' The club activities start at one thirty and finish at three o'clock.\nWords: club fair 社团展示活动；area 区域；take your turn 轮到你时再进行。\n\nHow long do the club activities last?",
       "english": "Question 35",
-      "chinese": "When do the club activities start?",
+      "chinese": "How long do the club activities last?",
       "options": [
         {
           "id": "a",
-          "text": "At twelve o'clock."
+          "text": "Half an hour."
         },
         {
           "id": "b",
-          "text": "At one o'clock."
+          "text": "Two hours."
         },
         {
           "id": "c",
-          "text": "At three o'clock."
+          "text": "One hour."
         },
         {
           "id": "d",
-          "text": "At one thirty."
+          "text": "An hour and a half."
         }
       ],
       "answer": "d",
-      "explanation": "社团活动在one thirty开始，three o'clock是结束时间。",
+      "explanation": "活动从下午 1:30 到 3:00，先过半小时到两点，再加一小时，一共一个半小时。",
       "passage_id": "reading-a",
-      "question_text": "When do the club activities start?"
+      "question_text": "How long do the club activities last?"
     },
     {
       "id": "q36",

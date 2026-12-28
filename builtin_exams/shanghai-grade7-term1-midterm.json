@@ -4,42 +4,55 @@
   "term": 1,
   "name": "上海七年级上册英语 · Starter + U1-U3 期中自测（含听力）",
   "scope": "Starter + U1-U3",
-  "edition": "上海教育出版社《义务教育教科书（五·四学制）英语 七年级上册》，按 2024 年审核通过封面及用户提供的教材目录编写。",
+  "edition": "上海教育出版社《英语》七年级上册（五·四学制）",
   "description": "40 道固定题：10 道听力选择、12 道语法填空、8 道句型转换、10 道阅读选择。建议 50 分钟完成。",
-  "source_note": "单元主题和语法重点按所附教材目录核对。词汇为主题复习用词，试题、例句、短文和听力稿均为原创。学校考试范围以教师通知为准。",
+  "source_note": "Starter 核对了七上《英语教学参考资料》样章。U1 参考配套练习，U1-U3 对照数字教材及语法附录。练习均为自编。",
   "time_minutes": 50,
-  "source_file": "shanghai-grade7-term1-midterm-review.pdf",
-  "exam_file": "shanghai-grade7-term1-midterm.pdf",
+  "source_file": "shanghai-grade7-term1-midterm-review-v2.pdf",
+  "exam_file": "shanghai-grade7-term1-midterm-v2.pdf",
   "knowledge": {
     "title": "上海七年级上册英语 Starter + U1-U3 期中知识点梳理",
-    "intro": "期中范围为 Starter 和 U1-U3。先复习询问数量及词典用法，再练习双宾语与宾语补足语、had better 与 need、物主词和名词所有格。结合尝试新事物、面对困难和职业三类语境做听读练习。",
+    "intro": "从 Starter 的词义和数量问答出发，练习讲一次尝试、写一则日记、介绍一种职业。做自测时，先说出选择的理由，再看核对提示。",
     "sections": [
       {
         "id": "starter",
         "title": "Starter · English and English learning 英语与学习方法",
         "blocks": [
           {
-            "title": "目录重点：How many / How much",
+            "title": "读语境，查词典 · 课本第 2-11 页，结合 Starter 教参",
             "items": [
-              "How many + 可数名词复数：How many dictionaries are there on the desk?",
-              "How much + 不可数名词：How much time do you spend reading each day? 问价格也可用 How much：How much is the dictionary?",
-              "常见不可数名词：information、advice、homework。可说 a piece of advice、two pieces of information。"
+              "先判断词性，再对照词条和例句。We cross the road. 中 cross 是动词“穿过”。Dad looks cross. 中 cross 是形容词“生气的”。",
+              "right 和 write 同音，词义由句子决定。演员上台前听到 Break a leg! 是祝演出成功。I feel under the weather. 指身体不舒服。"
             ]
           },
           {
-            "title": "英式与美式用语",
+            "title": "英美表达与辨音",
             "items": [
-              "学会识别常见对应词：flat / apartment（公寓）、lift / elevator（电梯）、film / movie（电影）。写作时按语境选词，拼写风格尽量一致。",
-              "查词典先核对词性和释义，再看例句里的搭配。查不规则词形时回到词条原形，例如用 go 查 went。",
-              "遇到 a piece of cake 这样的习语，先看上下文。The quiz was a piece of cake. 表示小测很容易。"
+              "英国英语常说 flat、underground、ground floor，美国英语常说 apartment、subway、first floor。最后一组都指与地面相连的那层楼。",
+              "留意 centre / center 和 favourite / favorite 的拼写差别。跟读 sheep / ship、pen / pan，分辨 /iː/ 与 /ɪ/、/e/ 与 /æ/。"
             ]
           },
           {
-            "title": "语音和学习策略",
+            "title": "问数量，读懂数字",
             "items": [
-              "可用 ship / sheep、pen / pan 听辨元音。先听再跟读，注意元音长短和口形。",
-              "用自己的话记关键词，再遮住笔记复述。写下最容易混淆的词或句型，隔天重新测一次。"
+              "可数名词复数用 How many visitors ...? 不可数名词用 How much time ...? information、advice 和 homework 通常不可数。数条目时可用 How many pieces of advice ...?",
+              "读数时从右往左三位一组。32,000 读 thirty-two thousand，3,000,000 读 three million，25% 读 twenty-five per cent。具体数字后 thousand 和 million 不加 s。"
             ]
+          },
+          {
+            "title": "学习任务 · 从一则帖子提取例子",
+            "items": [
+              "读旅行分享时，把双语提示分成交通、游览和用餐三类。写一句自己用英语解决问题的经历，说明看到了什么、怎样帮到了你。",
+              "示例可写 I found the exit by reading an English sign. 再试着把今天学的词画成图、读出来或和同伴演一遍，隔天检查哪种练习帮助最大。"
+            ]
+          },
+          {
+            "title": "单元自测 · 解释选择的理由",
+            "items": [
+              "How ____ maps do we need? How ____ information is on the map? 读出 45,000。最后说说 I’m fine. 和 pay a fine 中 fine 的意思。",
+              "依次填 many、much。45,000 是 forty-five thousand。前一句表示身体好，后一处是名词“罚款”。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -48,28 +61,46 @@
         "title": "U1 Trying new things · 尝试新事物",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "听出新尝试 · 课本第 12-27 页",
             "items": [
-              "curious about 对……好奇，join a club 加入社团，make a model 制作模型，give up 放弃，try again 再试一次。",
-              "构词练习：invent → invention / inventor，create → creative。看空前后的搭配，判断需要名词还是形容词。",
-              "语音复习：用 cut / cart、cot / caught 跟读教材录音。不同口音的后一组元音可能不同。"
+              "be curious about 对……好奇，take up 开始从事，challenge 挑战，improve 改进，separate 分开，succeed 成功，be proud of 为……自豪。",
+              "先听说话人想尝试什么，再记录活动改变了什么。要了解细节，可以追问 Could you tell me more about the club?"
             ]
           },
           {
-            "title": "目录语法：双宾语 SVOO 与宾语补足语 SVOC",
+            "title": "双宾语 SVOO · 语法附录第 132 页",
             "items": [
-              "SVOO：Our coach showed us a new tool. us 是动作的接受者，a new tool 指展示的东西。show / give / send 常可改写成“物 + to + 人”，buy / make 常见“物 + for + 人”。",
-              "SVOC：The news made her happy. happy 补充说明 her 的状态。We call our robot Lucky. Lucky 说明宾语的名称。",
-              "用“谁收到什么”和“宾语是谁或变得怎样”两种问法来区分。make us a model 用了双宾语，make us proud 用了宾补。"
+              "Mia showed us a model. us 是接收者，a model 是展示的事物。show / give / send 常能改成“物 + to + 人”。",
+              "Leo made me a kite. 等于 Leo made a kite for me. buy 和 make 在为别人做事的语境中常用 for。"
             ]
           },
           {
-            "title": "听说阅读与写作",
+            "title": "宾语补足语 SVOC · 对比同一个动词",
             "items": [
-              "社团对话先听活动名称、地点和调整后的安排。读尝试新事物的故事时，标出第一次尝试、遇到的困难、改法和结果。",
-              "写一次亲身经历，可以用 Last month、At first、Then、In the end 串起经过。用一个具体行动说明自己学到了什么。",
-              "示例：At first, my paper bridge fell down. Then I folded the sides to make it stronger."
+              "The result made us proud. proud 描述 us 的感受。We named the robot Pip. Pip 是给机器人起的名字。",
+              "比较 She made us a model. 和 She made us happy. 前者问“为谁做了什么”，后者问“让谁怎么样”。"
             ]
+          },
+          {
+            "title": "语音与构词 · 识别复合词",
+            "items": [
+              "跟读 art /ɑː/、fun /ʌ/、talk /ɔː/、rock /ɒ/。用两个熟词理解新词，如 roof 和 top 合成 rooftop，skate 和 board 合成 skateboard。"
+            ]
+          },
+          {
+            "title": "项目 · 从一次失败写到下一步计划",
+            "items": [
+              "读故事时标出问题、尝试、转折和结果。写经历时用过去时交代做过什么，再给新尝试定时间和目标。",
+              "My paper tower fell down. I made the base wider. It stood for a minute. Next Friday I plan to test a taller tower."
+            ]
+          },
+          {
+            "title": "单元自测 · 区分两种句型",
+            "items": [
+              "Our coach gave us a challenge. It made us stronger. 哪句有两个宾语？把第一句换成带介词的句子。",
+              "第一句有双宾语，可改为 Our coach gave a challenge to us. 第二句的 stronger 补充说明 us 发生的变化。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -78,28 +109,46 @@
         "title": "U2 Strong mind · 坚强的心态",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "听懂困难与应对 · 课本第 28-43 页",
             "items": [
-              "accept 接受，face a difficulty 面对困难，feel nervous 感到紧张，ask for help 寻求帮助，keep practising 坚持练习。",
-              "读词义时看上下文。例如 She has a strong mind. 里的 strong 描述一个人的意志。",
-              "语音复习：用 full / fool 听辨短元音和长元音；跟读 about 的首音节和 bird 的重读音节。"
+              "deal with 应对，fear 害怕，belief 信念，instead of 代替，disappointment 失望，respond 回应，enter for 报名参加。",
+              "听人物访谈时记录“原来担心什么、做了什么、现在怎样”。问同伴看法可以说 What do you think of asking a friend for help?"
             ]
           },
           {
-            "title": "目录语法：had better 与 need",
+            "title": "给建议 · 语法附录第 133-134 页",
             "items": [
-              "had better + 动词原形给出较强的建议，常见缩写是 'd better。否定用 had better not + 动词原形：You had better not wait until Friday.",
-              "实义动词 need：She needs to practise. / She does not need to practise today. need 后有 to，第三人称单数按句型变化。",
-              "情态动词 need 常用于疑问或否定：Need I bring it? / You need not bring it. need not = needn't，后接原形，表示没有必要。"
+              "had better 加动词原形，缩写为 ’d better。You’d better talk to your coach. 否定把 not 放在 better 之后。You’d better not give up now.",
+              "读者要分清建议与禁止。You’d better not run. 是“最好别跑”。You mustn’t run. 是“不许跑”。"
             ]
           },
           {
-            "title": "日记与阅读",
+            "title": "有必要吗 · 两种 need",
             "items": [
-              "记一件有困难的事，可以按“发生了什么、当时的感受、采取的办法、学到什么”写。叙述过去的经历常用一般过去时。",
-              "示例：I felt nervous before the talk. I practised the first two lines with my friend, and it helped.",
-              "遇到问人物为何改变的问题，回到转折处找具体证据，再用自己的话概括。"
+              "情态动词 need 常出现在否定句中。You needn’t wait. 表示不必等。Need I stay? 可以回答 No, you needn’t.",
+              "实义动词要随主语变化。She needs to practise. 否定是 She doesn’t need to practise today. 留意 to 的位置。"
             ]
+          },
+          {
+            "title": "语音与词义 · 结合上下文判断",
+            "items": [
+              "about 的首音节 /ə/，world 的元音 /ɜː/。对比 full /ʊ/ 和 fool /uː/。strong wind 指风大，a strong mind 形容意志坚定。"
+            ]
+          },
+          {
+            "title": "项目 · 把经历写成日记",
+            "items": [
+              "用过去时写经过，给情绪找一个具体原因。再把同伴的建议和下一步行动接起来。",
+              "Monday. I missed my first shot and felt upset. My teammate showed me how to stand. I tried again and scored. Tomorrow I’ll practise with her."
+            ]
+          },
+          {
+            "title": "单元自测 · 不必还是最好别",
+            "items": [
+              "“明天不必来”用 needn’t 表达。“你最好别熬夜”用 had better 表达。最后把 She needs to wait. 改成否定句。",
+              "You needn’t come tomorrow. You had better not stay up late. She doesn’t need to wait. 三个句子中的否定位置不同。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -108,28 +157,46 @@
         "title": "U3 Jobs · 职业",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "从工作内容猜职业 · 课本第 44-59 页",
             "items": [
-              "job duty 工作职责，qualification 任职资格，deliver meals 送餐，prepare meals 准备餐食，work in a team 团队协作。",
-              "构词练习：teach → teacher，drive → driver，design → designer。写职业介绍时用动词短语说明工作内容。",
-              "语音复习：听教材录音辨认 boy、near、hair、tour 中的元音组合。"
+              "career 职业，architect 建筑师，engineer 工程师，designer 设计师，photographer 摄影师，deliver 递送，customer 顾客，training 培训。",
+              "听工作坊或访谈时分开记录 duties 日常职责与 qualifications 任职条件。拍照片是工作内容，善于沟通是能力。"
             ]
           },
           {
-            "title": "目录语法：物主形容词、物主代词和名词所有格",
+            "title": "谁的东西 · 语法附录第 134-135 页",
             "items": [
-              "my / your / his / her / its / our / their 后面接名词。mine / yours / his / hers / ours / theirs 可独立使用。Her apron is blue. The blue apron is hers.",
-              "单数名词或不以 -s 结尾的复数名词加 's：the cook's hat、the children's bags。规则复数以 -s 结尾，只加撇号：the cooks' hats。",
-              "its 表示“它的”，it's 是 it is 或 it has 的缩写。whose 询问归属，区分 who's（who is / who has）。"
+              "物主词后接名词用 my、your、his、her、its、our、their。单独代替所属物可用 mine、yours、his、hers、ours、theirs。",
+              "Her camera is new. The new camera is hers. 用 Whose camera is this? 问归属。its 表所属，it’s 是 it is 或 it has 的缩写。"
             ]
           },
           {
-            "title": "从访谈到职业小短文",
+            "title": "名词所有格 · 先看人数",
             "items": [
-              "听招聘或访谈时分开记录岗位、日常职责和需要的能力。阅读工作故事时找动作顺序，以及每一步怎样帮助别人。",
-              "写作可用“职业名称 → 两项职责 → 所需能力 → 为什么重要”的顺序。",
-              "示例：A library assistant helps readers find books and keeps the shelves in order. This job needs patience and care."
+              "一人的工具写 the cook’s tools。两位厨师的帽子写 the cooks’ hats。复数没有以 s 结尾时仍加 ’s，如 the children’s drawings。",
+              "把所属关系放进实际句子。These are the designers’ plans. The plans are theirs. 注意复数词尾 s 后面那个撇号。"
             ]
+          },
+          {
+            "title": "语音与构词 · 工作和从业者",
+            "items": [
+              "跟读 joy /ɔɪ/、near /ɪə/、hair /eə/、tour /ʊə/，按课本录音辨音。design 变 designer，act 变 actor，art 变 artist。"
+            ]
+          },
+          {
+            "title": "项目 · 编一页职业小词典",
+            "items": [
+              "采访时可以问 What impressed you most about the job? 再按职业、职责、能力和价值组织短文。",
+              "A photographer takes pictures and chooses the best ones. She needs patience. Her photos help people remember special days."
+            ]
+          },
+          {
+            "title": "单元自测 · 根据所有者填空",
+            "items": [
+              "These are ____ (we) tools. Those are ____ (they). 两个建筑师合用一间办公室，把 the office of the two architects 写成所有格形式。",
+              "填 our 和 theirs。办公室可写 the two architects’ office。前两空看后面是否有名词，第三处先确定是两位。"
+            ],
+            "self_check": true
           }
         ]
       }
@@ -325,31 +392,32 @@
     {
       "id": "listen-07",
       "type": "listening_choice",
-      "prompt": "Which word pair did the speaker find today?",
+      "prompt": "What did the teacher mean by “Break a leg”?",
       "options": [
         {
           "id": "a",
-          "text": "Autumn and fall."
+          "text": "Take a rest."
         },
         {
           "id": "b",
-          "text": "Film and movie."
+          "text": "See a doctor."
         },
         {
           "id": "c",
-          "text": "Flat and apartment."
+          "text": "Walk more slowly."
         },
         {
           "id": "d",
-          "text": "Lift and elevator."
+          "text": "Do well in the show."
         }
       ],
       "answer": "d",
-      "explanation": "昨天学的是 flat / apartment，今天读故事发现的是 lift / elevator。",
-      "audio_file": "shanghai-grade7-term1-midterm-v1/listen-07.wav",
-      "listening_text": "A flat is called an apartment in American English. I learnt that yesterday. Today I found another pair while reading a story: a lift can also be called an elevator.",
+      "explanation": "结合上台前的场景、微笑和卡片上的 Good luck，Break a leg 是祝演出顺利的习语。",
+      "audio_file": "shanghai-grade7-term1-midterm-v1/listen-07-review-v2.wav",
+      "listening_text": "Just before the school play, my English teacher smiled and said, 'Break a leg!' I was surprised at first. Then I saw her holding a card that said, 'Good luck!' I smiled and walked onto the stage.",
       "english": "Question 7",
-      "chinese": "听力选择"
+      "chinese": "听力选择",
+      "translation": "学校演出前，英语老师微笑着对我说了句祝我演出顺利的习语。我看到她手中写着“祝你好运”的卡片，笑着走上了舞台。"
     },
     {
       "id": "listen-08",
@@ -465,48 +533,48 @@
     {
       "id": "fill-3",
       "type": "fill_blank",
-      "prompt": "The club leader gave a safety card ______ every new member.（填一个介词）",
-      "answer": "to",
+      "prompt": "After the show, I said I was under the weather. I felt ______ (ill / lucky).（根据习语的含义选词）",
+      "answer": "ill",
       "accepted_answers": [
-        "to"
+        "ill"
       ],
-      "explanation": "give someone something 可改为 give something to someone。",
+      "explanation": "under the weather 表示身体不舒服。结合 I felt 后面需要的形容词，选 ill。",
       "english": "Question 13",
       "chinese": "语法填空"
     },
     {
       "id": "fill-4",
       "type": "fill_blank",
-      "prompt": "We made a model bridge ______ our science teacher as a thank-you gift.（填一个介词）",
+      "prompt": "We made a model bridge ______ our science teacher as a gift.（用 to 或 for 填空）",
       "answer": "for",
       "accepted_answers": [
         "for"
       ],
-      "explanation": "表示“为某人制作某物”用 make something for someone。",
+      "explanation": "这里表示为老师制作一座桥的模型。make sb sth 可以改成 make sth for sb。",
       "english": "Question 14",
       "chinese": "语法填空"
     },
     {
       "id": "fill-5",
       "type": "fill_blank",
-      "prompt": "Seeing their bridge hold three books made the club members ______ (pride) of their work.（填所给词的适当形式）",
+      "prompt": "Our bridge held five books. The result made the team ______ (pride) of its work.",
       "answer": "proud",
       "accepted_answers": [
         "proud"
       ],
-      "explanation": "proud of their work 作宾语补足语，说明成员看见结果后的感受。be proud of 表示为……感到自豪。",
+      "explanation": "这里要说明 the team 的感受，用形容词作宾语补足语。pride 是名词，proud 是形容词。",
       "english": "Question 15",
       "chinese": "语法填空"
     },
     {
       "id": "fill-6",
       "type": "fill_blank",
-      "prompt": "Our club needs a ______ (design) to draw plans for the new model.（填所给词的适当形式）",
-      "answer": "designer",
+      "prompt": "The children took up roof gardening. Now they are very ______ (create / creative) with small spaces.",
+      "answer": "creative",
       "accepted_answers": [
-        "designer"
+        "creative"
       ],
-      "explanation": "a 后需单数可数名词，to draw plans 说明这里指负责画设计图的人。",
+      "explanation": "are very 后面需要形容词。creative 形容有创造力的人，create 是动词。",
       "english": "Question 16",
       "chinese": "语法填空"
     },
@@ -585,12 +653,12 @@
     {
       "id": "rewrite-1",
       "type": "rewrite",
-      "prompt": "We need three dictionaries for the project.（用 How many 对数量提问）",
+      "prompt": "We need three dictionaries for the project.（保留 we，用 How many 对数量提问）",
       "answer": "How many dictionaries do we need for the project?",
       "accepted_answers": [
         "How many dictionaries do we need for the project?"
       ],
-      "explanation": "How many 后接 dictionaries，主语 we 和实义动词 need 构成疑问句时用 do。",
+      "explanation": "dictionaries 可数，询问本数用 How many dictionaries。这里 need 是实义动词，用 do 提问。",
       "english": "Question 23",
       "chinese": "句型转换"
     },
@@ -609,12 +677,12 @@
     {
       "id": "rewrite-3",
       "type": "rewrite",
-      "prompt": "Lisa made her brother a paper kite.（用 for 改写，保留原意）",
-      "answer": "Lisa made a paper kite for her brother.",
+      "prompt": "The game was exciting. It made us feel happy.（只改第二句，去掉 feel，用形容词直接作宾语补足语）",
+      "answer": "It made us happy.",
       "accepted_answers": [
-        "Lisa made a paper kite for her brother."
+        "It made us happy."
       ],
-      "explanation": "make a paper kite for her brother 表示“给她弟弟做了一只纸风筝”。",
+      "explanation": "保留 It 和 made，us 是宾语，happy 直接补充说明 us 的感受。与 make us a kite 的两个宾语作比较。",
       "english": "Question 25",
       "chinese": "句型转换"
     },
@@ -659,12 +727,12 @@
     {
       "id": "rewrite-7",
       "type": "rewrite",
-      "prompt": "The red helmets belong to the bike repairers.（用名词所有格改写，以 They are 开头）",
+      "prompt": "The red helmets belong to the bike repairers.（用名词所有格改写，以 They are 开头，red 放在 helmets 前）",
       "answer": "They are the bike repairers' red helmets.",
       "accepted_answers": [
         "They are the bike repairers' red helmets."
       ],
-      "explanation": "repairers 是以 -s 结尾的复数，所有格为 repairers'。",
+      "explanation": "repairers 是以 s 结尾的规则复数，表示这些修车工的头盔时在 s 后加撇号。",
       "english": "Question 29",
       "chinese": "句型转换"
     },
@@ -828,31 +896,31 @@
     {
       "id": "reading-jobs-1",
       "type": "reading_choice",
-      "prompt": "Behind the Library Desk\n\nFor Careers Week, Class Seven interviewed Eva, a library assistant. Some students thought her main job was stamping books. Eva took them to a trolley beside the desk. It held books that readers had returned. “A book in the wrong place can be as hard to find as a lost one,” she said. She showed the class how she checked the label on each book before putting it back.\n\nEva also told them about a reader who could describe a bird but did not know its name. Instead of guessing, Eva asked where the reader had seen it and what its tail looked like. Then she brought two field guides. The reader compared the pictures and found the right one.\n\nAfter the visit, the students wrote two useful qualifications on a card for their job display. One was being careful with details. The other was asking clear questions.\n\nWhich books were on the trolley?",
+      "prompt": "Behind the Library Desk\n\nFor Careers Week, Class Seven interviewed Eva, a library assistant. Some students thought her main job was stamping books. Eva took them to a trolley beside the desk. It held books that readers had returned. “A book in the wrong place can be as hard to find as a lost one,” she said. She showed the class how she checked the label on each book before putting it back.\n\nEva also told them about a reader who could describe a bird but did not know its name. Instead of guessing, Eva asked where the reader had seen it and what its tail looked like. Then she brought two field guides. The reader compared the pictures and found the right one.\n\nAfter the visit, the students wrote two useful qualifications on a card for their job display. One was being careful with details. The other was asking clear questions.\n\nWhat does “returned” mean in the first paragraph?",
       "options": [
         {
           "id": "a",
-          "text": "Books on display for Careers Week."
+          "text": "Repaired at the desk."
         },
         {
           "id": "b",
-          "text": "Books about birds only."
+          "text": "Taken out for the first time."
         },
         {
           "id": "c",
-          "text": "Books Eva planned to buy."
+          "text": "Put in the wrong place."
         },
         {
           "id": "d",
-          "text": "Books that readers had returned."
+          "text": "Brought back to the library."
         }
       ],
       "answer": "d",
-      "explanation": "第一段用 books that readers had returned 说明推车里是读者归还的书。",
+      "explanation": "手推车上的书随即要按标签放回书架。结合这个动作可知，returned 在此表示读者把借走的书还回来了。",
       "passage_id": "reading-jobs",
-      "question_text": "Which books were on the trolley?",
+      "question_text": "What does “returned” mean in the first paragraph?",
       "english": "Question 36",
-      "chinese": "Which books were on the trolley?"
+      "chinese": "What does “returned” mean in the first paragraph?"
     },
     {
       "id": "reading-jobs-2",
@@ -969,6 +1037,16 @@
       "question_text": "What is the main purpose of the passage?",
       "english": "Question 40",
       "chinese": "What is the main purpose of the passage?"
+    }
+  ],
+  "references": [
+    {
+      "label": "上海教育出版社教材目录",
+      "url": "https://www.seph.com.cn/textbook"
+    },
+    {
+      "label": "教师专业发展知识服务网 · 初中英语七年级上册",
+      "url": "https://www.iseph.com/"
     }
   ]
 }

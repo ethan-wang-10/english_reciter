@@ -61,18 +61,20 @@ def normalized(text: object) -> str:
     return str(text).replace("\u2011", "-").replace("\u2013", "-").replace("\u2014", "-")
 
 
+_LATIN_RUN = re.compile(r"([\x20-\x7e\u00c0-\u02ff\u2018\u2019]+)")
+
+
 def rich(text: object, bold: bool = False) -> str:
     """Embed both Chinese and Latin font subsets, without interpreting JSON HTML."""
     font = "ReviewENBold" if bold else "ReviewEN"
     cn_font = "ReviewCNBold" if bold else "ReviewCN"
     result = []
     for line in normalized(text).split("\n"):
-        chunks = re.split(r"([\x20-\x7e]+)", line)
+        # The Chinese font lacks IPA vowels and the length mark used by the textbooks.
+        chunks = _LATIN_RUN.split(line)
         result.append("".join(
-            f'<font name="{font}">{escape(chunk, quote=False)}</font>'
-            if re.fullmatch(r"[\x20-\x7e]+", chunk or "\n")
-            else f'<font name="{cn_font}">{escape(chunk, quote=False)}</font>'
-            for chunk in chunks
+            f'<font name="{font if index % 2 else cn_font}">{escape(chunk, quote=False)}</font>'
+            for index, chunk in enumerate(chunks) if chunk
         ))
     return "<br/>".join(result)
 

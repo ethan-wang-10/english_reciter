@@ -1,43 +1,33 @@
-# 上海五四学制五年级上册配套材料
+# 上海五四学制五年级上册英语
 
-## 版本与范围
+[上海教育出版社](https://www.seph.com.cn/textbook)的新版《英语》五年级上册与 U2 Traditional games、U3 Amazing plants 相符。教材的审核年份不等于出版日期，这里不推断具体印次。期中按 U1-U4，期末按 U5-U10 组织练习。
 
-本次只扩展五年级上册。用户确认新版 U2 为 **Traditional games**、U3 为 **Amazing plants**；四年级下册、五年级下册暂不制作。
+## 教参核对记录
 
-出版社公开封面和教材公开预览均标明《义务教育教科书（五·四学制）英语 五年级上册》。出版社封面有“2024 年审核通过”字样，这与实际出版或印刷日期不是同一个概念。用户指定按 2026 新版准备；本次未独立读到版权页的月次、版次，不额外声称“2026 年 7 月第一版”。
+从[教师专业发展知识服务网](https://www.iseph.com/)选择“小学、英语、五年级”。本次登录可读的《英语 教学参考资料》有 29 个阅读器页面，含封面和 U1 正文 28 页。《英语 练习部分》可读 9 个页面，覆盖 U1。数字教材有 101 个阅读器页面。下表使用书内印刷页码。
 
-沿用已有四上内置卷的分界，期中卷覆盖 U1-U4，期末复习卷覆盖 U5-U10；卷名直接标出范围。期末卷为后半册复习卷，不宣称覆盖全册或某所学校的指定考试范围。
+U1 核对了教参第 1-2 页的单元目标与内容概览、第 7-8 页的活动安排、第 27-28 页的照片日记和自评，以及配套练习中的 ph、社团海报与比较级。复习按读海报、选社团、解决困难、记日记展开。U2-U10 依据数字教材目录、各单元 Find the rule、项目及第 89-91 页 Words to use。语音按各单元所在板块归纳，课本用词与辅助表达共同服务于练习。未把辅助表达列作学校默写要求。
 
-| 单元 | 已核对主题 | 目录中的核心结构 |
-| --- | --- | --- |
-| U1 | Clubs in our school | I'm / I am going to ... |
-| U2 | Traditional games | 祈使句：(Do) ... |
-| U3 | Amazing plants | ... look(s) like ... |
-| U4 | Together with animals | feel / look / taste + 形容词 |
-| U5 | Seeing a doctor | Don't forget to (do) ... |
-| U6 | Rise to the challenge | ... was / were ... |
-| U7 | Great scientists | This is ..., a / the ... |
-| U8 | Useful inventions | It's important to (do) ... |
-| U9 | Using computers | as ... as ... |
-| U10 | A greener life | It is a good way to (do) ... |
+| 单元 | 课本页 | 主要语言任务 | 发音线索与应用 |
+| --- | --- | --- | --- |
+| U1 Clubs in our school | 9-16 | be going to、because、easy 和 easier | ph，照片日记 |
+| U2 Traditional games | 17-24 | 祈使句和同伴协作 | ar，示范游戏 |
+| U3 Amazing plants | 25-32 | look like、主谓一致和部位功能 | ow、ou，植物海报 |
+| U4 Together with animals | 33-40 | feel、look、taste 后接形容词 | ear、ere、air，观察日记 |
+| U5 Seeing a doctor | 41-48 | 描述症状，Don’t 加动词原形，区分建议和提醒 | c、ce、ss，健康卡 |
+| U6 Try my best | 49-56 | was 和 were，描述过去与现在的变化 | fr、pr、tr，给未来自己的信 |
+| U7 Great scientists | 57-64 | 姓名后补充身份，区分身份和贡献 | fl、pl，科学家小册子 |
+| U8 Useful inventions | 65-72 | It’s important to do，按问题说明用途 | or，设计发明广告 |
+| U9 Using computers | 73-80 | as ... as，按数据比较 | ck，电脑小测验 |
+| U10 A greener life | 81-88 | a good way to do，短语动词中的代词 | oy，绿色生活小册子 |
 
-## 来源与使用边界
+## 构建和兼容
 
-- 出版社教材导航：<https://www.seph.com.cn/textbook>，五四学制的小学英语分类。
-- 五上新版封面：<https://3wm.seph.com.cn/Uploads/2026-09-01/7642fcf65fd642e68219d41ad20ba21e.jpg>。
-- 与用户给定单元匹配的原书公开预览：<https://www.scribd.com/document/1056608444/沪教版-五年级上册英语教材>，目录为文件第 4-7 页。通过网站正常公开预览及广告支持的免费阅读入口核对，没有下载受限文件。
-
-只据目录归纳单元、主题词和结构。例句、阅读短文、试题、解析及听力稿均为原创，不转载原书故事、原页图片或原书录音。没有将目录中的主题词宣称为完整默写词表。一般语法复习、词形扩展与阅读策略会在知识点中与目录重点作适当区分。
-
-## 构建与发布
-
-JSON 位于 `builtin_exams/shanghai-grade5-term1-{midterm,final}.json`，同时作为网页考卷、知识点和 PDF 的来源。两套卷均有 10 道听力、12 道语法填空、8 道句型转换、10 道阅读选择；每题按答对比例折算百分制。
+每卷 40 题，其中听力 10、语法填空 12、句型转换 8、阅读 10。每段朗读两遍，中间隔 2 秒。网页和 PDF 使用相同的 JSON。单元末尾标有 `self_check` 的块按顺序包含自测和核对提示。手册将提示收在末页。
 
 ```sh
-python scripts/build_builtin_exam_materials.py --source builtin_exams/shanghai-grade5-term1-midterm.json --source builtin_exams/shanghai-grade5-term1-final.json
-python scripts/build_builtin_exam_audio.py --source builtin_exams/shanghai-grade5-term1-midterm.json --source builtin_exams/shanghai-grade5-term1-final.json
+python3 scripts/build_builtin_exam_materials.py --source builtin_exams/shanghai-grade5-term1-midterm.json --source builtin_exams/shanghai-grade5-term1-final.json
+python3 scripts/build_builtin_exam_audio.py --source builtin_exams/shanghai-grade5-term1-midterm.json --source builtin_exams/shanghai-grade5-term1-final.json
 ```
 
-PDF 包括知识点梳理、学生卷、答案解析和听力稿。听力保持与现有正常语速版本相同的离线声音参数，不额外放慢；每段朗读两遍，中间间隔 2 秒。录音固定为独立目录中的 WAV，发布后的学生请求不会现场调用语音生成服务。
-
-考卷年级编号继续使用 1-12；仅按上海五四学制显示名称和学段：小学一至五年级，初中从预备班（六年级）开始，随后初一、初二、初三，高中高一至高三。调整不迁移学生答案、成绩或个人考卷编号。
+听力使用 macOS 离线语音 Samantha。试题、示例和录音均为自编。公开文件使用版本化名称，保留旧资源供已有答卷和错题回放。重新制作时先在独立工作目录核对输出，只发布内容发生变化的新文件。

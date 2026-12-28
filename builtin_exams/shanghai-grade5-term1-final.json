@@ -3,92 +3,97 @@
   "grade": 5,
   "term": 1,
   "name": "上海五年级上册英语 · U5-U10 期末模拟卷（含听力）",
-  "edition": "上海教育出版社《英语》五年级上册（五·四学制），2026新版；按与 U2 Traditional games、U3 Amazing plants 对应的公开教材目录核对。",
+  "edition": "上海教育出版社《英语》五年级上册（五·四学制）",
   "description": "40 道固定题：10 道听力选择、12 道语法填空、8 道句型转换和 10 道阅读选择，建议 45 分钟完成。",
-  "source_note": "U5-U10 单元主题、重点词和核心结构据公开教材目录核对；例句、阅读短文、试题和听力稿均为原创复习练习。完整词表和学校期末范围以课本及教师要求为准。",
+  "source_note": "依据五上数字教材第 41-88 页与第 90-91 页词表整理。教参可读样章止于 U1，本卷用自编情境练习课本目标。",
   "time_minutes": 45,
-  "source_file": "shanghai-grade5-term1-final-review.pdf",
-  "exam_file": "shanghai-grade5-term1-final.pdf",
+  "source_file": "shanghai-grade5-term1-final-review-v2.pdf",
+  "exam_file": "shanghai-grade5-term1-final-v2.pdf",
   "knowledge": {
     "title": "上海五年级上册英语 U5-U10 期末知识点梳理",
-    "intro": "对应上海教育出版社五·四学制五年级上册新版 U5-U10。先按单元梳理主题词和核心结构，再练习听取关键信息、完成句型转换和阅读。下列词汇是重点复习项，例句和表达任务为自编，不代替课本完整词表。",
+    "intro": "先学会描述身体状况和过去的变化，再介绍人物、发明，比较电脑的特点，最后解释一种环保做法。每单元都有一道自测和一个能说或写出来的小任务。",
     "sections": [
       {
         "id": "u5",
         "title": "U5 看医生 · Seeing a doctor",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "说明哪里不舒服 · 课本第 41-48 页",
             "items": [
-              "doctor 医生；nurse 护士；medicine 药。",
-              "fever 发烧；runny nose 流鼻涕；cough 咳嗽；flu 流感。",
-              "see a doctor 看医生；have a cough 咳嗽；have a runny nose 流鼻涕。"
+              "doctor 医生，nurse 护士，temperature 体温，medicine 药，pain 疼痛。have a cough 咳嗽，have a runny nose 流鼻涕，have a fever 发烧。",
+              "看病对话先听谁不舒服，再分清症状和建议。How can I help you? 可以回答 I have a cough. 接着问 What should I do?"
             ]
           },
           {
-            "title": "核心结构：Don't forget to do",
+            "title": "发出提醒 · Don’t 加动词原形",
             "items": [
-              "Don't forget to + 动词原形，表示“别忘了做某事”。",
-              "自编例句：Don't forget to tell an adult when you feel ill. 身体不舒服时别忘了告诉大人。",
-              "forget 后接 to，再接动词原形：Don't forget to wash your hands.",
-              "一般现在时配套复习：The nurse helps children. / Does she help children?"
+              "Don’t stay up late. 表示不要熬夜。Don’t forget to bring your glasses. 表示别忘记带眼镜。后一句希望对方带眼镜。",
+              "You should tell an adult. 和 You shouldn’t keep it to yourself. 都在提出建议。should、shouldn’t 和 don’t 后面都用动词原形。"
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · c、ce、ss",
             "items": [
-              "不要漏掉 to：Don't forget to take your bag.",
-              "Don't 后的 forget 用原形，不写 forgets；to 后同样使用原形。",
-              "描述身体不舒服时要说清人物和情况；不要仅凭一种症状判断具体疾病。"
+              "medicine 中的 c、nice 结尾的 ce、less 中的 ss 都有 /s/ 音。比较 cough 开头的 /k/，同一个字母有不同读音。",
+              "读华佗的故事，找出问题、想法、发现和解决办法。reduce pain 是减轻疼痛，check 表示检查。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 写一张健康提醒卡",
             "items": [
-              "用两三句说明谁不舒服、哪里不舒服，以及需要告诉谁。",
-              "自编例句：Ben has a cough. He tells his teacher. His father takes him to see a doctor.",
-              "听健康情境对话时区分“症状”和“接下来要做的事”，按题目要求选答案。"
+              "选同学在学校可能遇到的一个情境，写一条正面建议和一条提醒。身体不适时先告诉家长或老师。",
+              "My eyes feel tired. I should take a break. Don’t look at the screen for too long."
             ]
+          },
+          {
+            "title": "单元自测 · 这件事做不做",
+            "items": [
+              "Don’t forget to tell your teacher. 是要告诉老师吗？把 Watch TV for hours. 变成禁止长时间看电视的提醒。",
+              "应该告诉老师。第二句可写 Don’t watch TV for hours. 注意 don’t 后接 watch，forget 后用 to tell。"
+            ],
+            "self_check": true
           }
         ]
       },
       {
         "id": "u6",
-        "title": "U6 迎接挑战 · Rise to the challenge",
+        "title": "U6 尽我所能 · Try my best",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "说清前后的变化 · 课本第 49-56 页",
             "items": [
-              "challenge 挑战；give up 放弃；succeed 成功。",
-              "practice 练习；better 更好；will 意志。",
-              "谈论挑战可按“遇到什么困难 → 怎样练习 → 有什么变化”组织内容。"
+              "try my best 尽我所能，succeed 成功，give up 放弃，will 意志，better 更好，in front of 在前面。",
+              "英式拼写中 practice 作名词，practise 作动词。I need more practice. I practise every day. 留意哪个位置需要动作。"
             ]
           },
           {
-            "title": "核心结构：was / were",
+            "title": "过去的状态 · was 和 were",
             "items": [
-              "was / were 是 be 动词的过去式，描述过去的状态或所在位置。",
-              "I / he / she / it 常与 was 搭配；we / you / they 常与 were 搭配。",
-              "自编例句：The task was difficult yesterday. / We were nervous before the game.",
-              "否定形式：was not = wasn't；were not = weren't。",
-              "一般疑问句把 was / were 放到主语前：Were you in the library yesterday?"
+              "过去说 I was 或 he / she / it was，复数用 we / they were。you 表示一个人时也用 were。",
+              "I was shy then. Now I am happy to speak. 昨天、上周、起初这类线索帮助找到过去的状态。",
+              "否定在 was 或 were 后加 not，也可缩写为 wasn’t 或 weren’t。提问时把它们放到主语前。Were you nervous? Yes, I was."
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · fr、pr 和 tr",
             "items": [
-              "yesterday / last Sunday 提示过去时间，要结合句意检查 was / were。",
-              "They were tired. 的否定句是 They weren't tired.，不能写 They didn't were tired.",
-              "practice 作名词可指“练习”：With practice, I can do better. 不把 will 意志和 will + 动词的用法混为一谈。"
+              "读 front、practice、try，连着发开头的两个辅音，中间不用加元音。",
+              "读成长故事时按时间找三个证据。起初遇到了什么困难？做过哪些尝试？后来能做什么了？注意 chalk 是粉笔。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 给未来的自己写信",
             "items": [
-              "记录一次克服困难的经历：I was ... at first. Now I can ... .",
-              "自编例句：I was afraid of the new game. My friends helped me. With practice, I can do better.",
-              "读留言板时，分别圈出过去的状态、采取的办法和现在的变化。"
+              "写下从前的困难、现在的改变和下一步计划。Dear future me, I was afraid to sing. Now I can sing with my friends. I am going to try a new song. Love, Lin."
             ]
+          },
+          {
+            "title": "单元自测 · 从你到我",
+            "items": [
+              "____ you quiet last year? Yes, I ____. 再把 We were tired. 改成否定句。",
+              "问句填 Were，回答填 was。复数主语用 We weren’t tired. 或 We were not tired. 只改 be，不另加 didn’t。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -97,37 +102,39 @@
         "title": "U7 伟大的科学家 · Great scientists",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "从事迹认识人物 · 课本第 57-64 页",
             "items": [
-              "scientist 科学家；explore 探索；discover 发现。",
-              "famous 著名的；hard-working 勤奋的；creative 有创造力的。",
-              "be known as 被称为、以……身份而闻名；介绍人物时注意事实依据。"
+              "scientist 科学家，explore space 探索太空，research 研究，hybrid rice 杂交水稻，creative 有创造力的，hard-working 勤奋的。",
+              "discover 表示发现原本存在的事物，invent 表示发明新东西。be known as 后接身份或称号，be famous for 后接出名的原因。"
             ]
           },
           {
-            "title": "核心结构：This is ... 与 a / the",
+            "title": "姓名后补充身份 · This is ...",
             "items": [
-              "This is ... 可用于介绍一个人物或一件物品：This is a book about a scientist.",
-              "首次提到一个可数名词单数，常用 a / an；an 用在元音音素前：an interesting book。",
-              "再次指向已提过、双方明确的同一对象，常用 the：I have a book. The book is about a scientist.",
-              "自编例句：This is a famous scientist. The scientist is hard-working and creative."
+              "This is Tu Youyou, a scientist from China. 在姓名后稍作停顿，接着说明她是谁。写作时在姓名后加逗号。",
+              "普通身份前用 a 或 an，如 a scientist、an inventor。明确指某个称号时可用 the。This is Yuan Longping, the Father of Hybrid Rice."
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · fl 和 pl",
             "items": [
-              "a / an 看后面词的读音：a useful invention，an interesting idea。",
-              "介绍单个普通可数名词时通常需要限定词，不写 This is scientist.",
-              "discover 是动词，描述发现；scientist 是人物身份，不要混用词性。"
+              "读 fly、flower 和 plant、explore。注意 explore 里的 pl 在词中，听到 /l/ 前的辅音了吗？",
+              "读人物资料时，把姓名、国家、研究内容和成就记在同一行。遇到 creative 等评价，再找能支持它的一件事。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 做一本科学家小册子",
             "items": [
-              "介绍人物时说清“是谁 → 从事什么 → 有哪些品质”，事实内容要能查证。",
-              "自编句型练习：This is a scientist in the story. The scientist likes exploring new ideas.",
-              "阅读人物短文时把姓名、身份、事迹与品质分开标记，避免把另一人的信息放到同一人身上。"
+              "为每位人物写一行身份、一句贡献。例子可以写 This is Yuan Longping, a Chinese scientist. He did research on hybrid rice. 再用自己的话讲讲敬佩他的原因。"
             ]
+          },
+          {
+            "title": "单元自测 · 换一种介绍方法",
+            "items": [
+              "把 This is Lin. She is an inventor. 合成一句。再从 discover 和 invent 中选词，补全 Scientists may ____ a new star.",
+              "可写 This is Lin, an inventor. 第二题填 discover，因为星体本来就存在。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -136,37 +143,40 @@
         "title": "U8 有用的发明 · Useful inventions",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "从需要找到发明 · 课本第 65-72 页",
             "items": [
-              "invention 发明；problem 问题；useful 有用的。",
-              "wheel 轮子；printing 印刷术；television 电视；light 灯、光。",
-              "robot 机器人；描述发明时关注“能做什么、解决什么问题”。"
+              "useful 有用的，invention 发明，problem 问题，wheel 轮子，printing 印刷术，television 电视，robot 机器人。",
+              "electric fan 电扇，washing machine 洗衣机，housework 家务。根据人物的需要选用品，再说出它解决了什么问题。"
             ]
           },
           {
-            "title": "核心结构：It's important to do",
+            "title": "说明重要性 · It’s important to ...",
             "items": [
-              "It is important to + 动词原形，表示“做某事很重要”。",
-              "It's 是 It is 的缩写：It's important to read the instructions.",
-              "可用同一结构说明使用发明时的注意事项：It is important to use the robot carefully.",
-              "自编改写：Reading the instructions is important. = It is important to read the instructions."
+              "It’s important to save time. 说的是节约时间这件事很重要。It’s 是 It is 的缩写，to 后用动词原形。",
+              "Saving water is important. 可以改成 It is important to save water. 如果要说明物品有用，可以说 This tool is useful."
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · or",
             "items": [
-              "to 后用动词原形，不写 It is important to reading ...。",
-              "important 描述事情重要，useful 描述物品有用；根据句意选词。",
-              "不把“发现已有事物”和“创造新的发明”混为一谈；讲真实发明史时核对事实。"
+              "important 中的 or 和 short、sport 中的 or 在常见英式读音中都有 /ɔː/ 音。比较 work，听听哪里不同。",
+              "读轮子的故事时，先圈出物品名称，再找轮子在哪里、有什么用。听采访时，留意问的是发明者、用途还是操作步骤。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 给新发明写广告",
             "items": [
-              "给一项自创发明做说明：名称 → 用途 → 使用时要注意什么。",
-              "自编例句：This is a small robot. It puts old paper into a box. It is important to read the instructions first.",
-              "听发明介绍时区分外形、用途和操作步骤，按题目所问选择。"
+              "先提出生活中的麻烦，再介绍物品和用途，最后写一句提醒。",
+              "Can’t find your pencil? Try our pencil box. It lights up when you clap. It’s important to close it after use."
             ]
+          },
+          {
+            "title": "单元自测 · 把动作放在 to 后面",
+            "items": [
+              "Checking the wheels is important. 用 It’s important to 开头改写。再从 a 和 an 中选择，____ useful tool。",
+              "It’s important to check the wheels. 词组写作 a useful tool，useful 的起始音和 you 一样。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -175,37 +185,40 @@
         "title": "U9 使用电脑 · Using computers",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "对照电脑的过去与现在 · 课本第 73-80 页",
             "items": [
-              "computer 电脑；desktop 台式电脑；laptop 笔记本电脑。",
-              "click 点击；delete 删除；store 存储；password 密码。",
-              "search for information 查找信息；谈论电脑时区分设备、操作和用途。"
+              "laptop 笔记本电脑，mouse 鼠标，keyboard 键盘，click 点击，email 电子邮件，delete 删除，password 密码，symbol 符号。",
+              "看资料时用两列记下过去和现在的大小、重量、用途。找信息用 search for information，其中 information 通常不可数。"
             ]
           },
           {
-            "title": "核心结构：as ... as ...",
+            "title": "同一个特点怎样比",
             "items": [
-              "as + 形容词原级 + as，表示在某方面“一样……”。",
-              "自编例句：My laptop is as light as yours. 我的笔记本电脑和你的一样轻。",
-              "否定结构：not as + 形容词原级 + as：This computer is not as fast as that one.",
-              "两个 as 之间不用比较级：as fast as，不写 as faster as。"
+              "as + 形容词原级 + as 表示两者在这一点上一样。This laptop is as light as that one. 两台电脑一样轻。",
+              "否定式用 not as ... as。The old computer is not as fast as the new one. 老电脑慢一些。中间用 fast，不用 faster。"
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · ck",
             "items": [
-              "先明确比较哪两样东西，再明确比较的是轻重、快慢还是其他特点。",
-              "search for information 中 for 不要漏；information 在本套练习中作不可数名词。",
-              "操作电脑前看清对象，区别 click、delete 和 store；密码应妥善保管。"
+              "click、black、clock 的 ck 都读 /k/。读 click 时听清开头的 cl 和结尾的 ck。",
+              "读电脑求助信时，先找问题，再把每条建议配给正确的人。注意 turn on 和 turn off，读清应该做还是不该做。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 出一道电脑小测验",
             "items": [
-              "用两三句介绍自己如何使用电脑，并比较两台电脑的一个特点。",
-              "自编例句：I search for information on the computer. My laptop is as fast as my sister's.",
-              "读电脑使用说明时按顺序找动作词，不凭平时习惯替换短文给出的步骤。"
+              "用用途提示同学猜设备。You use it to type words. What is it? It’s a keyboard. 再为 mouse 出一道题。",
+              "可以提醒同伴 Keep your password to yourself. 练习时用虚构例子，不写出真实密码。"
             ]
+          },
+          {
+            "title": "单元自测 · 根据数据说话",
+            "items": [
+              "A 和 B 都重 1 千克，A 每秒可处理 8 张图，B 可处理 12 张。用 light 和 fast 各写一个带 as ... as 的句子，主语都用 A。",
+              "A is as light as B. A is not as fast as B. 重量相同不代表速度也相同。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -214,37 +227,39 @@
         "title": "U10 更绿色的生活 · A greener life",
         "blocks": [
           {
-            "title": "重点词汇与搭配",
+            "title": "给环保行动分类 · 课本第 81-88 页",
             "items": [
-              "reduce 减少；reuse 再次使用；recycle 回收利用。",
-              "throw away 扔掉；pick up 捡起；turn off 关掉。",
-              "pollution 污染；用具体行动说明怎样减少浪费和污染。"
+              "reduce 减少，reuse 再次使用，recycle 回收利用。少拿一只袋子是 reduce，把旧袋再用一次是 reuse，把废纸制成新纸是 recycle。",
+              "plastic 塑料，cloth 布，wood 木材，tap 水龙头。turn off 关掉，throw away 扔掉，pick up 捡起。代词放中间，如 pick it up、turn it off。"
             ]
           },
           {
-            "title": "核心结构：It is a good way to do",
+            "title": "用一句话说明行动的目的",
             "items": [
-              "It is a good way to + 动词原形，用来评价一种办法。",
-              "自编问答：We can reuse old paper. Is it helpful? - Yes. It is a good way to reduce waste.",
-              "也可把具体做法放在句首：Reusing paper is a good way to reduce waste.",
-              "描述离开教室前的行动：Turn off the lights before you leave."
+              "We use both sides of the paper. It is a good way to save trees. 前一句讲怎么做，后一句说有什么用。",
+              "也能合成一句。Using both sides of the paper is a good way to save trees. 动作放句首用 using，说明目的用 to save。"
             ]
           },
           {
-            "title": "易错提醒",
+            "title": "语音与阅读 · oy",
             "items": [
-              "to 后用动词原形：a good way to reduce，不写 a good way to reduces。",
-              "reuse 强调再次使用，recycle 强调回收利用，reduce 强调减少，不要只看到环保主题就随意互换。",
-              "turn off 的对象可为灯或不用的设备；pick up 的对象可为地上的垃圾，结合具体语境判断。"
+              "boy、toy、enjoy 里的 oy 发 /ɔɪ/。读一读 A boy plays with a toy. 找出两个有相同尾音的词。",
+              "跟着故事里的塑料袋走，找出地点、遇到的危险和最后的变化。swim by 表示游过，lie around 表示到处放着。"
             ]
           },
           {
-            "title": "表达任务",
+            "title": "项目 · 制作绿色生活小册子",
             "items": [
-              "制订三项能做到的绿色行动，并解释其中一项有什么用。",
-              "自编例句：We reuse bags. We turn off the lights. Reusing paper is a good way to reduce waste.",
-              "读环保计划时标出人物、时间、地点、行动与目的，再核对题干。"
+              "每页画一个生活场景，写一项行动和一个理由。例如 Brush your teeth with the tap off. It is a good way to save water."
             ]
+          },
+          {
+            "title": "单元自测 · 看清做法",
+            "items": [
+              "把旧玻璃瓶洗净当花瓶，用 reduce、reuse 还是 recycle？把 Turn off the tap. 中的 the tap 换成 it，再说出这样做的好处。",
+              "选 reuse。可写 Turn it off. It is a good way to save water. 注意 it 放在 turn 和 off 之间。"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -253,29 +268,30 @@
         "title": "综合复习与听力方法",
         "blocks": [
           {
-            "title": "听力：先看题，再听信息",
+            "title": "听力 · 第一遍听任务，第二遍核对细节",
             "items": [
-              "先判断题目问症状、地点、用途、比较结果还是环保行动。",
-              "第一次听抓人物和主要事情，第二次听核对时间、否定词和关键动作。",
-              "遇到 as ... as ... 比较，先确认比较对象，再确认形容词；不要只听见一个电脑名称就作答。",
-              "本卷每段正常语速朗读两遍，中间留有短暂停顿，可重复播放。"
+              "听看病对话，分别记症状和建议。听成长故事，区分过去和现在。听人物或发明介绍，把姓名、特点和用途分开。",
+              "比较两台电脑时先记比较的是速度还是重量。听环保倡议，分别记“做什么”和“为了什么”。本卷每段按正常语速读两遍。"
             ]
           },
           {
-            "title": "填空与句型转换",
+            "title": "口头练习 · 找出计划里的变化",
             "items": [
-              "填空按提示只写空缺部分；句型转换按要求写完整句子。",
-              "检查 was / were 与主语、过去时间是否对应；to 后是否为动词原形。",
-              "检查 a / an / the 是否符合首次或再次提及的语境，as ... as 中是否用了原级。",
-              "否定句和一般疑问句要保留原来的关键人物、时间和地点。"
+              "请同伴读两遍。Last week we were in the library. Today we are in the science room. Our new robot is as small as a book. It picks up old bottles. We use them as plant pots.",
+              "上周在哪里？机器人有多大？最后这些瓶子怎么用了？请用英语写出三个关键词。"
             ]
           },
           {
-            "title": "阅读与自查",
+            "title": "核对信息",
             "items": [
-              "先读问题，再回短文定位依据；不能仅用常识替代文中信息。",
-              "阅读中的原创人物和活动只服务于信息提取练习，不是教材原文背诵范围。",
-              "完成后检查每道选择题是否已选，每道书面题是否符合题目指定结构。"
+              "可记录 library、as small as a book、plant pots。science room 是今天的地点。把旧瓶子用作花盆，是重复使用。"
+            ]
+          },
+          {
+            "title": "交卷前自查",
+            "items": [
+              "Don’t 后面有没有直接接动词原形？was 和 were 与主语一致吗？介绍人物时姓名之后有没有说明身份？",
+              "It’s important to 和 a good way to 后面用什么形式？两个 as 之间用了形容词原级吗？选择题的依据能在原文找到吗？"
             ]
           }
         ]
@@ -284,14 +300,12 @@
   },
   "references": [
     {
-      "url": "https://www.scribd.com/document/1056608444/沪教版-五年级上册英语教材",
-      "note": "核对 U5-U10 主题、重点词与目录列出的核心结构；不复制教材故事。",
-      "label": "公开教材预览：上海教育出版社五·四学制五年级上册英语，目录与核心结构"
+      "label": "上海教育出版社教材目录",
+      "url": "https://www.seph.com.cn/textbook"
     },
     {
-      "url": "https://3wm.seph.com.cn/Uploads/2026-09-01/7642fcf65fd642e68219d41ad20ba21e.jpg",
-      "note": "核对出版社、学制、年级与册次；未据此声称具体月份的版权版次。",
-      "label": "上海教育出版社五·四学制五年级上册教材封面"
+      "label": "教师专业发展知识服务网 · 小学英语五年级上册",
+      "url": "https://www.iseph.com/"
     }
   ],
   "reading_passages": [
@@ -426,31 +440,32 @@
     {
       "id": "q05",
       "type": "listening_choice",
-      "prompt": "听录音，选择书中科学家的两个特点。",
+      "prompt": "听录音，今天发言人要介绍谁？",
       "english": "Question 5",
-      "chinese": "听录音，选择书中科学家的两个特点。",
+      "chinese": "听录音，今天发言人要介绍谁？",
       "options": [
         {
           "id": "a",
-          "text": "Hard-working and creative."
+          "text": "A scientist who studies rice plants."
         },
         {
           "id": "b",
-          "text": "Quiet and sleepy."
+          "text": "An inventor who makes robots."
         },
         {
           "id": "c",
-          "text": "Funny and careless."
+          "text": "A teacher who draws plants."
         },
         {
           "id": "d",
-          "text": "Angry and noisy."
+          "text": "A doctor who works with children."
         }
       ],
       "answer": "a",
-      "explanation": "录音直接描述科学家为 hard-working and creative，即勤奋且有创造力。",
-      "listening_text": "This is a book about a famous scientist. The scientist is hard-working and creative. Anna likes the book because she enjoys exploring new ideas too.",
-      "audio_file": "shanghai-grade5-term1-final-normal/listen-05.wav"
+      "explanation": "a scientist 补充说明 my aunt 的身份。最后一句明确介绍的是研究水稻的姑姑。",
+      "listening_text": "This is a photo of my aunt, a scientist. She works with rice plants. My uncle is an inventor. He makes small robots. Today I am going to talk about my aunt and her work with plants.",
+      "audio_file": "shanghai-grade5-term1-final-normal/listen-05-review-v2.wav",
+      "translation": "这是我姑姑的照片。她是研究水稻的科学家。叔叔是制作小机器人的发明家。今天我要介绍姑姑和她对植物的研究。"
     },
     {
       "id": "q06",
@@ -600,38 +615,38 @@
     {
       "id": "q11",
       "type": "fill_blank",
-      "prompt": "Don't forget ________ (tell) an adult when you feel ill.",
+      "prompt": "Don't ________ (use) your phone for hours without a break.",
       "english": "Question 11",
       "chinese": "语法填空",
-      "answer": "to tell",
+      "answer": "use",
       "accepted_answers": [
-        "to tell"
+        "use"
       ],
-      "explanation": "Don't forget to + 动词原形表示“别忘了做某事”，空缺为 to tell。"
+      "explanation": "否定祈使句用 Don’t 加动词原形。这里是提醒对方避免长时间连续使用手机。"
     },
     {
       "id": "q12",
       "type": "fill_blank",
-      "prompt": "The nurse ________ (help) sick children every day.",
+      "prompt": "I have ________ (a / an) runny nose and a cough.",
       "english": "Question 12",
       "chinese": "语法填空",
-      "answer": "helps",
+      "answer": "a",
       "accepted_answers": [
-        "helps"
+        "a"
       ],
-      "explanation": "every day 表示日常活动；The nurse 为第三人称单数，help 变为 helps。"
+      "explanation": "have a runny nose 表示流鼻涕。runny 以辅音 /r/ 开头。"
     },
     {
       "id": "q13",
       "type": "fill_blank",
-      "prompt": "The task ________ (be) difficult for Ben yesterday.",
+      "prompt": "I ________ (be) shy at first, but now I can tell stories in class.",
       "english": "Question 13",
       "chinese": "语法填空",
       "answer": "was",
       "accepted_answers": [
         "was"
       ],
-      "explanation": "yesterday 表示过去；The task 是单数，用 was。"
+      "explanation": "at first 指起初的状态，与 now 形成对照。主语 I 的 be 动词过去式为 was。"
     },
     {
       "id": "q14",
@@ -648,26 +663,26 @@
     {
       "id": "q15",
       "type": "fill_blank",
-      "prompt": "This is ________ (a / an) interesting book about a scientist.",
+      "prompt": "This is Ms Wu, ________ (a / an) inventor from Shanghai.",
       "english": "Question 15",
       "chinese": "语法填空",
       "answer": "an",
       "accepted_answers": [
         "an"
       ],
-      "explanation": "interesting 以元音音素开头，单数可数名词 book 前用 an。"
+      "explanation": "姓名后可补充身份。inventor 的第一个音是元音，所以用 an。"
     },
     {
       "id": "q16",
       "type": "fill_blank",
-      "prompt": "I have a book. ________ (A / The) book is about a famous scientist.",
+      "prompt": "Yuan Longping is known ________ (as / of) the Father of Hybrid Rice.",
       "english": "Question 16",
       "chinese": "语法填空",
-      "answer": "The",
+      "answer": "as",
       "accepted_answers": [
-        "The"
+        "as"
       ],
-      "explanation": "第二次提到前面的同一本书，使用 The。"
+      "explanation": "be known as 后面接身份或称号。袁隆平被称为“杂交水稻之父”。"
     },
     {
       "id": "q17",
@@ -684,14 +699,14 @@
     {
       "id": "q18",
       "type": "fill_blank",
-      "prompt": "It is important ________ (use) a new invention carefully.",
+      "prompt": "We need a fan for our room. This one is very ________ (use / useful).",
       "english": "Question 18",
       "chinese": "语法填空",
-      "answer": "to use",
+      "answer": "useful",
       "accepted_answers": [
-        "to use"
+        "useful"
       ],
-      "explanation": "表示“认真使用一项新发明很重要”，结构为 It is important to use ...。"
+      "explanation": "这里评价物品是否有用，very 后面选形容词 useful。"
     },
     {
       "id": "q19",
@@ -732,27 +747,26 @@
     {
       "id": "q22",
       "type": "fill_blank",
-      "prompt": "Please ________ (turn) off the lights before you leave.",
+      "prompt": "I see an empty bottle. I'll pick ________ (it / them) up and reuse it.",
       "english": "Question 22",
       "chinese": "语法填空",
-      "answer": "turn",
+      "answer": "it",
       "accepted_answers": [
-        "turn"
+        "it"
       ],
-      "explanation": "肯定祈使句中使用动词原形 turn；turn off 表示关掉。"
+      "explanation": "an empty bottle 只有一个，用 it 指代。把代词放在 pick 和 up 中间。"
     },
     {
       "id": "q23",
       "type": "rewrite",
-      "prompt": "Remember to tell an adult when you feel ill.\n用 Don't forget to 改写，保持原意，填写完整英文句子。",
+      "prompt": "Don't forget to tell the nurse.（用 Remember 开头改写，保留原意）",
       "english": "Question 23",
       "chinese": "句型转换",
-      "answer": "Don't forget to tell an adult when you feel ill.",
+      "answer": "Remember to tell the nurse.",
       "accepted_answers": [
-        "Don't forget to tell an adult when you feel ill.",
-        "Do not forget to tell an adult when you feel ill."
+        "Remember to tell the nurse."
       ],
-      "explanation": "Remember to do 与 Don't forget to do 在本句中意思相同。"
+      "explanation": "Don’t forget to do 和 Remember to do 都表示要记得做某事。"
     },
     {
       "id": "q24",
@@ -782,14 +796,15 @@
     {
       "id": "q26",
       "type": "rewrite",
-      "prompt": "This is a useful invention.\n改为复数句，填写完整英文句子。",
+      "prompt": "This is Mr Li. He is a scientist.（用逗号合成一句，保留 This is Mr Li 开头和身份）",
       "english": "Question 26",
       "chinese": "句型转换",
-      "answer": "These are useful inventions.",
+      "answer": "This is Mr Li, a scientist.",
       "accepted_answers": [
-        "These are useful inventions."
+        "This is Mr Li, a scientist.",
+        "This is Mr. Li, a scientist."
       ],
-      "explanation": "This is 变为 These are；a useful invention 变为 useful inventions。"
+      "explanation": "在姓名后加逗号，接 a scientist 补充说明身份。合并时去掉 He is。"
     },
     {
       "id": "q27",
@@ -832,17 +847,14 @@
     {
       "id": "q30",
       "type": "rewrite",
-      "prompt": "You should turn off the lights before you leave.\n改为肯定祈使句，以 Turn 开头（可加 Please），保留 before you leave，填写完整英文句子。",
+      "prompt": "Turn off the tap.（用 it 代替 the tap，写出完整的祈使句）",
       "english": "Question 30",
       "chinese": "句型转换",
-      "answer": "Turn off the lights before you leave.",
+      "answer": "Turn it off.",
       "accepted_answers": [
-        "Turn off the lights before you leave.",
-        "Please turn off the lights before you leave.",
-        "Turn the lights off before you leave.",
-        "Please turn the lights off before you leave."
+        "Turn it off."
       ],
-      "explanation": "肯定祈使句省略主语 You 和 should，直接使用动词原形 Turn 开头；可加 Please。"
+      "explanation": "代词 it 放在 turn 和 off 中间。名词能放在 off 后，代词要换到中间。"
     },
     {
       "id": "q31",
@@ -963,60 +975,60 @@
     {
       "id": "q35",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nA science day\nIt is Wednesday. Class Five has a science day. On Monday, the task was difficult for Ben. He wanted to give up. His friend Amy helped him practise. Now they are ready. Amy introduces a book about a scientist. The scientist in the book is hard-working and creative. Ben shows a small robot. It puts old paper into a box. Ms Lin says, 'It is important to read the instructions before using the robot.' After the show, the children use both sides of old paper to make cards. Ben is happy. With practice and help, he can do better.\nWords: introduces 介绍；instructions 使用说明；both sides 两面。\n\nWhat do the children make with old paper after the show?",
+      "prompt": "阅读短文，选择正确答案。\n\nA science day\nIt is Wednesday. Class Five has a science day. On Monday, the task was difficult for Ben. He wanted to give up. His friend Amy helped him practise. Now they are ready. Amy introduces a book about a scientist. The scientist in the book is hard-working and creative. Ben shows a small robot. It puts old paper into a box. Ms Lin says, 'It is important to read the instructions before using the robot.' After the show, the children use both sides of old paper to make cards. Ben is happy. With practice and help, he can do better.\nWords: introduces 介绍；instructions 使用说明；both sides 两面。\n\nWhich sentence could Ben write to his future self?",
       "english": "Question 35",
-      "chinese": "What do the children make with old paper after the show?",
+      "chinese": "Which sentence could Ben write to his future self?",
       "options": [
         {
           "id": "a",
-          "text": "Books."
+          "text": "I gave up and left the show."
         },
         {
           "id": "b",
-          "text": "Cards."
+          "text": "I got better with help and practice."
         },
         {
           "id": "c",
-          "text": "Robots."
+          "text": "I made a robot to wash clothes."
         },
         {
           "id": "d",
-          "text": "Boxes."
+          "text": "I sold all my cards on Monday."
         }
       ],
       "answer": "b",
-      "explanation": "短文说他们用旧纸的两面制作 cards。",
+      "explanation": "把 on Monday 的困难、Amy 的帮助和展示时的成果连在一起，可知 Ben 经练习取得了进步。",
       "passage_id": "reading-a",
-      "question_text": "What do the children make with old paper after the show?"
+      "question_text": "Which sentence could Ben write to his future self?"
     },
     {
       "id": "q36",
       "type": "reading_choice",
-      "prompt": "阅读短文，选择正确答案。\n\nA greener computer club\nLily and Sam are in the computer club. Lily uses a blue laptop, and Sam uses a red one. The blue laptop is as fast as the red one, but it is lighter. Today they search for information about a greener life. They do not share their passwords with other students. They make a plan for Saturday. In the morning, they will pick up rubbish in the park with their parents. In the afternoon, they will use old bags again. Before leaving the club, they turn off the computers and the lights. Sam says, 'Reusing bags is a good way to reduce waste.'\nWords: lighter 更轻的；share 分享；rubbish 垃圾；waste 浪费、废弃物。\n\nWhat are the two laptops like?",
+      "prompt": "阅读短文，选择正确答案。\n\nA greener computer club\nLily and Sam are in the computer club. Lily uses a blue laptop, and Sam uses a red one. The blue laptop is as fast as the red one, but it is lighter. Today they search for information about a greener life. They do not share their passwords with other students. They make a plan for Saturday. In the morning, they will pick up rubbish in the park with their parents. In the afternoon, they will use old bags again. Before leaving the club, they turn off the computers and the lights. Sam says, 'Reusing bags is a good way to reduce waste.'\nWords: lighter 更轻的；share 分享；rubbish 垃圾；waste 浪费、废弃物。\n\nWhich sentence describes the blue laptop?",
       "english": "Question 36",
-      "chinese": "What are the two laptops like?",
+      "chinese": "Which sentence describes the blue laptop?",
       "options": [
         {
           "id": "a",
-          "text": "The blue one is slower."
+          "text": "It is heavier and faster."
         },
         {
           "id": "b",
-          "text": "The red one is lighter."
+          "text": "It is lighter but slower."
         },
         {
           "id": "c",
-          "text": "They are the same colour."
+          "text": "It is as heavy and as fast."
         },
         {
           "id": "d",
-          "text": "They are equally fast."
+          "text": "It is lighter but just as fast."
         }
       ],
       "answer": "d",
-      "explanation": "The blue laptop is as fast as the red one 表示两台电脑一样快。",
+      "explanation": "as fast as 表示两台电脑速度相同。but it is lighter 中 it 指前面的蓝色电脑，所以它更轻。",
       "passage_id": "reading-b",
-      "question_text": "What are the two laptops like?"
+      "question_text": "Which sentence describes the blue laptop?"
     },
     {
       "id": "q37",

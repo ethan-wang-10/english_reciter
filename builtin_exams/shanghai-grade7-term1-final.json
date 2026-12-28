@@ -4,44 +4,61 @@
   "term": 1,
   "name": "上海七年级上册英语 · U4-U6 期末自测（含听力）",
   "scope": "U4-U6",
-  "edition": "上海教育出版社《义务教育教科书（五·四学制）英语 七年级上册》，按 2024 年审核通过封面及用户提供的教材目录编写。",
+  "edition": "上海教育出版社《英语》七年级上册（五·四学制）",
   "description": "40 道固定题：10 道听力选择、12 道语法填空、8 道句型转换、10 道阅读选择。建议 50 分钟完成。",
-  "source_note": "单元主题和语法重点按所附教材目录核对。词汇为主题复习用词，试题、例句、短文和听力稿均为原创。学校考试范围以教师通知为准。",
+  "source_note": "依据七上数字教材第 60-107 页及语音、语法和词汇附录整理。教参可读样章为 Starter，U4-U6 练习采用自编情境。",
   "time_minutes": 50,
-  "source_file": "shanghai-grade7-term1-final-review.pdf",
-  "exam_file": "shanghai-grade7-term1-final.pdf",
+  "source_file": "shanghai-grade7-term1-final-review-v2.pdf",
+  "exam_file": "shanghai-grade7-term1-final-v2.pdf",
   "knowledge": {
     "title": "上海七年级上册英语 U4-U6 期末知识点梳理",
-    "intro": "期末自测覆盖后半册 U4-U6。围绕智能家居、电影和山川河流，复习现在完成时、形容词的比较级与最高级，以及 (not) as ... as。练习读海报、听路线、找文中证据，再任选一个课本体裁自己写一段。",
+    "intro": "为家人改进一件设备，为同学推荐一部电影，再用明信片介绍一处风景。先找支持判断的时间、数据或细节，再选时态、比较方式和代词。",
     "sections": [
       {
         "id": "u4",
         "title": "U4 Smart home · 智能家居",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "读懂设备的工作条件 · 课本第 60-75 页",
             "items": [
-              "device 设备，sensor 传感器，control 控制，connect ... to ... 将……连接到……，turn on / off 打开 / 关闭。",
-              "学会按功能记词，如 a door sensor（感应）、a smart light（照明）、a control panel（控制）。区分设备、触发条件和执行动作。",
-              "听辨 gate、light、phone、house 中的双元音，按教材录音跟读。"
+              "alarm 警报器，lock 锁，signal 信号，schedule 日程，remind 提醒，keep track of 跟踪记录，depend on 依靠。",
+              "听设备介绍时分别记录触发条件、动作和受益的人。When the room gets dark, the light comes on. 说喜好时用 I like ... because ... 并给出具体理由。"
             ]
           },
           {
-            "title": "目录语法：现在完成时",
+            "title": "现在完成时 · 语法附录第 135-137 页",
             "items": [
-              "have / has + 过去分词。强调过去动作与现在的联系：We have turned off the lights. 现在灯已经关了。否定用 haven't / hasn't + 过去分词，疑问句把 Have / Has 提到主语前。",
-              "常用时间词：already 常用于肯定句，yet 常用于句末的疑问或否定句，ever 常用于经验类疑问句。We have already tested the alarm. / Have you tested it yet?",
-              "since + 起点，for + 一段时间，用于持续到现在的状态或活动：She has used the app since May. / She has used it for two months.",
-              "注意不规则过去分词：write → written，see → seen，be → been，go → gone。明确说昨天发生的动作通常用一般过去时：I tested the alarm yesterday."
+              "have / has + 过去分词，表示过去的动作对现在有影响，也可说延续至今的状态。The door has closed. 现在门关了。",
+              "疑问句将 Have 或 Has 提前。Has she tried it yet? No, she hasn’t. already 常用于肯定句，yet 常放在否定句或疑问句末尾。"
             ]
           },
           {
-            "title": "听说阅读与写作：智能设备如何工作",
+            "title": "用时间线选时态",
             "items": [
-              "听设备说明或读宣传页时，先明确遇到什么问题，再找触发条件和设备动作。读博客时找出作者举了哪些实例说明观点。",
-              "写 “My dream smart home” 短帖，可以按“一个生活问题 → 两个设备怎样解决 → 最有用的理由”来写。",
-              "示例：In my dream home, a sensor will turn on a small light when I open the door. It will help me find my keys."
+              "since 接起点，for 接时长。We have had the lamp since May. We have had it for two months. 说昨天具体做的事用 We tested it yesterday.",
+              "留意 see / saw / seen、write / wrote / written 和 go / went / gone。has been to 表示去过，has gone to 通常表示去了还没回来。"
             ]
+          },
+          {
+            "title": "语音与词组 · 四组双元音",
+            "items": [
+              "按顺序读 play /eɪ/、light /aɪ/、home /əʊ/、house /aʊ/。按用途给词组归类，如 smart lock 管门、alarm clock 提醒时间、heating system 调节室温。"
+            ]
+          },
+          {
+            "title": "项目 · 为一个真实需要改造家电",
+            "items": [
+              "读博客时给每个观点配一条事例。写智能家居短帖时，先说明谁遇到了困难，再设计功能，最后写想验证什么。",
+              "Dad often forgets his keys. My new shelf lights up when he opens the door. I have tested it twice. Next I’ll ask Dad to try it."
+            ]
+          },
+          {
+            "title": "单元自测 · 选时态并说明原因",
+            "items": [
+              "Mia ____ (buy) the lamp last week. She ____ (use) it every day since then. 再用 yet 问她有没有测试过闹钟。",
+              "填 bought 和 has used。last week 给出了过去时间，since then 把使用的时间延续到现在。可问 Have you tested the alarm clock yet?"
+            ],
+            "self_check": true
           }
         ]
       },
@@ -50,29 +67,46 @@
         "title": "U5 Films · 电影",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "从海报读到影评 · 课本第 76-91 页",
             "items": [
-              "release 上映或发行，screen 放映；屏幕，animation 动画，audience 观众，character 角色，review 评论，recommend 推荐。",
-              "构词练习：act → actor，direct → director，animate → animation。区分 a film guide（观影指南）和 a film review（影评）。",
-              "用 pack / back、town / down、coat / goat 听辨清浊辅音。"
+              "plot 情节，director 导演，screen 银幕，classic 经典作品，special effects 特效，review 评论，recommend 推荐。",
+              "读海报先算开场时间加时长，再核对能否赶上下一项活动。提出请求可用 Could you recommend a film? 回应时可说 Certainly. 或 I’m afraid I can’t."
             ]
           },
           {
-            "title": "目录语法：形容词的比较级和最高级",
+            "title": "比较级和最高级 · 语法附录第 137-138 页",
             "items": [
-              "短形容词常加 -er / -est：shorter / shortest。以 e 结尾只加 -r / -st：safer / safest。重读闭音节且词尾只有一个辅音字母时常双写，如 bigger / biggest。辅音字母加 y 结尾常变 y 为 i，如 easier / easiest。",
-              "较长的形容词常用 more / most：more interesting / most interesting。不要同时写 more 和 -er。",
-              "两者比较常用比较级 + than。三者或以上在给定范围内选最突出的一项时常用 the + 最高级：This is the shortest film of the three.",
-              "不规则形式：good → better → best，bad → worse → worst。比较的是同一方面时，可以用 which is better 询问选择。"
+              "两者比较常用比较级 + than。三者或以上在一个范围内选最突出的一项，常用 the + 最高级。This scene is shorter than that one. It is the shortest of the three.",
+              "short 加 er 或 est，nice 加 r 或 st。big 双写 g 再加词尾，funny 变 funnier 和 funniest。较长的词如 interesting 之前加 more 或 most。"
             ]
           },
           {
-            "title": "阅读与写作：读指南、写影评",
+            "title": "不规则变化与比较范围",
             "items": [
-              "选电影时先读场次、时长、字幕和年龄提示。读报道或影评时分开记录客观资料与作者的看法。",
-              "写影评可以用“片名和类型 → 简短介绍 → 一个具体场景或技法 → 评价与推荐对象”。用细节说明评价。",
-              "示例：The film tells a simple story about two friends. The quiet final scene is more moving than the chase at the start."
+              "good / well、bad、little 分别对应 better / best、worse / worst、less / least。far 表示距离时可用 farther / farthest 或 further / furthest。",
+              "把范围圈出来。Of all the films 指全部影片，than the first one 指与第一部相比。注意避免 more 和 -er 重复使用。"
             ]
+          },
+          {
+            "title": "语音与构词 · 三对清浊辅音",
+            "items": [
+              "跟读 pack / back、town / down、coat / goat，听 /p/ 与 /b/、/t/ 与 /d/、/k/ 与 /g/。区分 direct 和 director、act 和 actor。"
+            ]
+          },
+          {
+            "title": "项目 · 写影评，构思短片",
+            "items": [
+              "把事实和个人评价分开。先说片名、类型和情节，再用一个镜头说明评价，最后推荐给合适的人。拍自己的短片时用三格画面安排起因、变化和结尾。",
+              "The Last Bus is a short comedy. A girl races to catch a bus. The final scene is funnier than the race because the driver is her dad."
+            ]
+          },
+          {
+            "title": "单元自测 · 读排片表",
+            "items": [
+              "A 片长 50 分钟，B 片长 75 分钟，C 片长 90 分钟。三片都在 16:10 开场，17:10 得离开。能看完哪部？用 long 的两种形式比较 B 和 A，再介绍 C。",
+              "只能看完 A，17:00 结束。B is longer than A. C is the longest of the three."
+            ],
+            "self_check": true
           }
         ]
       },
@@ -81,29 +115,46 @@
         "title": "U6 Mountains and rivers · 山川河流",
         "blocks": [
           {
-            "title": "主题词汇与搭配",
+            "title": "读懂地理信息 · 课本第 92-107 页",
             "items": [
-              "mountain 山，river 河流，bank 河岸，flow 流动，scenery 风景，go hiking 徒步，protect the river 保护河流。",
-              "读地理材料时先圈出比较对象，再标出数值和单位。high 常描述高度，long 描述长度，wide 描述宽度。",
-              "语音复习：fan / van、sip / zip。用词典查 bank 的不同释义：river bank 是河岸，bank account 中的 bank 是银行。"
+              "height 高度，length 长度，be located in 位于，flow 流动，bank 河岸，provide 提供，have ... in common 有共同点。",
+              "听地理问答时用“地名、数字、单位、特点”记笔记。high 说高度，long 说长度，wide 说宽度。用词典查 bank 时结合 river 或 money 选词义。"
             ]
           },
           {
-            "title": "目录语法：(not) as ... as",
+            "title": "同级比较 · 语法附录第 139-140 页",
             "items": [
-              "as + 形容词原级 + as 表示两者在某一方面相同：The west path is as wide as the east path.",
-              "not as + 形容词原级 + as 表示前者在这一方面不及后者：The hill is not as high as the mountain. 也可改写成 The mountain is higher than the hill.",
-              "as 与 as 之间用原级：as long as，not as deep as。改写时检查主语顺序和实际比较结果。",
-              "复习旅行经历的表达：They have been to the river park before. 表示曾去过；They have gone to the river park. 表示已去了那里，尚未回来。"
+              "as + 形容词原级 + as 表示一样。否定可用 not as ... as 或 not so ... as。Hill A isn’t as high as Hill B. 改写时交换对象，Hill B is higher than Hill A."
             ]
           },
           {
-            "title": "读地理短文，写旅行明信片",
+            "title": "先数对象，再选 both、neither、all、none",
             "items": [
-              "阅读时可按“地理特征 → 对城市的作用 → 人们如何保护”整理信息。听露营或徒步安排时留意路线、距离、天气和须携带的物品。",
-              "明信片可写称呼、地点、一个亲眼看到的景象、一个比较句或感受，再加署名。",
-              "示例：Dear Mia, I walked along the river this morning. The old bridge is not as wide as the new one, but the view from it is lovely. See you soon, Lin."
+              "两者都符合用 both，两者都不符合用 neither。Both paths are open. Neither of the two paths is steep. 配对结构有 both ... and ... 和 neither ... nor ...。",
+              "三者及以上都符合用 all，都不符合用 none。All three parks are open. None of the information is new. 遇到 water 等不可数名词，用单数谓语。",
+              "对于复数可数名词，教材示例中 neither of 和 none of 后用单数谓语。实际英语中也可见复数形式，答题先看主语和题目要求。"
             ]
+          },
+          {
+            "title": "语音与交流 · 两对清浊辅音",
+            "items": [
+              "读 fan / van 和 sip / zip，听 /f/、/v/、/s/、/z/。参加远足时可以用 I promise to stay with the group. 作出承诺。"
+            ]
+          },
+          {
+            "title": "项目 · 写一张明信片，做一页风景折页",
+            "items": [
+              "明信片写称呼、所见、感受和署名。折页再加路线、一个可核实的数据和保护环境的建议。",
+              "Dear Lin, I walked beside the river today. Its east bank is as green as the west bank. Both paths are quiet. Wish you were here! Mei"
+            ]
+          },
+          {
+            "title": "单元自测 · 数一数有几条路",
+            "items": [
+              "两条路线都短，都不陡。____ routes are short. ____ of the two is steep. 三座公园都开放，____ three parks are open. 一点水都没浪费，____ of the water was wasted.",
+              "依次填 Both、Neither、All、None。先判断两者、三者或不可数，再判断全部肯定还是全部否定。"
+            ],
+            "self_check": true
           }
         ]
       }
@@ -270,31 +321,32 @@
     {
       "id": "listen-06",
       "type": "listening_choice",
-      "prompt": "What does the speaker say about the Green River?",
+      "prompt": "What is true of both paths?",
       "options": [
         {
           "id": "a",
-          "text": "It is wider at the bridge."
+          "text": "They are two kilometres long."
         },
         {
           "id": "b",
-          "text": "It is the longer of the two rivers."
+          "text": "They start at the same bridge."
         },
         {
           "id": "c",
-          "text": "It cannot carry boats."
+          "text": "They go through the woods."
         },
         {
           "id": "d",
-          "text": "It runs under a different bridge."
+          "text": "They take three hours."
         }
       ],
       "answer": "b",
-      "explanation": "East River 在这里较宽，Green River 较长。题目问的是 Green River。",
-      "audio_file": "shanghai-grade7-term1-final-v1/listen-06.wav",
-      "listening_text": "From this bridge you can see two rivers meet. The East River is wider here, but the Green River is longer. Boats can travel on both when the water is high enough.",
+      "explanation": "both 说的是两条路起点相同。neither 说明两条路都不穿过树林。两条路的长度也不同。",
+      "audio_file": "shanghai-grade7-term1-final-v1/listen-06-review-v2.wav",
+      "listening_text": "We have two paths to the waterfall. Both paths start at the bridge. The east path is two kilometres long, and the west one is three. Neither path goes through the woods. Remember to meet at the bridge at nine.",
       "english": "Question 6",
-      "chinese": "听力选择"
+      "chinese": "听力选择",
+      "translation": "去瀑布有两条小路，都从桥边出发。东边的小路长两千米，西边的长三千米。两条路都不穿过树林。记得九点在桥边集合。"
     },
     {
       "id": "listen-07",
@@ -428,12 +480,12 @@
     {
       "id": "fill-2",
       "type": "fill_blank",
-      "prompt": "The students have already ______ (write) two reviews for the film club.（填所给词的适当形式）",
+      "prompt": "The students have already ______ (write) a review. They finished it yesterday.",
       "answer": "written",
       "accepted_answers": [
         "written"
       ],
-      "explanation": "have 后用过去分词。write 的过去分词是 written。",
+      "explanation": "第一句强调现在已有影评，have 后接过去分词 written。第二句说明昨天完成的具体动作，使用一般过去时。",
       "english": "Question 12",
       "chinese": "语法填空"
     },
@@ -536,24 +588,24 @@
     {
       "id": "fill-11",
       "type": "fill_blank",
-      "prompt": "Both paths are two kilometres long. The east path is as ______ (long) as the west path.（填所给词的适当形式）",
-      "answer": "long",
+      "prompt": "______ (Both / Neither) of the two paths are flat. There are no hills on either route.",
+      "answer": "Both",
       "accepted_answers": [
-        "long"
+        "Both"
       ],
-      "explanation": "路程相同用 as long as，两个 as 中间用 long 原级。",
+      "explanation": "两条路线都没有山坡，表示两者都平坦，填 Both。后面的 are 也提示主语是复数。",
       "english": "Question 21",
       "chinese": "语法填空"
     },
     {
       "id": "fill-12",
       "type": "fill_blank",
-      "prompt": "I have ______ (be) to the river park three times, and I would like to go again.（填所给词的适当形式）",
-      "answer": "been",
+      "prompt": "We checked four different facts on the sign. Every one was wrong. ______ (All / None) of the information was correct.",
+      "answer": "None",
       "accepted_answers": [
-        "been"
+        "None"
       ],
-      "explanation": "have been to 表示曾去过某地。这里要填 be 的过去分词 been。",
+      "explanation": "四条信息都错了，填 None。information 是不可数名词，后面接单数 was。",
       "english": "Question 22",
       "chinese": "语法填空"
     },
@@ -638,25 +690,27 @@
     {
       "id": "rewrite-7",
       "type": "rewrite",
-      "prompt": "This hill is 600 metres high. That hill is also 600 metres high.（用 as ... as 合为一句，以 This hill 开头）",
-      "answer": "This hill is as high as that hill.",
+      "prompt": "The east path is not steep. The west path is not steep either.（用 Neither of the two paths 和 is 合成一句）",
+      "answer": "Neither of the two paths is steep.",
       "accepted_answers": [
-        "This hill is as high as that hill.",
-        "This hill is as high as that one."
+        "Neither of the two paths is steep."
       ],
-      "explanation": "两座山丘一样高，两次 as 中间用 high。",
+      "explanation": "否定两条路中的每一条，使用 Neither of the two paths。按题目要求和教材例句用单数谓语 is。",
       "english": "Question 29",
       "chinese": "句型转换"
     },
     {
       "id": "rewrite-8",
       "type": "rewrite",
-      "prompt": "The river path is not as steep as the hill path.（用比较级改写，以 The hill path 开头）",
-      "answer": "The hill path is steeper than the river path.",
+      "prompt": "The three peaks are each 600 metres high.（用 All three peaks 开头改写，保留数字和单位）",
+      "answer": "All three peaks are 600 metres high.",
       "accepted_answers": [
-        "The hill path is steeper than the river path."
+        "All three peaks are 600 metres high.",
+        "All three peaks are 600 meters high.",
+        "All three peaks are 600 m high.",
+        "All three peaks are 600m high."
       ],
-      "explanation": "河边小路不及山路陡，换主语后用 steeper than。",
+      "explanation": "三座山峰高度相同，都符合条件，用 All three peaks 作主语，后面接 are。",
       "english": "Question 30",
       "chinese": "句型转换"
     },
@@ -895,31 +949,31 @@
     {
       "id": "reading-river-4",
       "type": "reading_choice",
-      "prompt": "Through a Camera, Along a River\n\nFor the school film festival, Yara and her team made a short film about two parts of the Willow River. The upper part near the hills was not as wide as the stretch by the town. Near the hills, the team recorded water running over stones. By the town, they filmed people using a path built along the bank.\n\nAt first they planned to put music over the whole film. During a test showing, two classmates said they could see the difference between the places but could not imagine standing there. The team decided to play the original sound for twenty seconds in each place, with no music. At the festival, a viewer said, “I could hear the stream before I saw it. Then I heard footsteps in the town.”\n\nThe film was shorter than most of the others. In her review, Mei wrote that those quiet moments made the two places easier to remember.\n\nWhich sounds did the festival viewer mention?",
+      "prompt": "Through a Camera, Along a River\n\nFor the school film festival, Yara and her team made a short film about two parts of the Willow River. The upper part near the hills was not as wide as the stretch by the town. Near the hills, the team recorded water running over stones. By the town, they filmed people using a path built along the bank.\n\nAt first they planned to put music over the whole film. During a test showing, two classmates said they could see the difference between the places but could not imagine standing there. The team decided to play the original sound for twenty seconds in each place, with no music. At the festival, a viewer said, “I could hear the stream before I saw it. Then I heard footsteps in the town.”\n\nThe film was shorter than most of the others. In her review, Mei wrote that those quiet moments made the two places easier to remember.\n\nWhat did the team record in both places?",
       "options": [
         {
           "id": "a",
-          "text": "Wind and music."
+          "text": "A conversation."
         },
         {
           "id": "b",
-          "text": "A bird and a boat."
+          "text": "The sound of footsteps."
         },
         {
           "id": "c",
-          "text": "A stream and footsteps."
+          "text": "Sounds from the real setting."
         },
         {
           "id": "d",
-          "text": "Rain and a bell."
+          "text": "The same piece of music."
         }
       ],
       "answer": "c",
-      "explanation": "观众提到先听到溪流声，随后听到镇上的脚步声。",
+      "explanation": "一处录到流水，一处录到脚步。两地声音不同，共同点是都保留现场原声。",
       "passage_id": "reading-river",
-      "question_text": "Which sounds did the festival viewer mention?",
+      "question_text": "What did the team record in both places?",
       "english": "Question 39",
-      "chinese": "Which sounds did the festival viewer mention?"
+      "chinese": "What did the team record in both places?"
     },
     {
       "id": "reading-river-5",
@@ -949,6 +1003,16 @@
       "question_text": "What did Mei think of the moments without music?",
       "english": "Question 40",
       "chinese": "What did Mei think of the moments without music?"
+    }
+  ],
+  "references": [
+    {
+      "label": "上海教育出版社教材目录",
+      "url": "https://www.seph.com.cn/textbook"
+    },
+    {
+      "label": "教师专业发展知识服务网 · 初中英语七年级上册",
+      "url": "https://www.iseph.com/"
     }
   ]
 }
