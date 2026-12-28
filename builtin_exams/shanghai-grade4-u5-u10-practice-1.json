@@ -1,0 +1,1015 @@
+{
+  "id": "builtin-shanghai-grade4-u5-u10-practice-1",
+  "grade": 4,
+  "term": 1,
+  "scope": "U5-U10",
+  "practice_label": "练习卷一 · 基础巩固",
+  "name": "上海四年级上册英语 · U5-U10 期末练习卷一 · 基础巩固（含听力）",
+  "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
+  "description": "先练六个单元的基本词形和问答，读短文时找出谁在什么时间、什么地点做了什么。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
+  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "time_minutes": 45,
+  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "shared_review": true,
+  "exam_file": "shanghai-grade4-u5-u10-practice-1.pdf",
+  "knowledge": {
+    "title": "四年级上册英语 U5-U10 期末练习卷一 · 基础巩固",
+    "intro": "先练六个单元的基本词形和问答，读短文时找出谁在什么时间、什么地点做了什么。",
+    "sections": [
+      {
+        "id": "u5",
+        "title": "U5 地点 · Visiting places",
+        "blocks": [
+          {
+            "title": "看名词决定用 is 还是 are",
+            "items": [
+              "There is a cinema in the town. 镇上有一家电影院。",
+              "There are three shops by the river. 河边有三家商店。提问时把 are 放到 there 前。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "把 a bridge 换成 two bridges 再说一遍。There are two bridges near the park."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u6",
+        "title": "U6 秋天 · It's autumn!",
+        "blocks": [
+          {
+            "title": "从一片叶子说到一片秋景",
+            "items": [
+              "一片叶子是 a leaf，两片是 two leaves。指近处的多个事物用 these，指远处的用 those。",
+              "Look! The children are collecting leaves. 说眼前正在发生的动作，要有 be 和动词的 -ing 形式。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "把 That leaf is red. 说成复数。核对一下，应该是 Those leaves are red."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u7",
+        "title": "U7 健康早餐 · My healthy breakfast",
+        "blocks": [
+          {
+            "title": "分清早餐里哪些东西可以数",
+            "items": [
+              "an egg、two sandwiches 可以直接数。milk 和 bread 常用 some 表示一些。",
+              "I have milk. 换成第三人称单数是 Mia has milk. 提问时用 Does Mia have milk?"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "说说一周吃两次面包怎么表达。可以说 I have bread twice a week."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u8",
+        "title": "U8 诚实 · Be honest",
+        "blocks": [
+          {
+            "title": "说实话并提出建议",
+            "items": [
+              "tell the truth 表示说实话，say sorry 表示道歉。honest 以元音开头，前面用 an。",
+              "He should help. 主语换成 he，should 后依然用动词原形。should not 可以缩写成 shouldn't。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "朋友捡到一支别人的笔，试着给他一条建议。You should give it to the teacher."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u9",
+        "title": "U9 钟点与作息 · What time is it?",
+        "blocks": [
+          {
+            "title": "分清钟点和活动时间",
+            "items": [
+              "What time is it? 问现在几点。It's six thirty. 表示六点半。",
+              "What time do you get up? 问几点起床。回答具体动作时，钟点前加 at。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "用两种方式说该上学了。It's time for school. 也可以说 It's time to go to school."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u10",
+        "title": "U10 天气 · Weather",
+        "blocks": [
+          {
+            "title": "天气句要有 be 动词",
+            "items": [
+              "sun 变 sunny，cloud 变 cloudy，wind 变 windy。描述天气可以说 It is cloudy.",
+              "What is the weather like? 和 How is the weather? 都能用来问天气。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "把晴朗和凉爽说在一句话里。It's sunny and cool today."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading_passages": [
+    {
+      "id": "reading-a",
+      "title": "A Leaf Boat",
+      "text": "It is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。"
+    },
+    {
+      "id": "reading-b",
+      "title": "The Last Egg",
+      "text": "It is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，选出小商店旁边的建筑。",
+      "english": "Question 1",
+      "chinese": "听录音，选出小商店旁边的建筑。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A school."
+        },
+        {
+          "id": "b",
+          "text": "A cinema."
+        },
+        {
+          "id": "c",
+          "text": "A museum."
+        },
+        {
+          "id": "d",
+          "text": "A supermarket."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Next to the shop 表示在商店旁边，后面说的是 a cinema。博物馆在河边。",
+      "listening_text": "There is a small shop in our street. Next to the shop is a cinema. The museum is near the river.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-01.wav"
+    },
+    {
+      "id": "q02",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，选出桥下小船的数量。",
+      "english": "Question 2",
+      "chinese": "听录音，选出桥下小船的数量。",
+      "options": [
+        {
+          "id": "a",
+          "text": "One."
+        },
+        {
+          "id": "b",
+          "text": "Two."
+        },
+        {
+          "id": "c",
+          "text": "Five."
+        },
+        {
+          "id": "d",
+          "text": "Three."
+        }
+      ],
+      "answer": "d",
+      "explanation": "题目只问 under the bridge，桥下有三条船。另两条在房子附近。",
+      "listening_text": "Look at the river. There are three boats under the bridge and two boats near the houses.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-02.wav"
+    },
+    {
+      "id": "q03",
+      "type": "listening_choice",
+      "unit": "u6",
+      "prompt": "听录音，选出孩子放进书里的东西。",
+      "english": "Question 3",
+      "chinese": "听录音，选出孩子放进书里的东西。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A red leaf."
+        },
+        {
+          "id": "b",
+          "text": "A yellow leaf."
+        },
+        {
+          "id": "c",
+          "text": "A red apple."
+        },
+        {
+          "id": "d",
+          "text": "A yellow flower."
+        }
+      ],
+      "answer": "a",
+      "explanation": "the red one 指前面的 a red leaf，黄色的叶子送给了妹妹。",
+      "listening_text": "I can see a red leaf and a yellow leaf. I put the red one in my book and give the yellow one to my sister.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-03.wav"
+    },
+    {
+      "id": "q04",
+      "type": "listening_choice",
+      "unit": "u6",
+      "prompt": "听录音，选出爷爷在农场做的事。",
+      "english": "Question 4",
+      "chinese": "听录音，选出爷爷在农场做的事。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Picking apples."
+        },
+        {
+          "id": "b",
+          "text": "Collecting leaves."
+        },
+        {
+          "id": "c",
+          "text": "Taking photos."
+        },
+        {
+          "id": "d",
+          "text": "Flying a kite."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Grandpa 后接 is taking photos。摘苹果的是妈妈。",
+      "listening_text": "It is autumn. Mum is picking apples on the farm. Grandpa is taking photos of the trees. I am helping Mum.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-04.wav"
+    },
+    {
+      "id": "q05",
+      "type": "listening_choice",
+      "unit": "u7",
+      "prompt": "听录音，选出 Mia 早餐喝的饮料。",
+      "english": "Question 5",
+      "chinese": "听录音，选出 Mia 早餐喝的饮料。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Milk."
+        },
+        {
+          "id": "b",
+          "text": "Water."
+        },
+        {
+          "id": "c",
+          "text": "Apple juice."
+        },
+        {
+          "id": "d",
+          "text": "Orange juice."
+        }
+      ],
+      "answer": "b",
+      "explanation": "with it 指搭配面包，Mia 早餐喝水，晚上才喝牛奶。",
+      "listening_text": "Mia has some bread for breakfast. She drinks water with it. She has milk at night.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-05.wav"
+    },
+    {
+      "id": "q06",
+      "type": "listening_choice",
+      "unit": "u7",
+      "prompt": "听录音，选出 Sam 每周吃鸡蛋的次数。",
+      "english": "Question 6",
+      "chinese": "听录音，选出 Sam 每周吃鸡蛋的次数。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Twice a week."
+        },
+        {
+          "id": "b",
+          "text": "Once a week."
+        },
+        {
+          "id": "c",
+          "text": "Three times a week."
+        },
+        {
+          "id": "d",
+          "text": "Every day."
+        }
+      ],
+      "answer": "a",
+      "explanation": "twice a week 表示每周两次。every day 说的是吃水果。",
+      "listening_text": "Sam likes eggs. He has an egg for breakfast twice a week. He eats fruit every day.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-06.wav"
+    },
+    {
+      "id": "q07",
+      "type": "listening_choice",
+      "unit": "u8",
+      "prompt": "听录音，选出 Ann 弄坏的东西。",
+      "english": "Question 7",
+      "chinese": "听录音，选出 Ann 弄坏的东西。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A ruler."
+        },
+        {
+          "id": "b",
+          "text": "A cup."
+        },
+        {
+          "id": "c",
+          "text": "A toy boat."
+        },
+        {
+          "id": "d",
+          "text": "A pencil."
+        }
+      ],
+      "answer": "d",
+      "explanation": "breaks 后面是 her friend's pencil。船是 Ann 画的图案。",
+      "listening_text": "Ann is drawing a boat. Oh no! She breaks her friend's pencil. She says sorry and gives her friend a new pencil.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-07.wav"
+    },
+    {
+      "id": "q08",
+      "type": "listening_choice",
+      "unit": "u9",
+      "prompt": "听录音，选出 Leo 出门上学的时间。",
+      "english": "Question 8",
+      "chinese": "听录音，选出 Leo 出门上学的时间。",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 6:30."
+        },
+        {
+          "id": "b",
+          "text": "At 7:00."
+        },
+        {
+          "id": "c",
+          "text": "At 7:15."
+        },
+        {
+          "id": "d",
+          "text": "At 7:50."
+        }
+      ],
+      "answer": "c",
+      "explanation": "leaves home for school 表示出门上学，对应 seven fifteen。",
+      "listening_text": "Leo gets up at six thirty. He has breakfast at seven and leaves home for school at seven fifteen.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-08.wav"
+    },
+    {
+      "id": "q09",
+      "type": "listening_choice",
+      "unit": "u10",
+      "prompt": "听录音，选出公园里此刻的天气。",
+      "english": "Question 9",
+      "chinese": "听录音，选出公园里此刻的天气。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Sunny and warm."
+        },
+        {
+          "id": "b",
+          "text": "Cloudy and warm."
+        },
+        {
+          "id": "c",
+          "text": "Sunny and cold."
+        },
+        {
+          "id": "d",
+          "text": "Rainy and cold."
+        }
+      ],
+      "answer": "a",
+      "explanation": "录音先说 sunny，又补充 warm。要把两条信息合起来。",
+      "listening_text": "We are in the park. It is sunny now. There are no clouds in the sky. It is warm, too.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-09.wav"
+    },
+    {
+      "id": "q10",
+      "type": "listening_choice",
+      "unit": "u9",
+      "prompt": "听录音，选择现在该做的事。",
+      "english": "Question 10",
+      "chinese": "听录音，选择现在该做的事。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Go to bed."
+        },
+        {
+          "id": "b",
+          "text": "Read a story."
+        },
+        {
+          "id": "c",
+          "text": "Get up."
+        },
+        {
+          "id": "d",
+          "text": "Have dinner."
+        }
+      ],
+      "answer": "b",
+      "explanation": "现在是八点，该读故事。九点才睡觉。",
+      "listening_text": "It is eight o'clock. It is time to read a story. We go to bed at nine o'clock.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-1/listen-10.wav"
+    },
+    {
+      "id": "q11",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "There ________ (be) four bridges in this small town.",
+      "english": "Question 11",
+      "chinese": "语法填空",
+      "answer": "are",
+      "accepted_answers": [
+        "are"
+      ],
+      "explanation": "four bridges 是复数，there 后用 are。"
+    },
+    {
+      "id": "q12",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "Is there ________ cinema on this street? (a / an)",
+      "english": "Question 12",
+      "chinese": "语法填空",
+      "answer": "a",
+      "accepted_answers": [
+        "a"
+      ],
+      "explanation": "cinema 以辅音音素 /s/ 开头，单数前用 a。"
+    },
+    {
+      "id": "q13",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "One leaf is green. The other two ________ (leaf) are red.",
+      "english": "Question 13",
+      "chinese": "语法填空",
+      "answer": "leaves",
+      "accepted_answers": [
+        "leaves"
+      ],
+      "explanation": "leaf 变复数时把 f 改成 ves。"
+    },
+    {
+      "id": "q14",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "Look! The girls are ________ (pick) pears.",
+      "english": "Question 14",
+      "chinese": "语法填空",
+      "answer": "picking",
+      "accepted_answers": [
+        "picking"
+      ],
+      "explanation": "are 后用动词的 -ing 形式，pick 直接加 ing。"
+    },
+    {
+      "id": "q15",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "I have two ________ (sandwich) for breakfast.",
+      "english": "Question 15",
+      "chinese": "语法填空",
+      "answer": "sandwiches",
+      "accepted_answers": [
+        "sandwiches"
+      ],
+      "explanation": "sandwich 以 ch 结尾，复数加 es。"
+    },
+    {
+      "id": "q16",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "My brother ________ (drink) milk every morning.",
+      "english": "Question 16",
+      "chinese": "语法填空",
+      "answer": "drinks",
+      "accepted_answers": [
+        "drinks"
+      ],
+      "explanation": "主语 My brother 是第三人称单数，表示每天的习惯，drink 要加 s。"
+    },
+    {
+      "id": "q17",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "She is ________ honest girl. (a / an)",
+      "english": "Question 17",
+      "chinese": "语法填空",
+      "answer": "an",
+      "accepted_answers": [
+        "an"
+      ],
+      "explanation": "honest 的 h 不发音，第一个音是元音，前面用 an。"
+    },
+    {
+      "id": "q18",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "Paul should ________ (say) sorry to his friend.",
+      "english": "Question 18",
+      "chinese": "语法填空",
+      "answer": "say",
+      "accepted_answers": [
+        "say"
+      ],
+      "explanation": "should 后接动词原形，即使主语是 Paul 也用 say。"
+    },
+    {
+      "id": "q19",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "Our class starts ________ eight thirty. (in / on / at)",
+      "english": "Question 19",
+      "chinese": "语法填空",
+      "answer": "at",
+      "accepted_answers": [
+        "at"
+      ],
+      "explanation": "具体钟点 eight thirty 前用 at。"
+    },
+    {
+      "id": "q20",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "It's time ________ go home. (for / to)",
+      "english": "Question 20",
+      "chinese": "语法填空",
+      "answer": "to",
+      "accepted_answers": [
+        "to"
+      ],
+      "explanation": "go 是动词原形，使用 It's time to do something. 的结构。"
+    },
+    {
+      "id": "q21",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "It is a ________ (sun) day. Let's play outside.",
+      "english": "Question 21",
+      "chinese": "语法填空",
+      "answer": "sunny",
+      "accepted_answers": [
+        "sunny"
+      ],
+      "explanation": "空格修饰 day，用形容词 sunny。注意双写 n。"
+    },
+    {
+      "id": "q22",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "What ________ (be) the weather like in the park today?",
+      "english": "Question 22",
+      "chinese": "语法填空",
+      "answer": "is",
+      "accepted_answers": [
+        "is"
+      ],
+      "explanation": "weather 作不可数名词，问今天的天气用 is。"
+    },
+    {
+      "id": "q23",
+      "type": "rewrite",
+      "unit": "u5",
+      "prompt": "There are two boats on the river.\n改为一般疑问句，保留 two。",
+      "english": "Question 23",
+      "chinese": "句型转换",
+      "answer": "Are there two boats on the river?",
+      "accepted_answers": [
+        "Are there two boats on the river?"
+      ],
+      "explanation": "把 are 放到 there 前，保留 two boats 和地点。"
+    },
+    {
+      "id": "q24",
+      "type": "rewrite",
+      "unit": "u5",
+      "prompt": "There is a shop near the park.\n改为否定句。",
+      "english": "Question 24",
+      "chinese": "句型转换",
+      "answer": "There isn't a shop near the park.",
+      "accepted_answers": [
+        "There isn't a shop near the park.",
+        "There is not a shop near the park.",
+        "There's not a shop near the park.",
+        "There is no shop near the park.",
+        "There's no shop near the park."
+      ],
+      "explanation": "is 后加 not，也可用 no 替换 a。"
+    },
+    {
+      "id": "q25",
+      "type": "rewrite",
+      "unit": "u6",
+      "prompt": "This leaf is brown.\n把 This 改为 These，整句改为复数。",
+      "english": "Question 25",
+      "chinese": "句型转换",
+      "answer": "These leaves are brown.",
+      "accepted_answers": [
+        "These leaves are brown."
+      ],
+      "explanation": "指示词、名词和 be 动词要一起变。brown 不变。"
+    },
+    {
+      "id": "q26",
+      "type": "rewrite",
+      "unit": "u7",
+      "prompt": "Tom has bread for breakfast.\n改为一般疑问句。",
+      "english": "Question 26",
+      "chinese": "句型转换",
+      "answer": "Does Tom have bread for breakfast?",
+      "accepted_answers": [
+        "Does Tom have bread for breakfast?"
+      ],
+      "explanation": "Tom 是第三人称单数。句首用 Does，has 还原为 have。"
+    },
+    {
+      "id": "q27",
+      "type": "rewrite",
+      "unit": "u8",
+      "prompt": "We should tell lies.\n改为否定句，给出正确的建议。",
+      "english": "Question 27",
+      "chinese": "句型转换",
+      "answer": "We should not tell lies.",
+      "accepted_answers": [
+        "We should not tell lies.",
+        "We shouldn't tell lies."
+      ],
+      "explanation": "否定词加在 should 后，tell 保持原形。"
+    },
+    {
+      "id": "q28",
+      "type": "rewrite",
+      "unit": "u9",
+      "prompt": "We go home at four thirty.\n用 What time 对 at four thirty 提问，保留 we。",
+      "english": "Question 28",
+      "chinese": "句型转换",
+      "answer": "What time do we go home?",
+      "accepted_answers": [
+        "What time do we go home?"
+      ],
+      "explanation": "用 What time 代替时间短语，主语 we 前加 do。"
+    },
+    {
+      "id": "q29",
+      "type": "rewrite",
+      "unit": "u9",
+      "prompt": "It is time for breakfast.\n用 time to 和 have 改写，意思不变。",
+      "english": "Question 29",
+      "chinese": "句型转换",
+      "answer": "It is time to have breakfast.",
+      "accepted_answers": [
+        "It is time to have breakfast.",
+        "It's time to have breakfast."
+      ],
+      "explanation": "time for 后可接早餐这个名词，time to 后要用 have breakfast。"
+    },
+    {
+      "id": "q30",
+      "type": "rewrite",
+      "unit": "u10",
+      "prompt": "It is windy today.\n改为一般疑问句，保留 today。",
+      "english": "Question 30",
+      "chinese": "句型转换",
+      "answer": "Is it windy today?",
+      "accepted_answers": [
+        "Is it windy today?"
+      ],
+      "explanation": "将 is 提到 it 前，天气形容词 windy 保持原样。"
+    },
+    {
+      "id": "q31",
+      "type": "reading_choice",
+      "unit": "u9",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhen do Kate and Dad walk to the park?",
+      "english": "Question 31",
+      "chinese": "When do Kate and Dad walk to the park?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At six."
+        },
+        {
+          "id": "b",
+          "text": "At seven."
+        },
+        {
+          "id": "c",
+          "text": "At eight."
+        },
+        {
+          "id": "d",
+          "text": "At nine."
+        }
+      ],
+      "answer": "d",
+      "explanation": "第二句中 walk to the park 后面给出时间 at nine。",
+      "passage_id": "reading-a",
+      "question_text": "When do Kate and Dad walk to the park?"
+    },
+    {
+      "id": "q32",
+      "type": "reading_choice",
+      "unit": "u5",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhere is the lake?",
+      "english": "Question 32",
+      "chinese": "Where is the lake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In front of a shop."
+        },
+        {
+          "id": "b",
+          "text": "Under a bridge."
+        },
+        {
+          "id": "c",
+          "text": "Behind the playground."
+        },
+        {
+          "id": "d",
+          "text": "Next to a cinema."
+        }
+      ],
+      "answer": "c",
+      "explanation": "behind the playground 表示在游乐场后面。",
+      "passage_id": "reading-a",
+      "question_text": "Where is the lake?"
+    },
+    {
+      "id": "q33",
+      "type": "reading_choice",
+      "unit": "u6",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate pick up?",
+      "english": "Question 33",
+      "chinese": "What does Kate pick up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A little stick."
+        },
+        {
+          "id": "b",
+          "text": "A big leaf."
+        },
+        {
+          "id": "c",
+          "text": "A small apple."
+        },
+        {
+          "id": "d",
+          "text": "A yellow flower."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Kate 捡起一片大叶子，找到小树枝的是爸爸。",
+      "passage_id": "reading-a",
+      "question_text": "What does Kate pick up?"
+    },
+    {
+      "id": "q34",
+      "type": "reading_choice",
+      "unit": "u10",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat makes the boat move?",
+      "english": "Question 34",
+      "chinese": "What makes the boat move?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The wind."
+        },
+        {
+          "id": "b",
+          "text": "The rain."
+        },
+        {
+          "id": "c",
+          "text": "A fish."
+        },
+        {
+          "id": "d",
+          "text": "A bird."
+        }
+      ],
+      "answer": "a",
+      "explanation": "The wind blows. 和 The little boat moves! 连起来说明风吹动了小船。",
+      "passage_id": "reading-a",
+      "question_text": "What makes the boat move?"
+    },
+    {
+      "id": "q35",
+      "type": "reading_choice",
+      "unit": "u6",
+      "prompt": "阅读短文，选择正确答案。\n\nA Leaf Boat\nIt is a cool autumn morning. Kate and Dad walk to the park at nine. There is a little lake behind the playground. Many yellow leaves are on the ground. Kate picks up a big leaf. Dad finds a little stick. They make a boat with the leaf and the stick. Kate puts the boat on the lake. The wind blows. The little boat moves! Kate takes a photo of it for Mum.\nWords: stick 小树枝，move 移动。\n\nWhat does Kate take a photo of?",
+      "english": "Question 35",
+      "chinese": "What does Kate take a photo of?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dad's shoes."
+        },
+        {
+          "id": "b",
+          "text": "The playground."
+        },
+        {
+          "id": "c",
+          "text": "The leaf boat."
+        },
+        {
+          "id": "d",
+          "text": "Mum's bag."
+        }
+      ],
+      "answer": "c",
+      "explanation": "最后一句的 it 指上一句刚刚动起来的树叶船。",
+      "passage_id": "reading-a",
+      "question_text": "What does Kate take a photo of?"
+    },
+    {
+      "id": "q36",
+      "type": "reading_choice",
+      "unit": "u9",
+      "prompt": "阅读短文，选择正确答案。\n\nThe Last Egg\nIt is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。\n\nWhat time do Eva and Dan have breakfast?",
+      "english": "Question 36",
+      "chinese": "What time do Eva and Dan have breakfast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At seven."
+        },
+        {
+          "id": "b",
+          "text": "At eight."
+        },
+        {
+          "id": "c",
+          "text": "At nine."
+        },
+        {
+          "id": "d",
+          "text": "At ten."
+        }
+      ],
+      "answer": "b",
+      "explanation": "文中 have breakfast at eight 指八点吃早饭。",
+      "passage_id": "reading-b",
+      "question_text": "What time do Eva and Dan have breakfast?"
+    },
+    {
+      "id": "q37",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nThe Last Egg\nIt is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。\n\nHow many eggs are on the table at first?",
+      "english": "Question 37",
+      "chinese": "How many eggs are on the table at first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Four."
+        },
+        {
+          "id": "b",
+          "text": "Three."
+        },
+        {
+          "id": "c",
+          "text": "Two."
+        },
+        {
+          "id": "d",
+          "text": "One."
+        }
+      ],
+      "answer": "d",
+      "explanation": "only one egg 中的 only 提醒我们桌上起初只有一个鸡蛋。",
+      "passage_id": "reading-b",
+      "question_text": "How many eggs are on the table at first?"
+    },
+    {
+      "id": "q38",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nThe Last Egg\nIt is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。\n\nWho eats the egg?",
+      "english": "Question 38",
+      "chinese": "Who eats the egg?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dan."
+        },
+        {
+          "id": "b",
+          "text": "Dad."
+        },
+        {
+          "id": "c",
+          "text": "Eva."
+        },
+        {
+          "id": "d",
+          "text": "Mum."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Eva wants it too. 后的 She 指 Eva，她吃了鸡蛋。",
+      "passage_id": "reading-b",
+      "question_text": "Who eats the egg?"
+    },
+    {
+      "id": "q39",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nThe Last Egg\nIt is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。\n\nWhat does Eva say when Dan asks about the egg?",
+      "english": "Question 39",
+      "chinese": "What does Eva say when Dan asks about the egg?",
+      "options": [
+        {
+          "id": "a",
+          "text": "I ate it. I'm sorry."
+        },
+        {
+          "id": "b",
+          "text": "It is on the table."
+        },
+        {
+          "id": "c",
+          "text": "I don't know."
+        },
+        {
+          "id": "d",
+          "text": "You ate it."
+        }
+      ],
+      "answer": "a",
+      "explanation": "Eva 说 I ate it. 承认是自己吃的，并向 Dan 道歉。",
+      "passage_id": "reading-b",
+      "question_text": "What does Eva say when Dan asks about the egg?"
+    },
+    {
+      "id": "q40",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nThe Last Egg\nIt is Sunday. Eva and her brother Dan have breakfast at eight. Eva has bread and milk. Dan likes eggs. There is only one egg on the table. Eva wants it too. She takes the egg and eats it. Dan asks, 'Where is the egg?' Eva looks at him. 'I ate it. I'm sorry,' she says. 'Would you like half of my bread?' Dan smiles. 'Yes, please.' They share the bread.\nWords: ate 吃了，half 一半，share 分享。\n\nWhat do they do at the end?",
+      "english": "Question 40",
+      "chinese": "What do they do at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "They make eggs."
+        },
+        {
+          "id": "b",
+          "text": "They go shopping."
+        },
+        {
+          "id": "c",
+          "text": "They drink juice."
+        },
+        {
+          "id": "d",
+          "text": "They share the bread."
+        }
+      ],
+      "answer": "d",
+      "explanation": "最后一句 They share the bread. 说明两人一起分面包。",
+      "passage_id": "reading-b",
+      "question_text": "What do they do at the end?"
+    }
+  ]
+}

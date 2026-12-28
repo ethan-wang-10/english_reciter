@@ -111,12 +111,18 @@ def question_range(group: list) -> str:
 
 def exam_story(data: dict, st: dict) -> list:
     semester, kind, scope = labels(data)
+    paper_label = data.get('practice_label', '模拟考卷')
+    if data.get('practice_label'):
+        st = {**st,
+              'body': st['body'].clone('practiceBody', fontSize=11.5, leading=19),
+              'question': st['question'].clone('practiceQuestion', fontSize=12, leading=20),
+              'option': st['option'].clone('practiceOption', fontSize=11.5, leading=18)}
     groups = OrderedDict((name, []) for name in ('listening_choice', 'fill_blank', 'rewrite', 'reading_choice'))
     for number, question in enumerate(data['questions'], 1):
         groups[question['type']].append((number, question))
     total = len(data['questions'])
     story = [p(f'{"MIDTERM" if kind == "期中" else "FINAL"} PRACTICE / {scope}', st['eyebrow']),
-             p(f'英语{kind}模拟考卷', st['title'], True), p(f'{semester} · {scope} · 含听力', st['chapter'], True),
+             p(f'英语{kind}{paper_label}', st['title'], True), p(f'{semester} · {scope} · 含听力', st['chapter'], True),
              p(f"共 {total} 题，按答对题数比例折算百分制。建议 {data['time_minutes']} 分钟完成。", st['body']),
              p('班级：____________  姓名：____________  日期：____________', st['body']),
              box('听力采用正常语速，每段朗读两遍，中间间隔 2 秒。可在 english.itorange.online 的“考前准备”中选择对应考卷播放。先完成学生卷，再核对后附答案、解析和听力稿。', st['small'])]
@@ -135,7 +141,10 @@ def exam_story(data: dict, st: dict) -> list:
         story += [PageBreak(), p(f'{heading}（{question_range(group)}）', st['chapter'], True),
                   p('只写空缺部分。' if name == 'fill_blank' else '按要求写完整英文句子。', st['small'])]
         for number, question in group:
-            block = [p(f"{number}. {question['prompt']}", st['question'])]
+            prompt = question['prompt']
+            if name == 'fill_blank' and data.get('practice_label'):
+                prompt = prompt.replace('________', '_' * 18)
+            block = [p(f"{number}. {prompt}", st['question'])]
             if name == 'rewrite':
                 block += [WritingLine(), Spacer(1, 10)]
             else:
@@ -179,14 +188,19 @@ def build(source: Path, output_root: Path = ROOT / 'output/pdf',
     st = styles()
     report = {'paper_id': data['id']}
     from pypdf import PdfReader
-    for name, title, story in (
-        ('source_file', f'{semester}{kind}知识点梳理_{scope}', knowledge_story(data, st)),
-        ('exam_file', f'{semester}{kind}模拟考卷_{scope}_含听力与答案', exam_story(data, st)),
-    ):
+    paper_label = data.get('practice_label', '模拟考卷')
+    outputs = []
+    if not data.get('shared_review'):
+        outputs.append(('source_file', f'{semester}{kind}知识点梳理_{scope}', knowledge_story, '知识点梳理'))
+    outputs.append(('exam_file', f'{semester}{kind}{paper_label}_{scope}_含听力与答案',
+                    exam_story, kind + data.get('practice_label', '模拟卷')))
+    for name, title, make_story, header in outputs:
+        if Path(title).name != title:
+            raise ValueError('PDF titles must be plain basenames')
         if Path(data[name]).name != data[name]:
             raise ValueError('PDF filenames must be plain basenames')
         output = output_root / (title + '.pdf')
-        document(output, story, title, f'{semester} / {scope}', '知识点梳理' if name == 'source_file' else f'{kind}模拟卷')
+        document(output, make_story(data, st), title, f'{semester} / {scope}', header)
         destination = static_root / data[name]
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(output, destination)

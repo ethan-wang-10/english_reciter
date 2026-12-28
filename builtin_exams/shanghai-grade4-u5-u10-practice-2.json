@@ -1,0 +1,1012 @@
+{
+  "id": "builtin-shanghai-grade4-u5-u10-practice-2",
+  "grade": 4,
+  "term": 1,
+  "scope": "U5-U10",
+  "practice_label": "练习卷二 · 情境运用",
+  "name": "上海四年级上册英语 · U5-U10 期末练习卷二 · 情境运用（含听力）",
+  "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
+  "description": "把英语用到出行通知和早餐安排里，练习听清地点、读懂时间表，再根据天气或人物的选择判断下一步。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
+  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "time_minutes": 45,
+  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "shared_review": true,
+  "exam_file": "shanghai-grade4-u5-u10-practice-2.pdf",
+  "knowledge": {
+    "title": "四年级上册英语 U5-U10 期末练习卷二 · 情境运用",
+    "intro": "把英语用到出行通知和早餐安排里，练习听清地点、读懂时间表，再根据天气或人物的选择判断下一步。",
+    "sections": [
+      {
+        "id": "u5",
+        "title": "U5 地点 · Visiting places",
+        "blocks": [
+          {
+            "title": "读清出发地、集合处和目的地",
+            "items": [
+              "Meet at the gate. 表示在门口碰面。Go to the farm. 说明要去的地方。",
+              "The shop is in front of the school. 商店在学校前面。换个角度可以说 The school is behind the shop."
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "画一条河，在河上画两座桥。问问同伴 How many bridges are there?"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u6",
+        "title": "U6 秋天 · It's autumn!",
+        "blocks": [
+          {
+            "title": "先给秋游活动排顺序",
+            "items": [
+              "before lunch 是午饭前，after lunch 是午饭后。先把这些词圈出来，再找动作。",
+              "We pick fruit every autumn. 说的是每年都做的事。We are picking fruit now. 说的是眼前的动作。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "听到 Look! The girls are taking photos. 你能指出她们此刻在做什么吗？"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u7",
+        "title": "U7 健康早餐 · My healthy breakfast",
+        "blocks": [
+          {
+            "title": "把一周的早餐换成频率",
+            "items": [
+              "How often 问多久一次，How many 问数量。吃两个鸡蛋和每周吃两次鸡蛋是不同的信息。",
+              "I have an egg on Tuesdays and Thursdays. 两个不同的日子合起来就是 twice a week。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "星期一、三、五喝牛奶，一周几次？试着说 I drink milk three times a week."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u8",
+        "title": "U8 诚实 · Be honest",
+        "blocks": [
+          {
+            "title": "拿错了东西怎么办",
+            "items": [
+              "by mistake 表示无意中做错。give it back 表示把它还回去。",
+              "I am sorry. I took your pen by mistake. 先道歉，再把来龙去脉讲清楚。took 是 take 的过去式。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "把给同学的建议说完整。You should give the pen back to her. 留意 to 后的 her。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u9",
+        "title": "U9 钟点与作息 · What time is it?",
+        "blocks": [
+          {
+            "title": "几个钟点对应几件事",
+            "items": [
+              "The bus comes at seven ten. It leaves at seven twenty. 公交车到站和发车差十分钟。",
+              "on Friday 说星期，at seven 说钟点。两个时间可以用在同一句里。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "试着询问 Lily 几点到校。What time does Lily get to school?"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u10",
+        "title": "U10 天气 · Weather",
+        "blocks": [
+          {
+            "title": "天气有变化，安排也会变",
+            "items": [
+              "We can play outside if it is sunny. 只有符合天气条件，才能选对活动。",
+              "听到 but 时，留意后半句说的是另一个地方、另一个时段，还是改变后的计划。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "读 It is rainy in the morning but sunny in the afternoon. 想想什么时候更适合晒被子。"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading_passages": [
+    {
+      "id": "reading-a",
+      "title": "A Note for Class Four",
+      "text": "Dear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。"
+    },
+    {
+      "id": "reading-b",
+      "title": "Two Green Bags",
+      "text": "On Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，选出朋友们约好见面的地点。",
+      "english": "Question 1",
+      "chinese": "听录音，选出朋友们约好见面的地点。",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the museum."
+        },
+        {
+          "id": "b",
+          "text": "At the supermarket."
+        },
+        {
+          "id": "c",
+          "text": "At the bus stop."
+        },
+        {
+          "id": "d",
+          "text": "In the cinema."
+        }
+      ],
+      "answer": "c",
+      "explanation": "要区分目的地和见面地点。Meet me at the bus stop 明确了集合处。",
+      "listening_text": "Let's go to the new museum together. It is behind the supermarket. Meet me at the bus stop in front of the cinema.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-01.wav"
+    },
+    {
+      "id": "q02",
+      "type": "listening_choice",
+      "unit": "u6",
+      "prompt": "听录音，选出孩子们今天下午的活动。",
+      "english": "Question 2",
+      "chinese": "听录音，选出孩子们今天下午的活动。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Collecting leaves."
+        },
+        {
+          "id": "b",
+          "text": "Picking fruit."
+        },
+        {
+          "id": "c",
+          "text": "Having dinner."
+        },
+        {
+          "id": "d",
+          "text": "Buying pictures."
+        }
+      ],
+      "answer": "a",
+      "explanation": "After lunch 后面是 collect leaves，上午才是摘水果。",
+      "listening_text": "In the morning we pick fruit on the farm. After lunch we collect leaves for our autumn pictures. We go home before dinner.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-02.wav"
+    },
+    {
+      "id": "q03",
+      "type": "listening_choice",
+      "unit": "u7",
+      "prompt": "听录音，选出 Sue 每周带三明治的天数。",
+      "english": "Question 3",
+      "chinese": "听录音，选出 Sue 每周带三明治的天数。",
+      "options": [
+        {
+          "id": "a",
+          "text": "One day."
+        },
+        {
+          "id": "b",
+          "text": "Two days."
+        },
+        {
+          "id": "c",
+          "text": "Four days."
+        },
+        {
+          "id": "d",
+          "text": "Three days."
+        }
+      ],
+      "answer": "d",
+      "explanation": "三明治对应 Monday、Wednesday 和 Friday，合计三天。",
+      "listening_text": "Sue takes a sandwich to school on Monday, Wednesday and Friday. On Tuesday and Thursday she takes some bread.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-03.wav"
+    },
+    {
+      "id": "q04",
+      "type": "listening_choice",
+      "unit": "u8",
+      "prompt": "听录音，选出 Jim 在图书馆遇到的问题。",
+      "english": "Question 4",
+      "chinese": "听录音，选出 Jim 在图书馆遇到的问题。",
+      "options": [
+        {
+          "id": "a",
+          "text": "He loses a bag."
+        },
+        {
+          "id": "b",
+          "text": "There is juice on a book."
+        },
+        {
+          "id": "c",
+          "text": "He breaks a glass."
+        },
+        {
+          "id": "d",
+          "text": "He cannot find the teacher."
+        }
+      ],
+      "answer": "b",
+      "explanation": "书包里找到了书，麻烦是书上有果汁。Jim 告诉了老师。",
+      "listening_text": "Jim finds a library book in his bag. Oh dear! There is some juice on the book. Jim tells the teacher and asks for help.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-04.wav"
+    },
+    {
+      "id": "q05",
+      "type": "listening_choice",
+      "unit": "u9",
+      "prompt": "听录音，选出电影开始的时间。",
+      "english": "Question 5",
+      "chinese": "听录音，选出电影开始的时间。",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 2:15."
+        },
+        {
+          "id": "b",
+          "text": "At 4:00."
+        },
+        {
+          "id": "c",
+          "text": "At 2:30."
+        },
+        {
+          "id": "d",
+          "text": "At 3:30."
+        }
+      ],
+      "answer": "c",
+      "explanation": "The film starts 指电影开始，对应 two thirty。前后另有到达和结束时间。",
+      "listening_text": "We get to the cinema at two fifteen. The film starts at two thirty. It ends at four o'clock.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-05.wav"
+    },
+    {
+      "id": "q06",
+      "type": "listening_choice",
+      "unit": "u10",
+      "prompt": "听录音，选出海边的人现在应该带上的物品。",
+      "english": "Question 6",
+      "chinese": "听录音，选出海边的人现在应该带上的物品。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A sun hat."
+        },
+        {
+          "id": "b",
+          "text": "An umbrella."
+        },
+        {
+          "id": "c",
+          "text": "A ball."
+        },
+        {
+          "id": "d",
+          "text": "A kite."
+        }
+      ],
+      "answer": "b",
+      "explanation": "but 后说海边正在下雨，by the sea 对应 take an umbrella。",
+      "listening_text": "It is sunny in town, but it is raining by the sea. If you are by the sea, please take an umbrella.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-06.wav"
+    },
+    {
+      "id": "q07",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，选出从公园走到学校要经过的地方。",
+      "english": "Question 7",
+      "chinese": "听录音，选出从公园走到学校要经过的地方。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A bridge."
+        },
+        {
+          "id": "b",
+          "text": "A farm."
+        },
+        {
+          "id": "c",
+          "text": "A playground."
+        },
+        {
+          "id": "d",
+          "text": "A shop."
+        }
+      ],
+      "answer": "a",
+      "explanation": "walk across the bridge 是走过桥。公园和学校分在河的两边。",
+      "listening_text": "Our school is on one side of the river. The park is on the other side. We walk across the bridge to get back to school.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-07.wav"
+    },
+    {
+      "id": "q08",
+      "type": "listening_choice",
+      "unit": "u7",
+      "prompt": "听录音，选出餐盘里还缺的食物。",
+      "english": "Question 8",
+      "chinese": "听录音，选出餐盘里还缺的食物。",
+      "options": [
+        {
+          "id": "a",
+          "text": "The egg."
+        },
+        {
+          "id": "b",
+          "text": "The milk."
+        },
+        {
+          "id": "c",
+          "text": "The bread."
+        },
+        {
+          "id": "d",
+          "text": "The apple."
+        }
+      ],
+      "answer": "d",
+      "explanation": "前三样已经有了。苹果 still in my bag，还没有放到餐盘里。",
+      "listening_text": "Here is your breakfast. You have milk, an egg and some bread. Where is your apple? Oh, it is still in my bag.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-08.wav"
+    },
+    {
+      "id": "q09",
+      "type": "listening_choice",
+      "unit": "u8",
+      "prompt": "听录音，选出老师给 May 的建议。",
+      "english": "Question 9",
+      "chinese": "听录音，选出老师给 May 的建议。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the ruler."
+        },
+        {
+          "id": "b",
+          "text": "Buy a new bag."
+        },
+        {
+          "id": "c",
+          "text": "Return the ruler and say sorry."
+        },
+        {
+          "id": "d",
+          "text": "Put the ruler in a box."
+        }
+      ],
+      "answer": "c",
+      "explanation": "give it back to Ben 就是把尺还给 Ben，老师还提到要道歉。",
+      "listening_text": "May takes Ben's ruler home by mistake. Her teacher says, 'Please give it back to Ben tomorrow and say sorry to him.'",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-09.wav"
+    },
+    {
+      "id": "q10",
+      "type": "listening_choice",
+      "unit": "u10",
+      "prompt": "听录音，选出孩子们最后决定在哪里画画。",
+      "english": "Question 10",
+      "chinese": "听录音，选出孩子们最后决定在哪里画画。",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the art room."
+        },
+        {
+          "id": "b",
+          "text": "In the park."
+        },
+        {
+          "id": "c",
+          "text": "In the garden."
+        },
+        {
+          "id": "d",
+          "text": "At home."
+        }
+      ],
+      "answer": "a",
+      "explanation": "最初想在公园画画，因为风太大，最后改到美术教室画窗外的树。",
+      "listening_text": "We want to draw trees in the park. It is too windy there. Let's go to the art room and draw the trees outside the window.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-2/listen-10.wav"
+    },
+    {
+      "id": "q11",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "Are there ________ shops near the bus stop? (some / any，普通询问)",
+      "english": "Question 11",
+      "chinese": "语法填空",
+      "answer": "any",
+      "accepted_answers": [
+        "any"
+      ],
+      "explanation": "普通的一般疑问句里询问有没有一些商店，通常用 any。"
+    },
+    {
+      "id": "q12",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "How many ________ (house) are there by the lake?",
+      "english": "Question 12",
+      "chinese": "语法填空",
+      "answer": "houses",
+      "accepted_answers": [
+        "houses"
+      ],
+      "explanation": "How many 后接可数名词复数，house 末尾已有 e，只加 s。"
+    },
+    {
+      "id": "q13",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "In autumn, these birds ________ (fly) south every year.",
+      "english": "Question 13",
+      "chinese": "语法填空",
+      "answer": "fly",
+      "accepted_answers": [
+        "fly"
+      ],
+      "explanation": "every year 表示每年的习惯，these birds 是复数，动词用 fly。"
+    },
+    {
+      "id": "q14",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "Listen! A boy is ________ (sing) under the apple tree.",
+      "english": "Question 14",
+      "chinese": "语法填空",
+      "answer": "singing",
+      "accepted_answers": [
+        "singing"
+      ],
+      "explanation": "Listen! 提示听到正在发生的事，is 后用 singing。"
+    },
+    {
+      "id": "q15",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "How ________ do you eat eggs? - Once a week. (often / much)",
+      "english": "Question 15",
+      "chinese": "语法填空",
+      "answer": "often",
+      "accepted_answers": [
+        "often"
+      ],
+      "explanation": "Once a week 回答频率，所以用 How often 提问。"
+    },
+    {
+      "id": "q16",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "There ________ (be) some milk in the glass.",
+      "english": "Question 16",
+      "chinese": "语法填空",
+      "answer": "is",
+      "accepted_answers": [
+        "is"
+      ],
+      "explanation": "milk 是不可数名词，some 不表示复数，be 动词用 is。"
+    },
+    {
+      "id": "q17",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "The map is not yours. You should give it back to ________ (she).",
+      "english": "Question 17",
+      "chinese": "语法填空",
+      "answer": "her",
+      "accepted_answers": [
+        "her"
+      ],
+      "explanation": "介词 to 后用人称代词的宾格。she 的宾格是 her。"
+    },
+    {
+      "id": "q18",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "The boys should ________ (help) clean the table.",
+      "english": "Question 18",
+      "chinese": "语法填空",
+      "answer": "help",
+      "accepted_answers": [
+        "help"
+      ],
+      "explanation": "情态动词 should 之后用动词原形 help。"
+    },
+    {
+      "id": "q19",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "The museum opens at nine ________ Sunday. (in / on / at)",
+      "english": "Question 19",
+      "chinese": "语法填空",
+      "answer": "on",
+      "accepted_answers": [
+        "on"
+      ],
+      "explanation": "前面 at nine 说钟点，后面 Sunday 表示星期几，前面用 on。"
+    },
+    {
+      "id": "q20",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "Hurry up! It's time ________ the school bus. (to / for)",
+      "english": "Question 20",
+      "chinese": "语法填空",
+      "answer": "for",
+      "accepted_answers": [
+        "for"
+      ],
+      "explanation": "the school bus 是名词短语，前面是 It's time for。"
+    },
+    {
+      "id": "q21",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "It is a ________ (cloud) morning. We can't see the sun.",
+      "english": "Question 21",
+      "chinese": "语法填空",
+      "answer": "cloudy",
+      "accepted_answers": [
+        "cloudy"
+      ],
+      "explanation": "修饰 morning 要用形容词，cloud 加 y 变成 cloudy。"
+    },
+    {
+      "id": "q22",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "Look at the trees! The wind ________ (be) strong today.",
+      "english": "Question 22",
+      "chinese": "语法填空",
+      "answer": "is",
+      "accepted_answers": [
+        "is"
+      ],
+      "explanation": "wind 在这里表示风，作单数主语，be 动词用 is。"
+    },
+    {
+      "id": "q23",
+      "type": "rewrite",
+      "unit": "u5",
+      "prompt": "There are some toy shops near the bridge.\n改为一般疑问句，把 some 换成 any。",
+      "english": "Question 23",
+      "chinese": "句型转换",
+      "answer": "Are there any toy shops near the bridge?",
+      "accepted_answers": [
+        "Are there any toy shops near the bridge?"
+      ],
+      "explanation": "Are 放到句首，some 变为 any，保留 toy shops。"
+    },
+    {
+      "id": "q24",
+      "type": "rewrite",
+      "unit": "u6",
+      "prompt": "The children are picking oranges.\n用 What 对 picking oranges 提问。",
+      "english": "Question 24",
+      "chinese": "句型转换",
+      "answer": "What are the children doing?",
+      "accepted_answers": [
+        "What are the children doing?"
+      ],
+      "explanation": "问正在做什么，用 What are ... doing? 注意保留复数主语。"
+    },
+    {
+      "id": "q25",
+      "type": "rewrite",
+      "unit": "u7",
+      "prompt": "Amy eats fruit every day.\n用 How often 对 every day 提问。",
+      "english": "Question 25",
+      "chinese": "句型转换",
+      "answer": "How often does Amy eat fruit?",
+      "accepted_answers": [
+        "How often does Amy eat fruit?"
+      ],
+      "explanation": "每天是频率。Amy 前加 does，eats 改回 eat。"
+    },
+    {
+      "id": "q26",
+      "type": "rewrite",
+      "unit": "u7",
+      "prompt": "They have eggs for breakfast.\n把 They 换成 Jack，作相应改动。",
+      "english": "Question 26",
+      "chinese": "句型转换",
+      "answer": "Jack has eggs for breakfast.",
+      "accepted_answers": [
+        "Jack has eggs for breakfast."
+      ],
+      "explanation": "主语 Jack 是一个人，have 要变为 has，eggs 仍是复数。"
+    },
+    {
+      "id": "q27",
+      "type": "rewrite",
+      "unit": "u8",
+      "prompt": "Don't hide the broken cup.\n用 You should not 或缩写形式改写。",
+      "english": "Question 27",
+      "chinese": "句型转换",
+      "answer": "You should not hide the broken cup.",
+      "accepted_answers": [
+        "You should not hide the broken cup.",
+        "You shouldn't hide the broken cup."
+      ],
+      "explanation": "Don't 提示保留否定，should not 或 shouldn't 后用 hide。"
+    },
+    {
+      "id": "q28",
+      "type": "rewrite",
+      "unit": "u9",
+      "prompt": "Lucy gets up at six fifteen.\n用 What time 对 at six fifteen 提问。",
+      "english": "Question 28",
+      "chinese": "句型转换",
+      "answer": "What time does Lucy get up?",
+      "accepted_answers": [
+        "What time does Lucy get up?"
+      ],
+      "explanation": "What time 后是 does Lucy get up，避免保留 gets 中的 s。"
+    },
+    {
+      "id": "q29",
+      "type": "rewrite",
+      "unit": "u9",
+      "prompt": "It is time to have lunch.\n用 time for 改写，意思不变。",
+      "english": "Question 29",
+      "chinese": "句型转换",
+      "answer": "It is time for lunch.",
+      "accepted_answers": [
+        "It is time for lunch.",
+        "It's time for lunch."
+      ],
+      "explanation": "to have lunch 和 for lunch 在这两个句式中表达同样的意思。"
+    },
+    {
+      "id": "q30",
+      "type": "rewrite",
+      "unit": "u10",
+      "prompt": "It is cloudy in Shanghai.\n用 How 询问上海的天气，保留 in Shanghai。",
+      "english": "Question 30",
+      "chinese": "句型转换",
+      "answer": "How is the weather in Shanghai?",
+      "accepted_answers": [
+        "How is the weather in Shanghai?",
+        "How's the weather in Shanghai?"
+      ],
+      "explanation": "How is the weather 后直接加地点，不需要 like。"
+    },
+    {
+      "id": "q31",
+      "type": "reading_choice",
+      "unit": "u5",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children meet?",
+      "english": "Question 31",
+      "chinese": "Where should the children meet?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the farm shop."
+        },
+        {
+          "id": "b",
+          "text": "At the school gate."
+        },
+        {
+          "id": "c",
+          "text": "In the big house."
+        },
+        {
+          "id": "d",
+          "text": "On the farm."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Meet at the school gate 点明集合地点，农场是目的地。",
+      "passage_id": "reading-a",
+      "question_text": "Where should the children meet?"
+    },
+    {
+      "id": "q32",
+      "type": "reading_choice",
+      "unit": "u9",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat happens at eight thirty?",
+      "english": "Question 32",
+      "chinese": "What happens at eight thirty?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The children get up."
+        },
+        {
+          "id": "b",
+          "text": "The children have lunch."
+        },
+        {
+          "id": "c",
+          "text": "The children get back."
+        },
+        {
+          "id": "d",
+          "text": "The bus leaves."
+        }
+      ],
+      "answer": "d",
+      "explanation": "八点十分集合，八点半才发车。要找的是 The bus leaves。",
+      "passage_id": "reading-a",
+      "question_text": "What happens at eight thirty?"
+    },
+    {
+      "id": "q33",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhere should the children have breakfast?",
+      "english": "Question 33",
+      "chinese": "Where should the children have breakfast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At home."
+        },
+        {
+          "id": "b",
+          "text": "At school."
+        },
+        {
+          "id": "c",
+          "text": "On the bus."
+        },
+        {
+          "id": "d",
+          "text": "In the shop."
+        }
+      ],
+      "answer": "a",
+      "explanation": "便条里写着 Please have breakfast at home. 要在家吃好早饭。",
+      "passage_id": "reading-a",
+      "question_text": "Where should the children have breakfast?"
+    },
+    {
+      "id": "q34",
+      "type": "reading_choice",
+      "unit": "u6",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nWhat can the class do before lunch?",
+      "english": "Question 34",
+      "chinese": "What can the class do before lunch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make leaf pictures."
+        },
+        {
+          "id": "b",
+          "text": "Pick oranges."
+        },
+        {
+          "id": "c",
+          "text": "Pick pears."
+        },
+        {
+          "id": "d",
+          "text": "Buy hats."
+        }
+      ],
+      "answer": "c",
+      "explanation": "文中的 In the morning 与题目的 before lunch 对应，活动是摘梨。",
+      "passage_id": "reading-a",
+      "question_text": "What can the class do before lunch?"
+    },
+    {
+      "id": "q35",
+      "type": "reading_choice",
+      "unit": "u10",
+      "prompt": "阅读短文，选择正确答案。\n\nA Note for Class Four\nDear Class Four,\nOur farm visit is on Friday. Meet at the school gate at eight ten. The bus leaves at eight thirty. Please have breakfast at home. Bring water and a hat. In the morning we can pick pears. After lunch we can make pictures with leaves. If it rains, we will make the pictures in the big house next to the farm shop. We will be back at school at three.\nMiss Wang\nWords: gate 大门，bring 带来，if 如果。\n\nIt rains after lunch. Where can the class make pictures?",
+      "english": "Question 35",
+      "chinese": "It rains after lunch. Where can the class make pictures?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the gate."
+        },
+        {
+          "id": "b",
+          "text": "In the big house."
+        },
+        {
+          "id": "c",
+          "text": "In the shop."
+        },
+        {
+          "id": "d",
+          "text": "Under a tree."
+        }
+      ],
+      "answer": "b",
+      "explanation": "If it rains 给出了雨天安排。大房子在商店旁边，活动在大房子里。",
+      "passage_id": "reading-a",
+      "question_text": "It rains after lunch. Where can the class make pictures?"
+    },
+    {
+      "id": "q36",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nTwo Green Bags\nOn Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。\n\nHow often does Jo go to the breakfast club?",
+      "english": "Question 36",
+      "chinese": "How often does Jo go to the breakfast club?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Every day."
+        },
+        {
+          "id": "b",
+          "text": "Once a week."
+        },
+        {
+          "id": "c",
+          "text": "Three times a week."
+        },
+        {
+          "id": "d",
+          "text": "Twice a week."
+        }
+      ],
+      "answer": "d",
+      "explanation": "Jo 每周一和周五去，两天合起来是每周两次。Tim 才是每周一次。",
+      "passage_id": "reading-b",
+      "question_text": "How often does Jo go to the breakfast club?"
+    },
+    {
+      "id": "q37",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nTwo Green Bags\nOn Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。\n\nOn which day do both children go to the club?",
+      "english": "Question 37",
+      "chinese": "On which day do both children go to the club?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Friday."
+        },
+        {
+          "id": "b",
+          "text": "Tuesday."
+        },
+        {
+          "id": "c",
+          "text": "Monday."
+        },
+        {
+          "id": "d",
+          "text": "Thursday."
+        }
+      ],
+      "answer": "c",
+      "explanation": "Jo 在周一和周五去，Tim 只在周一去，两人都去的日子是 Monday。",
+      "passage_id": "reading-b",
+      "question_text": "On which day do both children go to the club?"
+    },
+    {
+      "id": "q38",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nTwo Green Bags\nOn Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。\n\nHow does Jo know the bag is Tim's?",
+      "english": "Question 38",
+      "chinese": "How does Jo know the bag is Tim's?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She sees Tim's name on a book."
+        },
+        {
+          "id": "b",
+          "text": "Tim calls her."
+        },
+        {
+          "id": "c",
+          "text": "The bag is blue."
+        },
+        {
+          "id": "d",
+          "text": "A teacher tells her."
+        }
+      ],
+      "answer": "a",
+      "explanation": "一本书上有 Tim 的名字，Jo 因此发现自己拿错了包。",
+      "passage_id": "reading-b",
+      "question_text": "How does Jo know the bag is Tim's?"
+    },
+    {
+      "id": "q39",
+      "type": "reading_choice",
+      "unit": "u5",
+      "prompt": "阅读短文，选择正确答案。\n\nTwo Green Bags\nOn Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。\n\nWhere does Jo find Tim?",
+      "english": "Question 39",
+      "chinese": "Where does Jo find Tim?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At the bus stop."
+        },
+        {
+          "id": "b",
+          "text": "At the breakfast club."
+        },
+        {
+          "id": "c",
+          "text": "At the gate."
+        },
+        {
+          "id": "d",
+          "text": "In the library."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Jo 跑回俱乐部。后一句 Tim is there 中的 there 指俱乐部。",
+      "passage_id": "reading-b",
+      "question_text": "Where does Jo find Tim?"
+    },
+    {
+      "id": "q40",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nTwo Green Bags\nOn Monday, Jo and Tim have breakfast at the school breakfast club. Jo goes there every Monday and Friday. Tim goes there only on Mondays. They both have green bags. At eight, Jo takes a bag to class. She opens it and sees a book with Tim's name on it. 'Oh, this is Tim's bag!' Jo runs back to the club. Tim is there with the other green bag. Jo says sorry. They give each other the right bag and go to class together.\nWords: club 俱乐部，both 两人都，each other 互相。\n\nWhat does Jo do about her mistake?",
+      "english": "Question 40",
+      "chinese": "What does Jo do about her mistake?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She hides the book."
+        },
+        {
+          "id": "b",
+          "text": "She keeps both bags."
+        },
+        {
+          "id": "c",
+          "text": "She buys another bag."
+        },
+        {
+          "id": "d",
+          "text": "She says sorry and gives the bag back."
+        }
+      ],
+      "answer": "d",
+      "explanation": "Jo 主动返回、道歉，又和 Tim 换回各自的包。",
+      "passage_id": "reading-b",
+      "question_text": "What does Jo do about her mistake?"
+    }
+  ]
+}

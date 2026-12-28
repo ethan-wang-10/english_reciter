@@ -147,7 +147,11 @@ def test_grade_api_creates_reclassifies_and_preserves_older_clients(client):
     listed = client.get(root, headers=headers).get_json()
     assert listed['papers'][0]['grade'] == 6
     assert {row['grade'] for row in listed['builtin_papers']} == {4, 5, 7}
-    assert len(listed['builtin_papers']) == 6
+    assert {row['id'] for row in listed['builtin_papers'] if row['grade'] == 4} == {
+        BUILTIN_ID, 'builtin-shanghai-grade4-u5-u10-final',
+        *(f'builtin-shanghai-grade4-u5-u10-practice-{i}' for i in range(1, 4)),
+    }
+    assert len(listed['builtin_papers']) == 9
     assert all(row['term'] == 1 for row in listed['builtin_papers'])
     assert client.get(root, headers={'Authorization': 'Bearer bob'}).get_json()['papers'] == []
     assert client.put(url, headers={'Authorization': 'Bearer bob'}, json={'name': '越权修改', 'words': 'apple', 'grade': 2}).status_code == 404

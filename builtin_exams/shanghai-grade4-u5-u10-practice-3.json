@@ -1,0 +1,1012 @@
+{
+  "id": "builtin-shanghai-grade4-u5-u10-practice-3",
+  "grade": 4,
+  "term": 1,
+  "scope": "U5-U10",
+  "practice_label": "练习卷三 · 综合提高",
+  "name": "上海四年级上册英语 · U5-U10 期末练习卷三 · 综合提高（含听力）",
+  "edition": "上海教育出版社五·四学制四年级上册，2026 年 7 月第一版，复习范围 U5-U10。",
+  "description": "从通知、天气和早餐记录里找全条件，练习排除干扰信息、核对数字，再用完整的英语句子表达。 共 40 题，含听力选择 10 题、语法填空 12 题、句型转换 8 题、阅读选择 10 题，建议 45 分钟。",
+  "source_note": "按四上 U5-U10 单元主题及核心句型自编，听力每段读两遍。",
+  "time_minutes": 45,
+  "source_file": "shanghai-grade4-u5-u10-review.pdf",
+  "shared_review": true,
+  "exam_file": "shanghai-grade4-u5-u10-practice-3.pdf",
+  "knowledge": {
+    "title": "四年级上册英语 U5-U10 期末练习卷三 · 综合提高",
+    "intro": "从通知、天气和早餐记录里找全条件，练习排除干扰信息、核对数字，再用完整的英语句子表达。",
+    "sections": [
+      {
+        "id": "u5",
+        "title": "U5 地点 · Visiting places",
+        "blocks": [
+          {
+            "title": "找准地点和数量",
+            "items": [
+              "There are two houses near the river. 决定 are 的是 two houses，离空格近的词未必是主语。",
+              "The shop is between the school and the park. 画三个方框，把商店放在学校和公园中间。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "There are six trees by the road. 想知道棵数，可以问 How many trees are there by the road?"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u6",
+        "title": "U6 秋天 · It's autumn!",
+        "blocks": [
+          {
+            "title": "从时间词判断动作",
+            "items": [
+              "Every autumn, Anna picks pears. 先看 every autumn，再检查 Anna 后的 picks。",
+              "Anna is picking pears now. 换成眼前的画面，要有 is 和 picking。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "把 Anna 换成 Anna and Joe，再说一遍上面两个句子。留意 pick 和 are picking。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u7",
+        "title": "U7 健康早餐 · My healthy breakfast",
+        "blocks": [
+          {
+            "title": "读懂早餐记录的规则",
+            "items": [
+              "How many eggs? 问鸡蛋个数。How often? 问吃鸡蛋的频率。先弄清记录表要数什么。",
+              "except 表示除外。I drink water every day except Sunday. 表示每周有六天喝水。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "如果周二吃两片面包，周四吃一片，其余日子不吃，那么一周有几天吃了面包？用 twice a week 回答。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u8",
+        "title": "U8 诚实 · Be honest",
+        "blocks": [
+          {
+            "title": "从行动判断是否诚实",
+            "items": [
+              "先找出人物犯了什么错，再找人物做了什么。but 前后常能看出人物的想法发生了变化。",
+              "She says sorry. 是在讲她道歉了。She should say sorry. 是在给她建议。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "找一件失物，想想怎样物归原主。可以用 We should ... 开头说出办法。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u9",
+        "title": "U9 钟点与作息 · What time is it?",
+        "blocks": [
+          {
+            "title": "分清表盘时间和实际时间",
+            "items": [
+              "The clock is five minutes slow. 钟慢了五分钟，实际时间要加上五分钟。fast 则正好相反。",
+              "at seven twenty 表示七点二十分。for twenty minutes 表示持续二十分钟。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "七点十分出发，走十五分钟到校，几点到？试着用 I get to school at ... 回答。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u10",
+        "title": "U10 天气 · Weather",
+        "blocks": [
+          {
+            "title": "把天气条件逐项对照",
+            "items": [
+              "A dry day 表示没有雨的日子。little wind 表示风很小。cloudy 说的是云多，不能只凭这个词判断一定下雨。",
+              "先标出地点、日期，再检查活动要满足的条件。听到 but 时，要听完整个句子。"
+            ]
+          },
+          {
+            "title": "试一试",
+            "items": [
+              "We need sun and wind. It is sunny but there is no wind. 这一天是否合适？说一说还缺哪个条件。"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading_passages": [
+    {
+      "id": "reading-a",
+      "title": "Which Day for the Walk?",
+      "text": "Our class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。"
+    },
+    {
+      "id": "reading-b",
+      "title": "A Star for Breakfast",
+      "text": "Our class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "listening_choice",
+      "unit": "u9",
+      "prompt": "听录音，选出更正后的集合时间。",
+      "english": "Question 1",
+      "chinese": "听录音，选出更正后的集合时间。",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 8:50."
+        },
+        {
+          "id": "b",
+          "text": "At 8:30."
+        },
+        {
+          "id": "c",
+          "text": "At 8:00."
+        },
+        {
+          "id": "d",
+          "text": "At 8:15."
+        }
+      ],
+      "answer": "d",
+      "explanation": "说话者用 Oh, sorry! 更正了时间。八点半发车，八点十五分要在校门口集合。",
+      "listening_text": "We meet at the school gate at eight thirty. Oh, sorry! That's when the bus leaves. Please be at the gate at eight fifteen.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-01.wav"
+    },
+    {
+      "id": "q02",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，推断哪座建筑在两家商店之间。",
+      "english": "Question 2",
+      "chinese": "听录音，推断哪座建筑在两家商店之间。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A cinema."
+        },
+        {
+          "id": "b",
+          "text": "A library."
+        },
+        {
+          "id": "c",
+          "text": "A museum."
+        },
+        {
+          "id": "d",
+          "text": "A school."
+        }
+      ],
+      "answer": "b",
+      "explanation": "玩具店和书店分列图书馆两边，所以中间的建筑是图书馆。",
+      "listening_text": "There is a toy shop on one side of the library. There is a bookshop on the other side. The park is behind all three buildings.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-02.wav"
+    },
+    {
+      "id": "q03",
+      "type": "listening_choice",
+      "unit": "u6",
+      "prompt": "听录音，选出小组最后还需要找的叶子。",
+      "english": "Question 3",
+      "chinese": "听录音，选出小组最后还需要找的叶子。",
+      "options": [
+        {
+          "id": "a",
+          "text": "A yellow leaf."
+        },
+        {
+          "id": "b",
+          "text": "A brown leaf."
+        },
+        {
+          "id": "c",
+          "text": "A green leaf."
+        },
+        {
+          "id": "d",
+          "text": "A red leaf."
+        }
+      ],
+      "answer": "a",
+      "explanation": "三种颜色里红色和棕色已经有了，还差黄色。",
+      "listening_text": "We need a red leaf, a yellow leaf and a brown leaf for our picture. Kim has a red one. I have a brown one. Let's go and find the last one.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-03.wav"
+    },
+    {
+      "id": "q04",
+      "type": "listening_choice",
+      "unit": "u7",
+      "prompt": "听录音，算一算 Lily 在这五天里有几天早餐喝牛奶。",
+      "english": "Question 4",
+      "chinese": "听录音，算一算 Lily 在这五天里有几天早餐喝牛奶。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Two days."
+        },
+        {
+          "id": "b",
+          "text": "Three days."
+        },
+        {
+          "id": "c",
+          "text": "Four days."
+        },
+        {
+          "id": "d",
+          "text": "Five days."
+        }
+      ],
+      "answer": "c",
+      "explanation": "except 是除去。周一到周五共五天，周三换成果汁，所以是四天。",
+      "listening_text": "From Monday to Friday, Lily drinks milk for breakfast every day except Wednesday. On Wednesday she has orange juice.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-04.wav"
+    },
+    {
+      "id": "q05",
+      "type": "listening_choice",
+      "unit": "u8",
+      "prompt": "听录音，选出 Nick 为什么要告诉店员。",
+      "english": "Question 5",
+      "chinese": "听录音，选出 Nick 为什么要告诉店员。",
+      "options": [
+        {
+          "id": "a",
+          "text": "The bag is too small."
+        },
+        {
+          "id": "b",
+          "text": "He has an extra sandwich."
+        },
+        {
+          "id": "c",
+          "text": "He cannot find his bag."
+        },
+        {
+          "id": "d",
+          "text": "He wants some milk."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Nick 只买了一个三明治，袋里却有两个。extra 指多出来的。",
+      "listening_text": "Nick buys one sandwich. At the door he looks in the bag. There are two sandwiches inside. He goes back to tell the woman in the shop.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-05.wav"
+    },
+    {
+      "id": "q06",
+      "type": "listening_choice",
+      "unit": "u10",
+      "prompt": "听录音，选出哪座城市的孩子今天下午适合按计划放风筝。",
+      "english": "Question 6",
+      "chinese": "听录音，选出哪座城市的孩子今天下午适合按计划放风筝。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shanghai."
+        },
+        {
+          "id": "b",
+          "text": "Hangzhou."
+        },
+        {
+          "id": "c",
+          "text": "All three cities."
+        },
+        {
+          "id": "d",
+          "text": "Beijing."
+        }
+      ],
+      "answer": "d",
+      "explanation": "题目同时要求有风、无雨。上海有雨，杭州无风，北京晴朗有风。",
+      "listening_text": "The children need wind and no rain to fly their kites this afternoon. In Shanghai there is wind and rain. In Beijing it is sunny and windy. In Hangzhou there is no wind.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-06.wav"
+    },
+    {
+      "id": "q07",
+      "type": "listening_choice",
+      "unit": "u6",
+      "prompt": "听录音，选出孩子们先做的事。",
+      "english": "Question 7",
+      "chinese": "听录音，选出孩子们先做的事。",
+      "options": [
+        {
+          "id": "a",
+          "text": "They take photos."
+        },
+        {
+          "id": "b",
+          "text": "They watch a film."
+        },
+        {
+          "id": "c",
+          "text": "They put apples in boxes."
+        },
+        {
+          "id": "d",
+          "text": "They collect leaves."
+        }
+      ],
+      "answer": "c",
+      "explanation": "want to 说的是想做的事。first 后面的装苹果才是先做的事。",
+      "listening_text": "We want to take photos of the birds. But first we help the farmer put apples in boxes. Then we get our camera.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-07.wav"
+    },
+    {
+      "id": "q08",
+      "type": "listening_choice",
+      "unit": "u9",
+      "prompt": "听录音，根据教室里的钟推算实际时间。",
+      "english": "Question 8",
+      "chinese": "听录音，根据教室里的钟推算实际时间。",
+      "options": [
+        {
+          "id": "a",
+          "text": "9:30."
+        },
+        {
+          "id": "b",
+          "text": "9:10."
+        },
+        {
+          "id": "c",
+          "text": "9:20."
+        },
+        {
+          "id": "d",
+          "text": "9:40."
+        }
+      ],
+      "answer": "a",
+      "explanation": "教室里的钟慢十分钟，实际时间要在九点二十分的基础上加十分钟。",
+      "listening_text": "The clock in our classroom says nine twenty. It is ten minutes slow. Our teacher looks at her watch and says, 'It's time for our break now.'",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-08.wav"
+    },
+    {
+      "id": "q09",
+      "type": "listening_choice",
+      "unit": "u5",
+      "prompt": "听录音，判断说话者最后要进哪座建筑。",
+      "english": "Question 9",
+      "chinese": "听录音，判断说话者最后要进哪座建筑。",
+      "options": [
+        {
+          "id": "a",
+          "text": "The museum."
+        },
+        {
+          "id": "b",
+          "text": "The cinema."
+        },
+        {
+          "id": "c",
+          "text": "The library."
+        },
+        {
+          "id": "d",
+          "text": "The supermarket."
+        }
+      ],
+      "answer": "d",
+      "explanation": "go past 是经过。说话者走过电影院和博物馆，接着进入超市。",
+      "listening_text": "I go past the cinema and the museum. The next building is a supermarket. I go in to buy some bread and milk.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-09.wav"
+    },
+    {
+      "id": "q10",
+      "type": "listening_choice",
+      "unit": "u8",
+      "prompt": "听录音，选出 Rose 最后决定怎样做。",
+      "english": "Question 10",
+      "chinese": "听录音，选出 Rose 最后决定怎样做。",
+      "options": [
+        {
+          "id": "a",
+          "text": "Hide the book."
+        },
+        {
+          "id": "b",
+          "text": "Tell the teacher about the mistake."
+        },
+        {
+          "id": "c",
+          "text": "Take a friend's star."
+        },
+        {
+          "id": "d",
+          "text": "Leave the book at home."
+        }
+      ],
+      "answer": "b",
+      "explanation": "but 后说明 Rose 想要诚实。她把这道有问题的题指给老师看。",
+      "listening_text": "Rose sees a star next to a wrong answer in her book. She likes the star, but she wants to be honest. She shows her teacher the mistake.",
+      "audio_file": "shanghai-grade4-u5-u10-practice-3/listen-10.wav"
+    },
+    {
+      "id": "q11",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "There ________ (be) only one boat under the two bridges.",
+      "english": "Question 11",
+      "chinese": "语法填空",
+      "answer": "is",
+      "accepted_answers": [
+        "is"
+      ],
+      "explanation": "判断 be 看的是 one boat。two bridges 是地点短语里的名词。"
+    },
+    {
+      "id": "q12",
+      "type": "fill_blank",
+      "unit": "u5",
+      "prompt": "How many shops ________ (be) there behind the museum?",
+      "english": "Question 12",
+      "chinese": "语法填空",
+      "answer": "are",
+      "accepted_answers": [
+        "are"
+      ],
+      "explanation": "对数量提问时，shops 是复数。museum 表示地点，不能据此选 is。"
+    },
+    {
+      "id": "q13",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "Look! Peter and I ________ (be) collecting brown leaves.",
+      "english": "Question 13",
+      "chinese": "语法填空",
+      "answer": "are",
+      "accepted_answers": [
+        "are"
+      ],
+      "explanation": "Peter and I 相当于 we，进行时要用 are collecting。"
+    },
+    {
+      "id": "q14",
+      "type": "fill_blank",
+      "unit": "u6",
+      "prompt": "The girl often ________ (take) photos of the fields in autumn.",
+      "english": "Question 14",
+      "chinese": "语法填空",
+      "answer": "takes",
+      "accepted_answers": [
+        "takes"
+      ],
+      "explanation": "often 表示习惯，主语 The girl 是第三人称单数，take 加 s。"
+    },
+    {
+      "id": "q15",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "How often ________ (do) your sister have fruit for breakfast?",
+      "english": "Question 15",
+      "chinese": "语法填空",
+      "answer": "does",
+      "accepted_answers": [
+        "does"
+      ],
+      "explanation": "your sister 是第三人称单数。助动词用 does，后面保留 have。"
+    },
+    {
+      "id": "q16",
+      "type": "fill_blank",
+      "unit": "u7",
+      "prompt": "Dad makes a sandwich for each of us. There are three ________ (sandwich) in all.",
+      "english": "Question 16",
+      "chinese": "语法填空",
+      "answer": "sandwiches",
+      "accepted_answers": [
+        "sandwiches"
+      ],
+      "explanation": "three 后用复数。sandwich 以 ch 结尾，要加 es。"
+    },
+    {
+      "id": "q17",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "He sometimes makes mistakes, but he always ________ (tell) the truth.",
+      "english": "Question 17",
+      "chinese": "语法填空",
+      "answer": "tells",
+      "accepted_answers": [
+        "tells"
+      ],
+      "explanation": "后半句的主语仍是 he，always 表示习惯，用 tells。"
+    },
+    {
+      "id": "q18",
+      "type": "fill_blank",
+      "unit": "u8",
+      "prompt": "Even an honest child can make a mistake. We should ________ (listen) to the child.",
+      "english": "Question 18",
+      "chinese": "语法填空",
+      "answer": "listen",
+      "accepted_answers": [
+        "listen"
+      ],
+      "explanation": "前句说诚实的孩子也会犯错。should 后接原形 listen，保留后面的 to。"
+    },
+    {
+      "id": "q19",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "We have breakfast ________ the morning and go home at four. (at / on / in)",
+      "english": "Question 19",
+      "chinese": "语法填空",
+      "answer": "in",
+      "accepted_answers": [
+        "in"
+      ],
+      "explanation": "the morning 表示早晨这一时段，用 in。具体钟点 four 前用 at。"
+    },
+    {
+      "id": "q20",
+      "type": "fill_blank",
+      "unit": "u9",
+      "prompt": "The bell rings. It is time ________ start our lesson. (to / for)",
+      "english": "Question 20",
+      "chinese": "语法填空",
+      "answer": "to",
+      "accepted_answers": [
+        "to"
+      ],
+      "explanation": "空格后直接跟动词 start，所以用 time to start。"
+    },
+    {
+      "id": "q21",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "I can hear the ________ on the window. (rain / rainy)",
+      "english": "Question 21",
+      "chinese": "语法填空",
+      "answer": "rain",
+      "accepted_answers": [
+        "rain"
+      ],
+      "explanation": "这里说听见窗上的雨声，the 后需要名词 rain。rainy 是形容词。"
+    },
+    {
+      "id": "q22",
+      "type": "fill_blank",
+      "unit": "u10",
+      "prompt": "The sun is out now, but it is still ________ (wind). Hold on to your hat!",
+      "english": "Question 22",
+      "chinese": "语法填空",
+      "answer": "windy",
+      "accepted_answers": [
+        "windy"
+      ],
+      "explanation": "后面提醒按住帽子。is 后用形容词 windy 表示有风的。"
+    },
+    {
+      "id": "q23",
+      "type": "rewrite",
+      "unit": "u5",
+      "prompt": "There are five boats near the island.\n用 How many 对 five 提问，保留 there be 结构。",
+      "english": "Question 23",
+      "chinese": "句型转换",
+      "answer": "How many boats are there near the island?",
+      "accepted_answers": [
+        "How many boats are there near the island?"
+      ],
+      "explanation": "How many 后接复数 boats，接着用 are there，再补上地点。"
+    },
+    {
+      "id": "q24",
+      "type": "rewrite",
+      "unit": "u6",
+      "prompt": "The boy is collecting leaves now.\n把 The boy 换成 The boys，保持时态不变。",
+      "english": "Question 24",
+      "chinese": "句型转换",
+      "answer": "The boys are collecting leaves now.",
+      "accepted_answers": [
+        "The boys are collecting leaves now."
+      ],
+      "explanation": "主语变复数，is 改为 are。collecting 和 now 保持不变。"
+    },
+    {
+      "id": "q25",
+      "type": "rewrite",
+      "unit": "u6",
+      "prompt": "The farmers pick apples every autumn.\n把 every autumn 换成 now，改用现在进行时。",
+      "english": "Question 25",
+      "chinese": "句型转换",
+      "answer": "The farmers are picking apples now.",
+      "accepted_answers": [
+        "The farmers are picking apples now."
+      ],
+      "explanation": "every autumn 表示习惯，换成此刻正在做的事要用 are picking。"
+    },
+    {
+      "id": "q26",
+      "type": "rewrite",
+      "unit": "u7",
+      "prompt": "Ben has milk for breakfast on Mondays and Fridays only.\n用 twice a week 替换表示频率的部分，保留 for breakfast。",
+      "english": "Question 26",
+      "chinese": "句型转换",
+      "answer": "Ben has milk for breakfast twice a week.",
+      "accepted_answers": [
+        "Ben has milk for breakfast twice a week."
+      ],
+      "explanation": "每周只有周一和周五两天，合起来是 twice a week。"
+    },
+    {
+      "id": "q27",
+      "type": "rewrite",
+      "unit": "u8",
+      "prompt": "Sam tells the truth.\n用 should 把原句改为建议，保留 Sam 作主语。",
+      "english": "Question 27",
+      "chinese": "句型转换",
+      "answer": "Sam should tell the truth.",
+      "accepted_answers": [
+        "Sam should tell the truth."
+      ],
+      "explanation": "在 Sam 后加 should，原来的 tells 还原成 tell。"
+    },
+    {
+      "id": "q28",
+      "type": "rewrite",
+      "unit": "u8",
+      "prompt": "You should give the book back to Lily.\n改为一般疑问句，保留 you 和原来的词序搭配。",
+      "english": "Question 28",
+      "chinese": "句型转换",
+      "answer": "Should you give the book back to Lily?",
+      "accepted_answers": [
+        "Should you give the book back to Lily?"
+      ],
+      "explanation": "含 should 的句子把 should 提到主语前面就可以提问。"
+    },
+    {
+      "id": "q29",
+      "type": "rewrite",
+      "unit": "u9",
+      "prompt": "The shop opens at nine o'clock.\n用 What time 对 at nine o'clock 提问。",
+      "english": "Question 29",
+      "chinese": "句型转换",
+      "answer": "What time does the shop open?",
+      "accepted_answers": [
+        "What time does the shop open?"
+      ],
+      "explanation": "the shop 是第三人称单数，提问时用 does，后面是 open。"
+    },
+    {
+      "id": "q30",
+      "type": "rewrite",
+      "unit": "u10",
+      "prompt": "How is the weather in Beijing today?\n用 What 开头改为同义问句，保留地点和时间。",
+      "english": "Question 30",
+      "chinese": "句型转换",
+      "answer": "What is the weather like in Beijing today?",
+      "accepted_answers": [
+        "What is the weather like in Beijing today?",
+        "What's the weather like in Beijing today?",
+        "What is the weather like today in Beijing?",
+        "What's the weather like today in Beijing?"
+      ],
+      "explanation": "What 开头的天气问句需要 like。不要漏掉地点和时间。"
+    },
+    {
+      "id": "q31",
+      "type": "reading_choice",
+      "unit": "u5",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhere is the hill?",
+      "english": "Question 31",
+      "chinese": "Where is the hill?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Behind the museum."
+        },
+        {
+          "id": "b",
+          "text": "In front of the museum."
+        },
+        {
+          "id": "c",
+          "text": "Inside the garden."
+        },
+        {
+          "id": "d",
+          "text": "Near the school gate."
+        }
+      ],
+      "answer": "a",
+      "explanation": "第一句里 the hill 后的 behind the museum 说明小山在博物馆后面。",
+      "passage_id": "reading-a",
+      "question_text": "Where is the hill?"
+    },
+    {
+      "id": "q32",
+      "type": "reading_choice",
+      "unit": "u6",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhat does the class want to see in the garden?",
+      "english": "Question 32",
+      "chinese": "What does the class want to see in the garden?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Old boats."
+        },
+        {
+          "id": "b",
+          "text": "Yellow flowers."
+        },
+        {
+          "id": "c",
+          "text": "Red leaves."
+        },
+        {
+          "id": "d",
+          "text": "Green apples."
+        }
+      ],
+      "answer": "c",
+      "explanation": "题目问的是进花园想看什么。see the red leaves 就是线索。",
+      "passage_id": "reading-a",
+      "question_text": "What does the class want to see in the garden?"
+    },
+    {
+      "id": "q33",
+      "type": "reading_choice",
+      "unit": "u5",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhy can't the class visit the garden on Monday?",
+      "english": "Question 33",
+      "chinese": "Why can't the class visit the garden on Monday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It rains."
+        },
+        {
+          "id": "b",
+          "text": "It is cold."
+        },
+        {
+          "id": "c",
+          "text": "The wind is strong."
+        },
+        {
+          "id": "d",
+          "text": "The garden is closed."
+        }
+      ],
+      "answer": "d",
+      "explanation": "花园从周二开放到周日。周一虽然晴暖，但花园不开门。",
+      "passage_id": "reading-a",
+      "question_text": "Why can't the class visit the garden on Monday?"
+    },
+    {
+      "id": "q34",
+      "type": "reading_choice",
+      "unit": "u10",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nWhich day is good for both the walk and the garden visit?",
+      "english": "Question 34",
+      "chinese": "Which day is good for both the walk and the garden visit?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday."
+        },
+        {
+          "id": "b",
+          "text": "Thursday."
+        },
+        {
+          "id": "c",
+          "text": "Tuesday."
+        },
+        {
+          "id": "d",
+          "text": "Wednesday."
+        }
+      ],
+      "answer": "b",
+      "explanation": "出行要无雨、风小，还要花园开放。周二有雨，周三风大，周一闭园，周四符合全部条件。",
+      "passage_id": "reading-a",
+      "question_text": "Which day is good for both the walk and the garden visit?"
+    },
+    {
+      "id": "q35",
+      "type": "reading_choice",
+      "unit": "u9",
+      "prompt": "阅读短文，选择正确答案。\n\nWhich Day for the Walk?\nOur class wants to walk to the hill behind the museum. We need a dry day with little wind. We also want to see the red leaves in the museum garden. The garden is open from Tuesday to Sunday. On Monday it is sunny and warm. On Tuesday it rains all day. On Wednesday it is sunny, but the wind is very strong. On Thursday it is cloudy and dry with little wind. We can go! We meet at nine and walk for twenty minutes to the garden. We visit the hill after the garden.\nWords: dry 干燥的，little wind 风很小，hill 小山。\n\nThe class starts walking at nine. When do they get to the garden?",
+      "english": "Question 35",
+      "chinese": "The class starts walking at nine. When do they get to the garden?",
+      "options": [
+        {
+          "id": "a",
+          "text": "At 9:20."
+        },
+        {
+          "id": "b",
+          "text": "At 9:02."
+        },
+        {
+          "id": "c",
+          "text": "At 9:40."
+        },
+        {
+          "id": "d",
+          "text": "At 10:20."
+        }
+      ],
+      "answer": "a",
+      "explanation": "从九点开始走，twenty minutes 是二十分钟，所以九点二十分到花园。",
+      "passage_id": "reading-a",
+      "question_text": "The class starts walking at nine. When do they get to the garden?"
+    },
+    {
+      "id": "q36",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nA Star for Breakfast\nOur class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。\n\nWhat is the chart about?",
+      "english": "Question 36",
+      "chinese": "What is the chart about?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The time we get up."
+        },
+        {
+          "id": "b",
+          "text": "The number of eggs we buy."
+        },
+        {
+          "id": "c",
+          "text": "Days we eat fruit at breakfast."
+        },
+        {
+          "id": "d",
+          "text": "Days we take milk to school."
+        }
+      ],
+      "answer": "c",
+      "explanation": "记录表按早餐吃水果的天数给星。要看 each day，不能只数水果个数。",
+      "passage_id": "reading-b",
+      "question_text": "What is the chart about?"
+    },
+    {
+      "id": "q37",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nA Star for Breakfast\nOur class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。\n\nOn which two days does Nina have no fruit at breakfast?",
+      "english": "Question 37",
+      "chinese": "On which two days does Nina have no fruit at breakfast?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Monday and Thursday."
+        },
+        {
+          "id": "b",
+          "text": "Tuesday and Friday."
+        },
+        {
+          "id": "c",
+          "text": "Wednesday and Friday."
+        },
+        {
+          "id": "d",
+          "text": "Tuesday and Thursday."
+        }
+      ],
+      "answer": "b",
+      "explanation": "文中 Tuesday and Friday 后明确写了 but no fruit。",
+      "passage_id": "reading-b",
+      "question_text": "On which two days does Nina have no fruit at breakfast?"
+    },
+    {
+      "id": "q38",
+      "type": "reading_choice",
+      "unit": "u7",
+      "prompt": "阅读短文，选择正确答案。\n\nA Star for Breakfast\nOur class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。\n\nHow many stars does Nina get for Wednesday?",
+      "english": "Question 38",
+      "chinese": "How many stars does Nina get for Wednesday?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Four."
+        },
+        {
+          "id": "b",
+          "text": "Three."
+        },
+        {
+          "id": "c",
+          "text": "One."
+        },
+        {
+          "id": "d",
+          "text": "Two."
+        }
+      ],
+      "answer": "c",
+      "explanation": "周三吃了两个苹果。根据规则 One apple or two apples, it is still one star. 当天只记一颗星。",
+      "passage_id": "reading-b",
+      "question_text": "How many stars does Nina get for Wednesday?"
+    },
+    {
+      "id": "q39",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nA Star for Breakfast\nOur class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。\n\nWhy does Nina talk to Miss Li?",
+      "english": "Question 39",
+      "chinese": "Why does Nina talk to Miss Li?",
+      "options": [
+        {
+          "id": "a",
+          "text": "She wants a banana."
+        },
+        {
+          "id": "b",
+          "text": "She needs a new chart."
+        },
+        {
+          "id": "c",
+          "text": "She has no breakfast."
+        },
+        {
+          "id": "d",
+          "text": "She has a star she should not have."
+        }
+      ],
+      "answer": "d",
+      "explanation": "Nina 看到多记的一颗星，虽然喜欢星星，仍然告诉了老师。",
+      "passage_id": "reading-b",
+      "question_text": "Why does Nina talk to Miss Li?"
+    },
+    {
+      "id": "q40",
+      "type": "reading_choice",
+      "unit": "u8",
+      "prompt": "阅读短文，选择正确答案。\n\nA Star for Breakfast\nOur class has a breakfast chart. We get one star for each day we eat fruit at breakfast. One apple or two apples, it is still one star. On Monday and Thursday, I have a banana with my bread. On Wednesday, I have two apples. On Tuesday and Friday, I have an egg and milk but no fruit. On Friday afternoon I see four stars next to my name. I like stars, but one is a mistake. I tell Miss Li. She changes the number and smiles. 'Thank you, Nina. You are honest.'\nWords: chart 记录表，each 每个，change 改变。\n\nHow many stars should be next to Nina's name at the end?",
+      "english": "Question 40",
+      "chinese": "How many stars should be next to Nina's name at the end?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Three."
+        },
+        {
+          "id": "b",
+          "text": "Two."
+        },
+        {
+          "id": "c",
+          "text": "Four."
+        },
+        {
+          "id": "d",
+          "text": "Five."
+        }
+      ],
+      "answer": "a",
+      "explanation": "周一、周三、周四的早餐有水果，共三天。老师把原来的四颗改为三颗。",
+      "passage_id": "reading-b",
+      "question_text": "How many stars should be next to Nina's name at the end?"
+    }
+  ]
+}
