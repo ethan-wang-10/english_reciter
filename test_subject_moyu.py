@@ -333,7 +333,7 @@ def test_chinese_course_is_separate_authenticated_and_covers_the_source(subject_
         assert 'no-store' in response.headers['Cache-Control']
     headers = login(state, username)
     catalog = state.client.get(CHINESE, headers=headers).get_json()
-    assert [item['id'] for item in catalog['items']] == [identifier]
+    assert [item['id'] for item in catalog['items']] == [identifier, 'moyu-chinese-course-2']
     item = catalog['items'][0]
     assert item['number'] == 1 and item['source_slide_count'] == 16
     assert 'lessons' not in item
@@ -355,6 +355,27 @@ def test_chinese_course_is_separate_authenticated_and_covers_the_source(subject_
     assert state.client.get(CHINESE + '/moyu-math-course-1', headers=headers).status_code == 404
     assert state.client.post(path, headers=headers, json={}).status_code == 405
     assert not (state.data_dir / username).exists()
+    assert not (state.data_dir / 'alice').exists()
+
+
+def test_chinese_course_two_covers_the_second_workshop_and_exposes_writing_tasks(subject_app):
+    state = subject_app
+    state.app.config['SUBJECT_CONTENT_DIR'] = ROOT / 'subject_content'
+    headers = login(state)
+    response = state.client.get(CHINESE + '/moyu-chinese-course-2', headers=headers)
+    assert response.status_code == 200
+    course = response.get_json()['course']
+    assert course['number'] == 2 and course['source']['slide_count'] == 2
+    assert len(course['lessons']) == 3
+    assert {page for lesson in course['lessons'] for page in lesson['source_slides']} == {1, 2}
+    assert [lesson['id'] for lesson in course['lessons']] == ['trim', 'show', 'discovery']
+    assert [len(lesson['questions']) for lesson in course['lessons']] == [1, 1, 1]
+    assignments = [lesson['blocks'][-1] for lesson in course['lessons']]
+    assert [block['type'] for block in assignments] == ['composition', 'composition', 'composition']
+    assert [(block['minimum_han'], block['maximum_han']) for block in assignments] == [(60, 80), (40, 120), (10, 70)]
+    assert [len(block['topics']) for block in assignments] == [1, 1, 3]
+    assert '非常开心' in assignments[1]['avoid'] and '非常着急' in assignments[1]['avoid']
+    assert '原来' in assignments[2]['checklist'][2]
     assert not (state.data_dir / 'alice').exists()
 
 

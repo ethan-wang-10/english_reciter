@@ -121,6 +121,8 @@ def _block(raw):
                 raise MoyuContentError('Invalid reading sequence')
             result['progressive'] = row['progressive']
     elif kind == 'composition':
+        if 'label' in row:
+            result['label'] = _text(row['label'], 200)
         topics = []
         for topic in _list(row.get('topics'), 10, 1):
             topic = _object(topic)

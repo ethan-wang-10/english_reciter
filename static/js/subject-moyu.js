@@ -275,7 +275,9 @@
         const status = node('p', '', 'moyu-note');
         status.setAttribute('role', 'status');
         const target = `${block.minimum_han}～${block.maximum_han} 字`;
-        section.append(node('h4', `选一个题目，写 ${target}`), topics, editor);
+        section.append(node('h4', block.label || `选一个题目，写 ${target}`));
+        if (block.topics.length > 1) section.append(topics);
+        section.append(editor);
 
         function showStatus() {
             const any = state.drafts.some((item) => item.text || item.checks.some(Boolean));
@@ -341,7 +343,7 @@
             topics.appendChild(option);
         });
         const selected = block.topics.findIndex((topic) => topic.id === state.selected);
-        if (selected !== -1) select(selected);
+        if (selected !== -1 || block.topics.length === 1) select(selected === -1 ? 0 : selected);
         return section;
     }
 

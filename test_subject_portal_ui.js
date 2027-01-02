@@ -1177,12 +1177,13 @@ test('Moyu teaching loads separate catalogs on demand, including direct links', 
     assert.equal(chinese.field('moyu-tab').hidden, false);
     await chinese.openMoyu();
     assert.match(chinese.field('moyu-course-list').textContent, /一分钟的小麻烦/);
-    assert.equal(chinese.field('moyu-course-list').children.length, 1);
+    assert.match(chinese.field('moyu-course-list').textContent, /作文写得更紧/);
+    assert.equal(chinese.field('moyu-course-list').children.length, chineseMoyu.courses.length);
     assert.equal(chinese.state.calls.at(-1).url, '/api/subjects/chinese/moyu/courses');
     const direct = moyuUI({ subject: 'chinese', href: 'https://chinese.itorange.online/#moyu' });
     await direct.login(); await direct.flush();
     assert.equal(direct.field('moyu-panel').hidden, false);
-    assert.equal(direct.field('moyu-course-list').children.length, 1);
+    assert.equal(direct.field('moyu-course-list').children.length, chineseMoyu.courses.length);
     await direct.field('learning-tabs').fire('keydown', { key: 'ArrowLeft' });
     assert.equal(direct.field('knowledge-panel').hidden, false);
 });
@@ -1331,6 +1332,32 @@ test('Chinese Moyu offers feedback for each choice, step-by-step reading and clo
     assert.equal(content.textContent, '');
     assert.ok(ui.state.calls.filter(call => call.url.includes('/moyu/')).every(call =>
         call.method === 'GET' && call.url.startsWith('/api/subjects/chinese/')));
+});
+
+test('Chinese Moyu course two renders the three writing stages and keeps its single-task editor focused', async () => {
+    const ui = moyuUI({ subject: 'chinese' });
+    await ui.login(); await ui.openMoyu(); await ui.openCourse(1);
+    const content = ui.field('moyu-lesson-content');
+    assert.equal(ui.field('moyu-lesson-list').children.length, 3);
+    assert.match(ui.field('moyu-course-number').textContent, /第 2 课/);
+    assert.match(ui.field('moyu-course-title').textContent, /更紧、更真/);
+    await ui.lesson(0);
+    assert.match(content.textContent, /把下面的流水账改成 60～80 字/);
+    assert.equal(content.querySelectorAll('.moyu-topics').length, 0);
+    assert.ok(content.querySelector('textarea'));
+    assert.equal(content.querySelector('textarea').getAttribute('aria-label'), '瘦身练习正文');
+    await ui.lesson(1);
+    assert.match(content.textContent, /把两句话各改写一遍/);
+    assert.equal(content.querySelectorAll('.moyu-choice').length, 2);
+    assert.ok(content.querySelector('textarea'));
+    await ui.lesson(2);
+    assert.match(content.textContent, /写下你的发现/);
+    assert.equal(content.querySelector('.moyu-topics').querySelectorAll('button').length, 3);
+    assert.equal(content.querySelector('textarea'), null);
+    await content.querySelector('.moyu-topics').querySelector('button').fire('click');
+    assert.ok(content.querySelector('textarea'));
+    assert.match(content.querySelector('textarea').getAttribute('aria-label'), /毛线团正文/);
+    assert.equal(content.querySelector('.moyu-review').querySelectorAll('input').length, 3);
 });
 
 test('Chinese compositions count Han characters and keep independent topic and account drafts', async () => {
